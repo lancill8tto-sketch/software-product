@@ -1,0 +1,292 @@
+# Installazione e primo avvio
+Prima di inserire dati aziendali, controlla che la versione installata sia quella autorizzata e che il tuo archivio sia protetto.
+## Prima di cominciare
+- Usa un PC Windows compatibile con la release distribuita. La versione di sviluppo 1.8 è stata preparata per Windows 11; i requisiti minimi definitivi saranno confermati con il pacchetto commerciale.
+## Installa soltanto il pacchetto ufficiale quando sarà pubblicato. La beta 1.5.1 attualmente
+- distribuita è un prodotto differente: non contiene necessariamente le funzioni illustrate qui.
+## La DEV 1.8 usa un profilo dati separato. Non rinominare, copiare o sostituire manualmente i
+- database delle versioni precedenti.
+## Configurazione iniziale
+- Avvia il programma e scegli la lingua nel menu laterale: italiano, inglese, spagnolo, francese o tedesco. Seleziona il tema chiaro o scuro secondo le tue preferenze.
+## Apri Aiuto per consultare il tutorial e scegliere se mostrare i suggerimenti al passaggio del
+- mouse. Il tutorial guida tra le sezioni senza creare o cancellare dati.
+## Controlla la sezione Backup e Ripristino prima di iniziare. Configura una destinazione sicura e
+- verifica una copia portatile con dati di prova.
+## Controllo finale
+- Verifica che lingua, tema e impostazioni siano corretti. Per un aggiornamento o trasferimento di dati, conserva una copia precedente e usa soltanto un percorso di migrazione compatibile e verificato.
+! Non utilizzare il pacchetto di sviluppo come installazione commerciale. Non è ancora disponibile un MSIX 1.8 definitivo.
+# Orientarsi nell’interfaccia
+Il menu laterale raccoglie le funzioni operative; la barra superiore offre accessi rapidi e indicazioni sullo stato del programma.
+## Le aree di lavoro
+- Anagrafiche: registrazione e gestione clienti, collaboratori e mansioni. Interventi: nuovi ticket, ticket aperti, espletati e permanenti; agenda e report.
+## Magazzino: articoli, giacenze, movimenti, preventivi e archivi. Strumenti: rapportini e altre
+- funzioni organizzative. TOP Sentinel: controlli, evidenze e strumenti proattivi.
+## Backup e Ripristino: copie di sicurezza e recupero. Configura WhatsApp: impostazioni di
+- comunicazione. Aiuto: tutorial e suggerimenti.
+## Comandi e accorgimenti
+- Segui la sezione evidenziata nel menu e usa le frecce interne dove presenti. Se una funzione apre una finestra, chiudila al termine per tornare al lavoro principale.
+## Usa Ctrl+C e Ctrl+V nei campi di testo compatibili. Il menu contestuale può offrire copia,
+- incolla e selezione; nelle griglie compatibili puoi copiare cella, riga o tabella. I campi password sono protetti da funzioni di copia.
+## F1 apre Aiuto; Esc chiude le finestre Aiuto/Tutorial. I filtri con ricerca parziale aiutano a trovare
+- i record. Reset annulla i filtri, non cancella i dati.
+## Salvataggio e avvisi
+- Prima di cambiare schermata, salva il lavoro. Leggi sempre le richieste di conferma, soprattutto se riguardano eliminazioni, ripristini, importazioni o comunicazioni esterne.
+! La posizione esatta dei comandi può variare nella build definitiva. I nomi riportati tra virgolette sono quelli riscontrati nei sorgenti o nelle guide del ramo.
+# Clienti, sedi e collaboratori
+Le anagrafiche sono la base di ticket, preventivi, report e storico. Controlla l’identità prima di creare o modificare un nominativo.
+## Registrare un cliente
+- Apri la registrazione clienti. In “Cliente / Ragione sociale” inserisci il nome e cognome del cliente oppure la denominazione aziendale. Telefono e indirizzo sono facoltativi.
+## Se disponibili, compila via e civico, CAP, città, provincia e paese. Controlla i dati e premi
+- “Registra Cliente”. Il cliente comparirà nei selettori operativi.
+## Per modificare un cliente, cercalo nella gestione clienti, selezionalo, aggiorna i dati e usa
+- “Salva Modifiche”. Se lasci un campo esistente vuoto, leggi la conferma: non cancellare dati per errore.
+## Sedi aggiuntive
+- Nella gestione clienti seleziona l’anagrafica e apri “Gestisci sedi aggiuntive”. Registra i diversi luoghi in cui si effettuano interventi. Quando crei un ticket scegli la sede appropriata e verifica l’indirizzo selezionato.
+## Registrare un collaboratore
+- Inserisci nome e cognome; telefono e mansione sono facoltativi. Usa “Registra Collaboratore”. Aggiungi una nuova mansione nella sezione dedicata se necessario.
+## Per modificare il profilo, seleziona il collaboratore e salva. Prima di eliminare un profilo
+- controlla i riferimenti agli interventi; non confondere questa operazione con il recupero protetto dei clienti eliminati.
+! Esempio fittizio: cliente Studio Esempio, sede deposito; collaboratore Luca Verdi. Non usare un cliente omonimo senza verificarne l’identità.
+# Interventi, ticket e agenda
+Un ticket rappresenta un’attività da pianificare, eseguire e documentare. L’agenda consente di consultare gli appuntamenti in ordine cronologico.
+## Creare un ticket
+- Apri la sezione del nuovo intervento e seleziona cliente e collaboratore. Verifica il recapito, il luogo di intervento e l’eventuale sede aggiuntiva.
+## Imposta data e ora dell’appuntamento, descrivi la richiesta e controlla il testo. Scegli se
+- creare il ticket senza notifiche o con le notifiche previste; verifica i consensi separati. Salva il ticket.
+## Apri l’agenda e controlla l’orario e il collaboratore assegnato. Usa il numero identificativo del
+- ticket per ritrovare l’intervento.
+## Aggiornare e concludere
+- Nella sezione ticket aperti, seleziona l’intervento e inserisci le note sul lavoro eseguito. “Aggiorna Ticket” salva le modifiche senza concludere l’attività.
+## Quando il lavoro è terminato, verifica le note e usa “Chiudi Ticket”, confermando l’operazione.
+- Il ticket viene spostato negli Espletati.
+## Consultare e archiviare
+- In Ticket espletati puoi filtrare per nome/cognome, data e periodo di memoria. La sezione Permanenti è destinata ai ticket archiviati secondo le funzioni abilitate dalla licenza.
+## Prima di un’eliminazione definitiva verifica report e copie di sicurezza. Un ticket permanente
+- non è un backup; esportare un documento non conserva l’intero archivio.
+! Se il ticket è stato salvato ma la notifica non è partita, non crearne uno duplicato: controlla lo stato del ticket e del messaggio separatamente.
+# Rapportini, documenti e
+statistiche Dopo l’intervento, registra quanto è stato realmente svolto. I dati dei rapportini contribuiscono ai report e ai controlli locali.
+## Compilare il rapportino
+- Apri Strumenti, quindi Rapportini e seleziona il ticket. Inserisci durata, materiali e note. Se hai già registrato un valore, controllalo prima di modificarlo; non inserire zero come segnaposto.
+## Salva e riapri il riepilogo per verificare la registrazione. I materiali descritti in un rapportino
+- non equivalgono automaticamente a uno scarico di magazzino.
+## Report ed esportazione
+- Nella sezione Report filtra il cliente e lo stato dei ticket; controlla l’anteprima. Usa “Esporta Report TXT” o “Esporta Report PDF”, quando consentito dalla licenza, e scegli una cartella appropriata.
+## Per il PDF del singolo intervento, controlla eventuale impianto, checklist, durata, note e
+- intestazione aziendale. Apri il file generato e verifica la leggibilità prima di inviarlo o stamparlo.
+## La stampa avviene tramite il visualizzatore associato al documento: seleziona la stampante e
+- controlla anteprima, orientamento e numero di copie.
+## Statistiche
+- Consulta conteggi per stato, cliente e collaboratore e durata media quando presente. Non interpretare un campo mancante come zero. Le statistiche di redditività sono descritte nel capitolo dedicato.
+! PDF e TXT sono documenti esportati, non backup cifrati. Conservali in cartelle protette, soprattutto se contengono dati dei clienti.
+# Strumenti di produttività
+Sette strumenti locali aiutano a organizzare attività ricorrenti, procedure e informazioni tecniche senza richiedere un servizio esterno dedicato.
+## Pianificazioni e checklist
+- Ricorrenze: registra la periodicità settimanale, mensile o annuale e verifica le date in agenda. La ricorrenza non crea nuovi ticket da sola: crea il ticket con il flusso ordinario quando necessario.
+## Checklist: seleziona un modello professionale o personalizzalo, poi applicalo al ticket
+- esistente. Spunta le attività man mano che vengono svolte; le checklist non costituiscono attestazioni di conformità tecnica.
+## Documentazione e impianti
+- Rapportini PDF: compila il riepilogo del ticket e genera il documento quando la funzione è consentita. Impianti e attrezzature: associa il bene al cliente corretto, poi collega il ticket per consultare lo storico.
+## Organizzazione quotidiana
+- Promemoria: consulta le attività in scadenza, ticket aperti in ritardo e sovrapposizioni segnalate. Gli avvisi sono locali, non SMS o email automatiche.
+- Statistiche: consulta i conteggi e le durate disponibili; usa il report per verificare le evidenze.
+## Modelli rapidi di testo: salva testi ricorrenti; inseriscili nel nuovo ticket dopo aver verificato
+- l’eventuale sostituzione della descrizione. Il modello non invia il testo e non crea il ticket.
+! La collocazione commerciale di alcuni strumenti storici, inclusi questi moduli, deve essere confermata prima del lancio.
+# Magazzino: articoli, fornitori e
+ubicazioni Il magazzino distingue i dati del catalogo dalla giacenza reale: registrare un articolo non significa averlo fisicamente disponibile.
+## Preparare le anagrafiche
+- Apri Magazzino. Registra i fornitori e crea le ubicazioni necessarie, per esempio magazzino centrale, furgone o cantiere. Usa nomi chiari per evitare selezioni errate.
+## Crea l’articolo con codice univoco e descrizione. Se disponibili, indica unità di misura,
+- fornitore, costo, prezzo e scorta minima. Le quantità possono avere fino a tre decimali, gli importi monetari fino a due.
+## Salva e cerca l’articolo nel catalogo. Per una giacenza iniziale maggiore di zero occorre una
+- ubicazione valida. Non inserire quantità fittizie in un luogo inesistente.
+## Leggere le giacenze
+- Seleziona l’articolo e consulta il riepilogo per ubicazione. La riga totale rappresenta la somma delle giacenze disponibili nelle ubicazioni registrate.
+## Una scorta inferiore al minimo è un segnale da verificare. Distingui la merce ordinata da
+- quella già ricevuta: solo quest’ultima è disponibile.
+## Esempio di organizzazione
+- Registra il codice FIL-001, descrizione Filtro esempio, unità pz. Inserisci le quantità effettive separatamente nel magazzino e nel furgone. Verifica la somma dopo ogni movimento.
+! Non assegnare un articolo senza giacenza a un luogo fittizio. La possibilità di lasciare vuota l’ubicazione nella singola schermata va verificata nel collaudo GUI finale.
+# Movimenti, inventario fisico e
+codici a barre Ogni variazione della disponibilità deve essere registrata con il tipo di movimento corretto, in modo da mantenere lo storico coerente.
+## Registrare i movimenti
+- Entrata (IN): seleziona articolo, ubicazione di destinazione e quantità effettivamente ricevuta. Controlla e conferma.
+## Uscita (OUT): seleziona articolo, ubicazione, quantità e ticket associato. L’uscita non deve
+- superare la disponibilità. Verifica il movimento registrato.
+## Trasferimento: indica origine, destinazione e quantità. La giacenza diminuisce da un lato e
+- aumenta dall’altro; il totale non cambia. Reso: seleziona lo scarico originario e indica il quantitativo restituito. Rettifica: usa soltanto per una differenza verificata e motivata.
+## Inventario fisico
+- Scegli articolo e ubicazione, conta le quantità reali e inserisci il risultato. Confronta conteggio e saldo registrato prima di confermare la rettifica. Se la giacenza è cambiata nel frattempo, aggiorna l’anteprima.
+## Barcode ed etichette
+- Associa un codice univoco all’articolo. Puoi digitare, incollare o utilizzare un lettore che funzioni come tastiera; conserva gli zeri iniziali.
+## Seleziona l’associazione salvata per “Etichette PDF”. Formato Code 128, da 1 a 100 copie,
+- etichetta standard 90 × 42 mm o larga 190 × 42 mm. Stampa il PDF A4 al 100% e verifica che il lettore riconosca il codice.
+! Il QR code non viene promesso in questa revisione: la guida del modulo documenta il barcode Code 128. Non duplicare un movimento se il salvataggio è incerto.
+# Importazione archivi e ordini
+fornitori L’importazione deve essere controllata prima della conferma. Gli ordini ai fornitori registrano ciò che è atteso e ciò che è stato effettivamente ricevuto.
+## Importare dati
+- Prima di importare crea un backup verificato. Prepara un file con intestazioni chiare, codici articolo univoci e dati coerenti. Nella procedura di importazione seleziona il file e verifica l’associazione automatica delle colonne.
+## Controlla anteprima, errori, duplicati, unità, prezzi e ubicazioni. Non accettare l’esclusione di
+- dati senza averla verificata; i codici fiscali non sono previsti nella nuova anagrafica importata. Conferma soltanto le righe corrette.
+## Il lettore inventario verificato supporta CSV, TXT, TSV e XLSX. Il supporto di altri formati e il
+- flusso misto clienti/collaboratori/prodotti richiedono conferma sul pacchetto finale. Non rinominare un’estensione per convertire un file.
+## Ordini e ricezioni
+- Crea una bozza, seleziona il fornitore, aggiungi articoli, quantità e prezzi. Controlla il documento ed esporta il PDF se necessario. Invia l’ordine con il tuo canale abituale; poi contrassegnalo come ordinato.
+## Quando arriva la merce, registra riga, quantità ricevuta e ubicazione. Per una consegna
+- parziale registra solo il ricevuto e conserva il residuo. Annullare il residuo non elimina la merce già caricata.
+! Il documento ordine non è una fattura e non certifica che il fornitore abbia ricevuto il messaggio. Non importare file sconosciuti o contenenti dati non necessari.
+# Preventivi e archivio commerciale
+Il preventivo aiuta a presentare una proposta al cliente, mantenendo separate le informazioni interne e quelle da consegnare.
+## Preparare un preventivo
+- Apri Preventivi e crea una nuova bozza. Seleziona il cliente, inserisci descrizione del lavoro, dati da mostrare al cliente, validità e condizioni.
+## Aggiungi una riga dal catalogo oppure una voce libera per manodopera o servizio. Controlla
+- quantità, costo interno e prezzo. Modifica, duplica o rimuovi le righe errate; applica uno sconto fisso o percentuale se necessario.
+## Controlla subtotale e totale, poi salva. L’IVA non viene calcolata dal modulo documentato; il
+- preventivo non è una fattura. Costi e margini interni non devono comparire nella copia cliente.
+## Archiviare, esportare e stampare
+- Ritrova il preventivo in Archivio, selezionalo e apri l’anteprima. Esporta il PDF o TXT, dove disponibile, e controlla intestazione, dati cliente e importi. Stampa tramite il visualizzatore esterno.
+## Registra lo stato accettato o rifiutato dopo la decisione effettiva del cliente. I preventivi già
+- decisi non sono modificabili come bozze: per una nuova proposta, duplicali.
+## Dal preventivo all’intervento
+- Per un preventivo accettato, usa “Crea intervento dal preventivo”. Verifica la descrizione trasferita, scegli sede, appuntamento e collaboratore, poi salva. Il collegamento non scarica automaticamente materiali.
+! L’accettazione locale non è una firma digitale qualificata e non genera automaticamente pagamenti, ordini o fatture.
+# Intestazione, foto, allegati e presa
+visione Personalizza i documenti con i dati della tua attività e aggiungi prove del lavoro svolto senza confondere la presa visione con una firma digitale.
+## Profilo aziendale
+- Nelle impostazioni aziendali compila i dati dell’impresa da riportare sui documenti. Seleziona il tuo logo e controlla proporzioni, leggibilità e anteprima. Il marchio del software non è il logo dell’azienda utilizzatrice.
+## Verifica il risultato su PDF e su carta prima di consegnare documenti ai clienti. Non inserire
+- informazioni fiscali non ancora confermate.
+## Allegati al ticket
+- In Strumenti / Rapportini seleziona il ticket e apri “Foto, allegati e firma”. Aggiungi foto prima/dopo JPEG o PNG e documenti PDF pertinenti.
+## Le foto vengono ridimensionate e private dei metadati EXIF. I limiti documentati sono 100
+- elementi e 20 MiB per cliente, 2 MiB per PDF. I PDF non si aprono automaticamente.
+## Presa visione
+- Salva prima il rapportino, mostra il riepilogo al cliente, raccogli il nome dichiarato e il tratto con mouse o touchscreen; conferma.
+## Se il riepilogo cambia, la presa visione precedente non è inclusa come valida nel nuovo PDF.
+- In esportazione scegli se includere foto e presa visione; i PDF allegati sono elencati, non incorporati.
+! La presa visione grafica non equivale a una firma digitale certificata. Proteggi anche i file originali e le copie esportate fuori dall’archivio.
+# Garanzie, scadenze e redditività
+I dati operativi permettono di ricordare scadenze e osservare la redditività diretta, senza sostituire la contabilità o la consulenza professionale.
+## Garanzie e scadenze
+- Seleziona il ticket e apri “Garanzie e scadenze”. Scegli il tipo, lavoro o materiale, aggiungi descrizione, decorrenza e termine effettivamente applicabile.
+## Controlla le scadenze nei promemoria locali. Verifica contratto e normativa prima di
+- comunicare al cliente i suoi diritti: le date registrate non li determinano automaticamente. Nessun avviso automatico al cliente è previsto da questo modulo.
+## Registrare gli importi reali
+- Inserisci ricavi, materiali, manodopera e altri costi diretti in euro al netto dell’IVA. Registra zero soltanto quando rappresenta un valore reale. I costi del magazzino e i ricavi dei preventivi non alimentano automaticamente tutti i campi di redditività.
+## Margine diretto = ricavi registrati meno costi diretti registrati. Le statistiche considerano gli
+- interventi conclusi con importi registrati e indicano la copertura.
+## Esempio
+- Ricavi 250 euro, materiali 80 euro, manodopera 70 euro, altri costi 20 euro: margine diretto 80 euro. Non sono stati sottratti eventuali costi fissi, imposte o altri oneri non registrati.
+! Il margine diretto non è l’utile netto, né una dichiarazione fiscale. Gli indicatori devono sempre essere letti con la copertura dei dati.
+# TOP Sentinel: controllo proattivo
+TOP Sentinel analizza le evidenze disponibili nel gestionale per aiutarti a individuare problemi operativi. Non modifica autonomamente i dati.
+## Dashboard e priorità
+- Apri “TOP Sentinel” dalla barra superiore. Consulta il riepilogo, usa i filtri per priorità e apri i dettagli. Se hai modificato dati, usa “Aggiorna controlli”.
+## I controlli comprendono scorte sotto minimo, margini negativi, appuntamenti con stesso
+- orario iniziale, garanzie in scadenza, collaboratori non identificati e dati di rapportino o importi mancanti.
+## Leggi il dettaglio della segnalazione e vai alla funzione pertinente per verificare o correggere i
+- dati. Un controllo non disponibile o parziale non significa assenza di problemi.
+## Centro proattivo
+- Briefing: riepiloga le prime cinque segnalazioni in ordine di priorità. Health: mostra stato e copertura dei controlli, non un giudizio complessivo sulla salute aziendale.
+## Advisor: propone azioni sulla base delle evidenze; non le esegue. Guardian: indica presenza
+- ed età delle copie locali e consente verifiche esplicite dell’archivio. La sola data recente non certifica l’integrità di un backup.
+## Predict: indica scenari deterministici relativi a lavori in perdita e consumo di scorte, sulla base
+- dei dati registrati. Non è una previsione probabilistica e non considera automaticamente forniture future.
+! Usa le priorità come guida, non come diagnosi o ordine vincolante. Le denominazioni e la disponibilità dei moduli dipendono dalla release e dal piano finale.
+# TOP Sentinel: memoria e
+simulazioni Gli strumenti aggiuntivi approfondiscono lo storico e permettono di sperimentare scenari economici e organizzativi senza intervenire sull’archivio reale.
+## Memoria tecnica
+- Seleziona il cliente e il contesto dell’intervento. Cerca nei ticket conclusi e verifica le evidenze originali e l’eventuale apparecchiatura associata. I risultati dipendono da storico, termini comuni e limiti di ricerca.
+## Non trattare un intervento simile come prova della causa del nuovo problema. Verifica sul
+- posto e aggiorna il rapportino con osservazioni reali.
+## Simulatore economico
+- Inserisci ipotesi di ricavi e costi diretti, quindi confronta margine e scenari di variazione dei costi. Il simulatore può indicare un prezzo ipotetico per un margine obiettivo.
+## I risultati sono simulazioni: non creano documenti fiscali e non modificano automaticamente i
+- prezzi dei preventivi o i dati di contabilità.
+## Esercitazione e controlli backup
+- Avvia l’esercitazione Sentinel per familiarizzare con segnalazioni e correzioni simulate. Lo scenario dimostrativo è separato dai dati reali; non è una modalità di prova dell’intero gestionale.
+## Quando disponibile, la verifica backup Sentinel controlla copie cifrate isolate; non sostituisce
+- l’archivio attivo e non certifica il recupero su un PC diverso. Esegui il ripristino guidato soltanto seguendo il capitolo Backup.
+! Non confondere memoria tecnica locale con un motore AI che conosce automaticamente tutti i dati aziendali.
+# Assistente AI e comunicazioni
+WhatsApp L’assistente AI prepara bozze; WhatsApp consente comunicazioni operative. Entrambe le funzioni richiedono verifica e controllo umano.
+## Assistente AI
+- Apri Assistente AI e scegli il provider disponibile: Ollama locale, OpenAI o OpenRouter. Ollama richiede installazione e un modello disponibile; i provider esterni richiedono configurazione e possono comportare costi.
+## Inserisci o incolla il testo da elaborare. Verifica l’anteprima del contenuto, elimina dati
+- personali e segreti non necessari, quindi conferma esplicitamente l’elaborazione.
+## Leggi il risultato e correggilo prima di copiarlo nel ticket o inviarlo. Il mascheramento
+- automatico di alcuni recapiti non è anonimizzazione completa. Non inserire credenziali, interi database o dati sensibili.
+## WhatsApp
+- Apri “Configura WhatsApp” e scegli la modalità prevista dalla tua installazione. Il codice contempla Web, Desktop, Cloud e disabilitata; le modalità effettivamente supportate nel prodotto finale devono essere confermate.
+## Durante la creazione del ticket, scegli l’invio solo se necessario e verifica numero e consenso
+- di ciascun destinatario (cliente e collaboratore). In modalità manuale verifica il messaggio nella chat prima dell’invio.
+## Il ticket può essere salvato anche se manca il consenso, il numero è errato o il provider non è
+- disponibile. Apertura della chat e accettazione del provider non dimostrano la consegna.
+! Non ripetere automaticamente una comunicazione di esito incerto. Non usare dati reali durante i collaudi di servizi esterni.
+# Backup, trasferimento e ripristino
+Le copie di sicurezza sono essenziali per recuperare i dati. Un backup locale e un backup portatile hanno scopi diversi.
+## Backup e verifica
+- Apri “Backup e Ripristino”. Verifica lo stato delle copie automatiche e configura la frequenza/conservazione e l’eventuale destinazione esterna secondo le opzioni disponibili. Crea una copia manuale prima di operazioni importanti.
+## L’archivio di sviluppo utilizza SQLCipher e protezione Windows DPAPI. Una copia locale può
+- dipendere dalla chiave e dal profilo Windows; non presumere che funzioni su un altro PC.
+## Per trasferire dati crea un backup portatile .topbackup. Scegli una destinazione sicura,
+- imposta una password di almeno 12 caratteri e conserva la password separatamente. Usa la verifica del backup.
+## Ripristino guidato
+- Su un PC con versione compatibile apri il ripristino guidato, seleziona il backup .topbackup e autorizza l’operazione tramite Windows Hello. Inserisci la password del backup e leggi il riepilogo.
+## Il ripristino sostituisce l’archivio attivo, non unisce due archivi. È prevista una copia
+- preventiva: verifica la destinazione e conferma solo quando sei certo del file scelto. Riavvia l’app al termine.
+## Verifica clienti, ticket, rapportini, magazzino e documenti recuperati. Non eliminare le copie
+- precedenti finché non hai verificato il recupero.
+! Non cancellare chiavi, database o file di recupero manualmente. La verifica definitiva del ripristino della DEV 1.8 su un secondo PC è ancora un requisito di rilascio.
+# Eliminare e recuperare un cliente
+Il recupero protetto è riservato agli utenti autorizzati. La cancellazione dalla vista operativa non implica la distruzione immediata di tutte le copie.
+## Eliminazione protetta
+- Cerca il cliente nella gestione anagrafiche e verifica con attenzione la selezione. Usa “Elimina Profilo” e leggi la conferma; l’anagrafica eliminata scompare dall’elenco operativo.
+## La procedura documentata conserva una quarantena cifrata recuperabile per 30 giorni e uno
+- storico separato delle attività previste. Non cercare, spostare o modificare manualmente i file.
+## Recupero amministrativo
+- Apri Backup e Ripristino e scegli “Archivio clienti eliminati”. Conferma la tua identità tramite Windows Hello. La finestra è riservata all’accesso amministrativo autorizzato.
+## Nella scheda “Recuperabili” seleziona il cliente, controlla scadenza e anteprima, quindi usa
+- “Recupera cliente” e conferma.
+## Se l’accesso scade, l’archivio è corrotto o esiste un conflitto con i dati attivi, interrompi
+- l’operazione. Non sostituire un’anagrafica già presente.
+## Storico e conservazione
+- Nella scheda “Storico interventi” consulta le informazioni storiche disponibili. Lo storico può restare consultabile dopo la scadenza della quarantena; le copie di backup più vecchie possono contenere dati già rimossi.
+! I 30 giorni sono il periodo documentato della DEV17 ereditata; verificare il valore nella release 1.8. Le esigenze di conservazione e cancellazione vanno gestite anche nelle copie esterne.
+# Abbonamenti, licenza e accesso offline
+La 1.8 introduce una struttura a tre livelli. Questa pagina descrive la matrice sperimentale verificata nel codice, non un’offerta commerciale già acquistabile.
+## I livelli previsti
+- Essential: clienti, collaboratori, agenda, ticket, report, backup ed esportazioni di dati.
+## Business: aggiunge preventivi, magazzino, ordini fornitori, garanzie, WhatsApp e Sentinel
+- base.
+## Enterprise: aggiunge memoria tecnica, AI, Predict, Health, Advisor, Guardian, Briefing e
+- simulatore. Alcuni strumenti storici restano da classificare.
+## Verificare la licenza
+- Nella finestra licenza consulta il piano verificato e “Confronta gli abbonamenti”. Nella demo 1.8 è disponibile una finestra di attivazione con campo codice mascherato, “Incolla” e “Verifica licenza”.
+## Il flusso commerciale previsto prevede un codice ottenuto dopo pagamento verificato e
+- controllo sul computer autorizzato. Non condividere il codice o acquistare di nuovo soltanto per un errore temporaneo di rete.
+## Distingui “Licenza rifiutata” da “Verifica non disponibile”. Nella policy di sviluppo un token
+- valido può durare al massimo 48 ore dall’ultima verifica, senza superare il periodo pagato. Non è una garanzia di accesso offline commerciale.
+## Cambio piano e archivi
+- Il progetto prevede di preservare lettura ed esportazione dei dati storici quando il piano scende. L’archivio dedicato in sola lettura è in sviluppo; la copertura integrale deve essere verificata prima del rilascio.
+! Prezzi, limiti postazioni, trial, rinnovi e condizioni definitive non sono ancora approvati. Le licenze sandbox non sono valide per la vendita o l’attivazione commerciale.
+# Risoluzione problemi e buone pratiche
+Prima di ripetere un’operazione, verifica se il dato è stato già salvato. Evita azioni distruttive per tentare di risolvere un errore.
+## Problemi frequenti
+- Non trovi un cliente o un ticket: azzera i filtri, verifica lo stato, controlla la grafia e l’identificativo. Non creare duplicati per aggirare un filtro.
+## Una funzione non è disponibile: controlla piano, stato licenza e versione. Un guasto di rete non
+- dimostra che l’abbonamento sia scaduto.
+## PDF non visibile o stampa assente: controlla percorso, autorizzazioni e visualizzatore
+- predefinito; verifica che la stampante sia pronta. Non alterare il database per un problema di stampa.
+## Giacenza errata: verifica ubicazione e storico dei movimenti prima di rettificare. Importazione
+- bloccata: correggi il file e rileggi l’anteprima.
+## AI o WhatsApp non rispondono: verifica configurazione, rete, provider e stato dell’invio. Non
+- inviare due volte senza evidenza.
+## Proteggere l’archivio
+- Mantieni Windows aggiornato, blocca il PC quando ti allontani, non condividere PIN o password. Conserva copie cifrate su un supporto separato e prova periodicamente il recupero.
+## In caso di errore grave non disinstallare o cancellare le cartelle dati. Raccogli versione,
+- schermata dell’errore e operazione eseguita; rimuovi dati personali o segreti dagli screenshot.
+## Assistenza
+- Usa il canale ufficiale pubblicato con la release commerciale. Fornisci il minimo indispensabile per riprodurre il problema; non inviare database, backup, password o codici di licenza in chiaro.
+! Il software non è un sistema di fatturazione elettronica, firma digitale certificata, contabilità fiscale o sincronizzazione cloud multiutente.
