@@ -1,0 +1,228 @@
+# Installation und erster Start
+Prüfen Sie vor der Eingabe von Unternehmensdaten, ob die installierte Version autorisiert und Ihr Datenarchiv geschützt ist.
+## Vor dem Start
+- Verwenden Sie einen Windows-PC, der mit der veröffentlichten Version kompatibel ist. Die Entwicklungsversion 1.8 wurde für Windows 11 vorbereitet; die endgültigen Mindestanforderungen werden mit dem kommerziellen Paket bestätigt.
+- Installieren Sie ausschließlich das offizielle Paket, sobald es veröffentlicht ist. Die derzeit verfügbare Beta 1.5.1 ist ein anderes Produkt und enthält nicht unbedingt die hier beschriebenen Funktionen.
+- DEV 1.8 verwendet ein separates Datenprofil. Benennen, kopieren oder ersetzen Sie Datenbanken früherer Versionen nicht manuell.
+## Ersteinrichtung
+- Starten Sie das Programm und wählen Sie die Sprache im Seitenmenü: Italienisch, Englisch, Spanisch, Französisch oder Deutsch. Wählen Sie nach Wunsch das helle oder dunkle Design.
+- Öffnen Sie die Hilfe, um das Tutorial aufzurufen und festzulegen, ob Hinweise beim Überfahren mit der Maus angezeigt werden sollen. Das Tutorial führt durch die Bereiche, ohne Daten anzulegen oder zu löschen.
+- Prüfen Sie vor dem Start den Bereich Sicherung und Wiederherstellung. Richten Sie einen sicheren Speicherort ein und überprüfen Sie eine portable Sicherung mit Testdaten.
+## Abschlusskontrolle
+- Prüfen Sie Sprache, Design und Einstellungen. Bewahren Sie vor einer Aktualisierung oder Datenübertragung eine frühere Kopie auf und verwenden Sie ausschließlich einen kompatiblen, geprüften Migrationsweg.
+! Verwenden Sie das Entwicklungspaket nicht als kommerzielle Installation. Ein endgültiges MSIX-Paket 1.8 ist noch nicht verfügbar.
+# Orientierung in der Benutzeroberfläche
+Das Seitenmenü bündelt die Arbeitsfunktionen; die obere Leiste bietet Schnellzugriffe und Informationen zum Programmstatus.
+## Arbeitsbereiche
+- Stammdaten: Kunden, Mitarbeiter und Tätigkeiten erfassen und verwalten. Einsätze: neue, offene, abgeschlossene und dauerhaft archivierte Tickets; Kalender und Berichte.
+- Lager: Artikel, Bestände, Bewegungen, Angebote und Archive. Werkzeuge: Arbeitsberichte und weitere Organisationsfunktionen. TOP Sentinel: Prüfungen, Befunde und proaktive Werkzeuge.
+- Sicherung und Wiederherstellung: Sicherheitskopien und Datenwiederherstellung. WhatsApp konfigurieren: Kommunikationseinstellungen. Hilfe: Tutorial und Hinweise.
+## Bedienung und Tipps
+- Orientieren Sie sich am hervorgehobenen Menübereich und verwenden Sie interne Pfeile, sofern vorhanden. Schließen Sie ein von einer Funktion geöffnetes Fenster nach der Nutzung, um zum Hauptarbeitsbereich zurückzukehren.
+- Nutzen Sie Strg+C und Strg+V in kompatiblen Textfeldern. Das Kontextmenü kann Kopieren, Einfügen und Auswahl anbieten; in kompatiblen Tabellen können Sie Zelle, Zeile oder Tabelle kopieren. Das Kopieren in Passwortfeldern ist eingeschränkt.
+- F1 öffnet die Hilfe; Esc schließt Hilfe-/Tutorialfenster. Filter mit Teilsuche erleichtern das Auffinden von Datensätzen. Zurücksetzen entfernt Filter, keine Daten.
+## Speichern und Hinweise
+- Speichern Sie Ihre Arbeit vor einem Bildschirmwechsel. Lesen Sie Bestätigungsabfragen stets sorgfältig, besonders bei Löschung, Wiederherstellung, Import und externer Kommunikation.
+! Die genaue Position der Bedienelemente kann sich in der endgültigen Version ändern. Die Bezeichnungen in Anführungszeichen entsprechen den in Quellcode oder Anleitungen ermittelten, hier übersetzten Bedienelementen.
+# Kunden, Standorte und Mitarbeiter
+Stammdaten bilden die Grundlage für Tickets, Angebote, Berichte und Historie. Prüfen Sie die Identität vor dem Anlegen oder Ändern eines Datensatzes.
+## Kunden erfassen
+- Öffnen Sie die Kundenerfassung. Geben Sie unter „Kunde / Firmenname“ Vor- und Nachnamen des Kunden oder die Firmenbezeichnung ein. Telefonnummer und Adresse sind optional.
+- Ergänzen Sie, sofern verfügbar, Straße und Hausnummer, Postleitzahl, Ort, Provinz und Land. Prüfen Sie die Daten und wählen Sie „Kunden registrieren“. Der Kunde erscheint in den Auswahllisten.
+- Suchen und wählen Sie den Kunden zur Änderung in der Kundenverwaltung aus, aktualisieren Sie die Daten und verwenden Sie „Änderungen speichern“. Wenn Sie ein bestehendes Feld leer lassen, lesen Sie die Bestätigung: Löschen Sie keine Daten versehentlich.
+## Zusätzliche Standorte
+- Wählen Sie den Datensatz in der Kundenverwaltung aus und öffnen Sie „Weitere Standorte verwalten“. Erfassen Sie die verschiedenen Einsatzorte. Wählen Sie beim Anlegen eines Tickets den passenden Standort und prüfen Sie die ausgewählte Adresse.
+## Mitarbeiter erfassen
+- Geben Sie Vor- und Nachnamen ein; Telefon und Tätigkeit sind optional. Verwenden Sie „Mitarbeiter registrieren“. Legen Sie bei Bedarf im entsprechenden Bereich eine neue Tätigkeit an.
+- Wählen Sie zur Profiländerung den Mitarbeiter aus und speichern Sie. Prüfen Sie vor der Profillöschung die Verweise auf Einsätze; verwechseln Sie diesen Vorgang nicht mit der geschützten Wiederherstellung gelöschter Kunden.
+! Fiktives Beispiel: Kunde Studio Esempio, Standort Depot; Mitarbeiter Luca Verdi. Verwenden Sie keinen gleichnamigen Kundendatensatz ohne Identitätsprüfung.
+# Einsätze, Tickets und Kalender
+Ein Ticket steht für eine zu planende, auszuführende und zu dokumentierende Aufgabe. Der Kalender zeigt Termine in chronologischer Reihenfolge.
+## Ticket anlegen
+- Öffnen Sie den Bereich für einen neuen Einsatz und wählen Sie Kunde und Mitarbeiter aus. Prüfen Sie Kontaktdaten, Einsatzort und gegebenenfalls zusätzlichen Standort.
+- Legen Sie Datum und Uhrzeit fest, beschreiben Sie die Anfrage und prüfen Sie den Text. Entscheiden Sie, ob das Ticket ohne Benachrichtigung oder mit den vorgesehenen Benachrichtigungen erstellt werden soll; prüfen Sie die getrennten Einwilligungen. Speichern Sie das Ticket.
+- Öffnen Sie den Kalender und prüfen Sie Uhrzeit und zugewiesenen Mitarbeiter. Verwenden Sie die Ticket-ID, um den Einsatz wiederzufinden.
+## Aktualisieren und abschließen
+- Wählen Sie unter offenen Tickets den Einsatz aus und erfassen Sie Notizen zur ausgeführten Arbeit. „Ticket aktualisieren“ speichert Änderungen, ohne den Einsatz abzuschließen.
+- Prüfen Sie nach Beendigung der Arbeit die Notizen und wählen Sie „Ticket schließen“. Bestätigen Sie den Vorgang. Das Ticket wird zu den abgeschlossenen Tickets verschoben.
+## Anzeigen und archivieren
+- Filtern Sie abgeschlossene Tickets nach Vor-/Nachname, Datum und Aufbewahrungszeitraum. Der Bereich Permanente Tickets enthält die entsprechend den Lizenzfunktionen archivierten Tickets.
+- Prüfen Sie vor einer endgültigen Löschung Berichte und Sicherungen. Ein dauerhaft archiviertes Ticket ist kein Backup; der Dokumentexport sichert nicht das gesamte Archiv.
+! Wurde das Ticket gespeichert, aber die Benachrichtigung nicht gesendet, erstellen Sie kein Duplikat. Prüfen Sie den Ticket- und Nachrichtenstatus getrennt.
+# Arbeitsberichte, Dokumente und Statistiken
+Erfassen Sie nach dem Einsatz die tatsächlich durchgeführten Arbeiten. Die Daten der Arbeitsberichte fließen in Berichte und lokale Prüfungen ein.
+## Arbeitsbericht ausfüllen
+- Öffnen Sie Werkzeuge und anschließend Arbeitsberichte und wählen Sie das Ticket aus. Erfassen Sie Dauer, Material und Notizen. Prüfen Sie bereits erfasste Werte vor Änderungen; verwenden Sie null nicht als Platzhalter.
+- Speichern und öffnen Sie die Zusammenfassung erneut, um die Speicherung zu prüfen. Im Arbeitsbericht beschriebenes Material entspricht nicht automatisch einem Lagerabgang.
+## Berichte und Export
+- Filtern Sie im Berichtsbereich nach Kunde und Ticketstatus und prüfen Sie die Vorschau. Wählen Sie „Bericht als TXT exportieren“ oder „Bericht als PDF exportieren“, sofern die Lizenz dies erlaubt, und einen geeigneten Ordner.
+- Prüfen Sie beim PDF eines einzelnen Einsatzes gegebenenfalls Anlage, Checkliste, Dauer, Notizen und Firmenkopf. Öffnen Sie die erzeugte Datei und prüfen Sie die Lesbarkeit vor dem Versand oder Druck.
+- Der Druck erfolgt über das dem Dokument zugeordnete Anzeigeprogramm. Wählen Sie den Drucker und prüfen Sie Vorschau, Ausrichtung und Kopienanzahl.
+## Statistiken
+- Rufen Sie Anzahlen nach Status, Kunde und Mitarbeiter sowie die durchschnittliche Dauer ab, sofern vorhanden. Interpretieren Sie fehlende Werte nicht als null. Rentabilitätsstatistiken werden im entsprechenden Kapitel erläutert.
+! PDF und TXT sind exportierte Dokumente, keine verschlüsselten Sicherungen. Bewahren Sie sie in geschützten Ordnern auf, besonders wenn sie Kundendaten enthalten.
+# Produktivitätswerkzeuge
+Sieben lokale Werkzeuge unterstützen die Organisation wiederkehrender Aufgaben, Verfahren und technischer Informationen ohne eigenen externen Dienst.
+## Planung und Checklisten
+- Wiederholungen: Erfassen Sie die wöchentliche, monatliche oder jährliche Wiederholung und prüfen Sie die Termine im Kalender. Eine Wiederholung erstellt keine neuen Tickets selbstständig; erstellen Sie bei Bedarf ein Ticket auf dem üblichen Weg.
+- Checklisten: Wählen Sie eine berufsspezifische Vorlage oder passen Sie sie an, und wenden Sie sie auf ein vorhandenes Ticket an. Haken Sie erledigte Aufgaben ab; Checklisten sind keine technischen Konformitätsnachweise.
+## Dokumentation und Anlagen
+- PDF-Arbeitsberichte: Füllen Sie die Ticketzusammenfassung aus und erzeugen Sie das Dokument, sofern die Funktion erlaubt ist. Anlagen und Geräte: Ordnen Sie das Objekt dem richtigen Kunden zu und verknüpfen Sie das Ticket, um die Historie einzusehen.
+## Tägliche Organisation
+- Erinnerungen: Prüfen Sie fällige Aufgaben, überfällige offene Tickets und gemeldete Überschneidungen. Hinweise sind lokal, keine automatischen SMS oder E-Mails.
+- Statistiken: Prüfen Sie verfügbare Anzahlen und Dauern; nutzen Sie den Bericht zur Überprüfung der Befunde.
+- Schnelltextvorlagen: Speichern Sie wiederkehrende Texte und fügen Sie diese nach Prüfung eines möglichen Ersetzens der Beschreibung in ein neues Ticket ein. Die Vorlage versendet keinen Text und erstellt kein Ticket.
+! Die Zuordnung einiger bestehender Werkzeuge, einschließlich dieser Module, zu den kommerziellen Tarifen muss vor dem Start bestätigt werden.
+# Lager: Artikel, Lieferanten und Lagerorte
+Das Lager unterscheidet Katalogdaten vom tatsächlichen Bestand: Ein registrierter Artikel muss nicht physisch vorhanden sein.
+## Stammdaten vorbereiten
+- Öffnen Sie Lager. Erfassen Sie Lieferanten und legen Sie die benötigten Lagerorte an, beispielsweise Zentrallager, Transporter oder Baustelle. Verwenden Sie eindeutige Namen.
+- Legen Sie den Artikel mit eindeutigem Code und Beschreibung an. Geben Sie, falls verfügbar, Mengeneinheit, Lieferant, Kosten, Preis und Mindestbestand an. Mengen erlauben bis zu drei Nachkommastellen, Geldbeträge bis zu zwei.
+- Speichern und suchen Sie den Artikel im Katalog. Ein Anfangsbestand größer als null erfordert einen gültigen Lagerort. Erfassen Sie keine fiktiven Mengen an einem nicht vorhandenen Ort.
+## Bestände ablesen
+- Wählen Sie den Artikel aus und prüfen Sie die Übersicht nach Lagerort. Die Gesamtzeile entspricht der Summe der verfügbaren Bestände an den registrierten Orten.
+- Ein Bestand unter dem Mindestwert ist ein zu prüfender Hinweis. Unterscheiden Sie bestellte von bereits erhaltenen Waren: Nur Letztere sind verfügbar.
+## Organisationsbeispiel
+- Erfassen Sie Code FIL-001, Beschreibung Beispielfilter, Einheit Stück. Tragen Sie tatsächliche Mengen getrennt für Lager und Transporter ein. Prüfen Sie die Summe nach jeder Bewegung.
+! Ordnen Sie einem Artikel ohne Bestand keinen fiktiven Ort zu. Ob ein Lagerort im jeweiligen Bildschirm leer bleiben kann, muss im abschließenden GUI-Test geprüft werden.
+# Lagerbewegungen, Inventur und Barcodes
+Erfassen Sie jede Bestandsänderung mit der richtigen Bewegungsart, damit die Historie konsistent bleibt.
+## Bewegungen erfassen
+- Eingang (IN): Wählen Sie Artikel, Zielort und tatsächlich erhaltene Menge. Prüfen und bestätigen Sie.
+- Ausgang (OUT): Wählen Sie Artikel, Lagerort, Menge und zugehöriges Ticket. Die Entnahme darf den verfügbaren Bestand nicht überschreiten. Prüfen Sie die gespeicherte Bewegung.
+- Umbuchung: Geben Sie Ausgangsort, Zielort und Menge an. Der Bestand sinkt auf einer und steigt auf der anderen Seite; die Gesamtmenge bleibt gleich. Rückgabe: Wählen Sie den ursprünglichen Ausgang und geben Sie die Rückgabemenge an. Korrektur: nur bei geprüfter und begründeter Abweichung.
+## Physische Inventur
+- Wählen Sie Artikel und Ort, zählen Sie die tatsächliche Menge und geben Sie das Ergebnis ein. Vergleichen Sie die Zählung mit dem gebuchten Bestand, bevor Sie die Korrektur bestätigen. Aktualisieren Sie die Vorschau, wenn sich der Bestand inzwischen geändert hat.
+## Barcodes und Etiketten
+- Ordnen Sie dem Artikel einen eindeutigen Code zu. Sie können ihn eingeben, einfügen oder einen Scanner mit Tastaturfunktion verwenden; erhalten Sie führende Nullen.
+- Wählen Sie die gespeicherte Zuordnung für „PDF-Etiketten“. Format Code 128, 1 bis 100 Kopien, Standardetikett 90 × 42 mm oder breites Etikett 190 × 42 mm. Drucken Sie das A4-PDF in 100 % Größe und prüfen Sie die Erkennung durch den Scanner.
+! QR-Codes werden in dieser Revision nicht zugesichert: Die Modulanleitung dokumentiert Code 128. Wiederholen Sie eine Bewegung bei ungewissem Speicherergebnis nicht.
+# Datenimport und Lieferantenbestellungen
+Prüfen Sie den Import vor der Bestätigung. Lieferantenbestellungen erfassen erwartete und tatsächlich erhaltene Waren.
+## Daten importieren
+- Erstellen Sie vor dem Import eine geprüfte Sicherung. Bereiten Sie eine Datei mit klaren Spaltenüberschriften, eindeutigen Artikelcodes und konsistenten Daten vor. Wählen Sie die Datei im Importdialog und prüfen Sie die automatische Spaltenzuordnung.
+- Prüfen Sie Vorschau, Fehler, Duplikate, Einheiten, Preise und Orte. Akzeptieren Sie den Ausschluss von Daten erst nach Prüfung; Steueridentifikationsnummern sind in den neu importierten Stammdaten nicht vorgesehen. Bestätigen Sie nur korrekte Zeilen.
+- Der geprüfte Lagerimport unterstützt CSV, TXT, TSV und XLSX. Weitere Formate sowie der gemischte Import von Kunden, Mitarbeitern und Produkten müssen im endgültigen Paket bestätigt werden. Benennen Sie keine Dateiendung um, um eine Datei zu konvertieren.
+## Bestellungen und Wareneingang
+- Erstellen Sie einen Entwurf, wählen Sie den Lieferanten aus und fügen Sie Artikel, Mengen und Preise hinzu. Prüfen Sie das Dokument und exportieren Sie bei Bedarf ein PDF. Senden Sie die Bestellung über Ihren üblichen Kanal und markieren Sie sie danach als bestellt.
+- Erfassen Sie bei Wareneingang Position, erhaltene Menge und Lagerort. Bei Teillieferungen erfassen Sie nur das Erhaltene und behalten die Restmenge. Das Stornieren der Restmenge entfernt keine bereits erhaltenen Waren.
+! Das Bestelldokument ist keine Rechnung und beweist nicht, dass der Lieferant die Nachricht erhalten hat. Importieren Sie keine unbekannten Dateien oder unnötigen Daten.
+# Angebote und Geschäftsarchiv
+Mit einem Angebot unterbreiten Sie dem Kunden einen Vorschlag und trennen interne von weiterzugebenden Informationen.
+## Angebot erstellen
+- Öffnen Sie Angebote und erstellen Sie einen neuen Entwurf. Wählen Sie den Kunden aus und erfassen Sie Arbeitsbeschreibung, kundenseitige Angaben, Gültigkeit und Bedingungen.
+- Fügen Sie eine Katalogposition oder eine freie Position für Arbeitsleistung oder Dienstleistung hinzu. Prüfen Sie Menge, interne Kosten und Preis. Ändern, duplizieren oder entfernen Sie fehlerhafte Positionen; wenden Sie bei Bedarf einen festen oder prozentualen Rabatt an.
+- Prüfen Sie Zwischen- und Gesamtsumme und speichern Sie. Das dokumentierte Modul berechnet keine Mehrwertsteuer; ein Angebot ist keine Rechnung. Interne Kosten und Margen dürfen nicht in der Kundenkopie erscheinen.
+## Archivieren, exportieren und drucken
+- Suchen Sie das Angebot im Archiv, wählen Sie es aus und öffnen Sie die Vorschau. Exportieren Sie PDF oder TXT, sofern verfügbar, und prüfen Sie Firmenkopf, Kundendaten und Beträge. Drucken Sie über das externe Anzeigeprogramm.
+- Erfassen Sie nach der tatsächlichen Kundenentscheidung den Status angenommen oder abgelehnt. Bereits entschiedene Angebote sind nicht als Entwurf bearbeitbar; duplizieren Sie diese für ein neues Angebot.
+## Vom Angebot zum Einsatz
+- Verwenden Sie bei angenommenem Angebot „Einsatz aus Angebot erstellen“. Prüfen Sie die übernommene Beschreibung, wählen Sie Standort, Termin und Mitarbeiter aus und speichern Sie. Die Verknüpfung bucht kein Material automatisch aus.
+! Die lokale Annahme ist keine qualifizierte digitale Signatur und erzeugt keine automatischen Zahlungen, Bestellungen oder Rechnungen.
+# Firmenkopf, Fotos, Anhänge und Kenntnisnahme
+Personalisieren Sie Dokumente mit Unternehmensdaten und ergänzen Sie Arbeitsnachweise, ohne die Kenntnisnahme mit einer digitalen Signatur zu verwechseln.
+## Unternehmensprofil
+- Erfassen Sie in den Unternehmenseinstellungen die Firmendaten für Dokumente. Wählen Sie Ihr Logo aus und prüfen Sie Proportionen, Lesbarkeit und Vorschau. Die Softwaremarke ist nicht das Logo des nutzenden Unternehmens.
+- Prüfen Sie das Ergebnis als PDF und auf Papier, bevor Sie Dokumente weitergeben. Erfassen Sie keine noch unbestätigten Steuerangaben.
+## Ticketanhänge
+- Wählen Sie unter Werkzeuge / Arbeitsberichte das Ticket aus und öffnen Sie „Fotos, Anhänge und Unterschrift“. Fügen Sie relevante Vorher-/Nachher-Fotos in JPEG oder PNG und PDF-Dokumente hinzu.
+- Fotos werden verkleinert und EXIF-Metadaten entfernt. Dokumentierte Grenzen: 100 Elemente und 20 MiB pro Kunde, 2 MiB pro PDF. PDFs werden nicht automatisch geöffnet.
+## Kenntnisnahme
+- Speichern Sie zunächst den Arbeitsbericht, zeigen Sie dem Kunden die Zusammenfassung, erfassen Sie den angegebenen Namen und den handschriftlichen Zug per Maus oder Touchscreen; bestätigen Sie.
+- Ändert sich die Zusammenfassung, wird die frühere Kenntnisnahme im neuen PDF nicht als gültig aufgenommen. Wählen Sie beim Export, ob Fotos und Kenntnisnahme enthalten sein sollen; PDF-Anhänge werden aufgelistet, nicht eingebettet.
+! Eine grafische Kenntnisnahme ist keine zertifizierte digitale Signatur. Schützen Sie auch Originaldateien und außerhalb des Archivs exportierte Kopien.
+# Gewährleistungen, Fristen und Rentabilität
+Betriebsdaten helfen, Fristen und direkte Rentabilität im Blick zu behalten, ohne Buchhaltung oder professionelle Beratung zu ersetzen.
+## Gewährleistungen und Fristen
+- Wählen Sie das Ticket aus und öffnen Sie „Gewährleistungen und Fristen“. Wählen Sie die Art, Arbeit oder Material, und ergänzen Sie Beschreibung, Beginn und tatsächlich geltendes Ende.
+- Prüfen Sie die Fristen in den lokalen Erinnerungen. Prüfen Sie Vertrag und Vorschriften, bevor Sie den Kunden über seine Rechte informieren: Erfasste Daten bestimmen diese nicht automatisch. Das Modul sendet keine automatischen Kundenbenachrichtigungen.
+## Tatsächliche Beträge erfassen
+- Erfassen Sie Erlöse, Material, Arbeitsleistung und sonstige direkte Kosten in Euro ohne Mehrwertsteuer. Erfassen Sie null nur als tatsächlichen Wert. Lagerkosten und Angebotserlöse füllen nicht automatisch alle Rentabilitätsfelder.
+- Direkte Marge = erfasste Erlöse abzüglich erfasster direkter Kosten. Die Statistik berücksichtigt abgeschlossene Einsätze mit erfassten Beträgen und zeigt die Datenabdeckung.
+## Beispiel
+- Erlöse 250 Euro, Material 80 Euro, Arbeitsleistung 70 Euro, sonstige Kosten 20 Euro: direkte Marge 80 Euro. Etwaige Fixkosten, Steuern oder sonstige nicht erfasste Aufwendungen sind nicht abgezogen.
+! Die direkte Marge ist weder Nettogewinn noch Steuererklärung. Berücksichtigen Sie bei Kennzahlen stets die Datenabdeckung.
+# TOP Sentinel: proaktive Kontrolle
+TOP Sentinel analysiert verfügbare Befunde im Verwaltungsprogramm, um betriebliche Probleme aufzudecken. Es ändert Daten nicht selbstständig.
+## Übersicht und Prioritäten
+- Öffnen Sie „TOP Sentinel“ in der oberen Leiste. Prüfen Sie die Übersicht, filtern Sie nach Priorität und öffnen Sie die Details. Nutzen Sie nach Datenänderungen „Prüfungen aktualisieren“.
+- Die Prüfungen umfassen Bestände unter Mindestwert, negative Margen, Termine mit gleicher Startzeit, auslaufende Gewährleistungen, nicht identifizierte Mitarbeiter und fehlende Arbeitsberichtsdaten oder Beträge.
+- Lesen Sie die Hinweisdaten und öffnen Sie die zugehörige Funktion, um Daten zu prüfen oder zu korrigieren. Eine nicht verfügbare oder unvollständige Prüfung bedeutet nicht, dass keine Probleme bestehen.
+## Proaktives Zentrum
+- Briefing: fasst die ersten fünf Hinweise nach Priorität zusammen. Health: zeigt Status und Abdeckung der Prüfungen, keine Gesamtbeurteilung der Unternehmensgesundheit.
+- Advisor: schlägt anhand der Befunde Maßnahmen vor, führt diese aber nicht aus. Guardian: zeigt Vorhandensein und Alter lokaler Sicherungen und ermöglicht ausdrückliche Archivprüfungen. Ein aktuelles Datum allein beweist keine Sicherungsintegrität.
+- Predict: zeigt deterministische Szenarien zu verlustbringenden Arbeiten und Lagerverbrauch anhand erfasster Daten. Es handelt sich nicht um eine Wahrscheinlichkeitsprognose; zukünftige Lieferungen werden nicht automatisch berücksichtigt.
+! Verwenden Sie Prioritäten als Orientierung, nicht als Diagnose oder verbindliche Anweisung. Modulbezeichnungen und Verfügbarkeit hängen von endgültiger Version und Tarif ab.
+# TOP Sentinel: technisches Gedächtnis und Simulationen
+Zusätzliche Werkzeuge vertiefen die Historie und erlauben wirtschaftliche und organisatorische Szenarien ohne Eingriff in das reale Archiv.
+## Technisches Gedächtnis
+- Wählen Sie Kunde und Einsatzkontext. Durchsuchen Sie abgeschlossene Tickets und prüfen Sie ursprüngliche Befunde und gegebenenfalls zugeordnete Geräte. Ergebnisse hängen von Historie, gemeinsamen Begriffen und Suchgrenzen ab.
+- Betrachten Sie einen ähnlichen Einsatz nicht als Beweis für die Ursache eines neuen Problems. Prüfen Sie vor Ort und aktualisieren Sie den Arbeitsbericht mit tatsächlichen Beobachtungen.
+## Wirtschaftssimulator
+- Erfassen Sie angenommene Erlöse und direkte Kosten und vergleichen Sie Marge und Kostenszenarien. Der Simulator kann einen hypothetischen Preis für eine Zielmarge angeben.
+- Die Ergebnisse sind Simulationen: Sie erzeugen keine Steuerdokumente und ändern Angebotspreise oder Buchhaltungsdaten nicht automatisch.
+## Übung und Sicherungsprüfungen
+- Starten Sie die Sentinel-Übung, um simulierte Hinweise und Korrekturen kennenzulernen. Das Demoszenario ist von realen Daten getrennt und kein Testmodus des gesamten Verwaltungsprogramms.
+- Die Sentinel-Sicherungsprüfung überprüft, sofern verfügbar, isolierte verschlüsselte Kopien; sie ersetzt das aktive Archiv nicht und zertifiziert keine Wiederherstellung auf einem anderen PC. Führen Sie eine geführte Wiederherstellung nur gemäß dem Sicherungskapitel durch.
+! Verwechseln Sie das lokale technische Gedächtnis nicht mit einer KI, die automatisch alle Unternehmensdaten kennt.
+# KI-Assistent und WhatsApp-Kommunikation
+Der KI-Assistent erstellt Entwürfe; WhatsApp ermöglicht betriebliche Kommunikation. Beide Funktionen erfordern menschliche Prüfung und Kontrolle.
+## KI-Assistent
+- Öffnen Sie den KI-Assistenten und wählen Sie den verfügbaren Anbieter: lokales Ollama, OpenAI oder OpenRouter. Ollama erfordert Installation und ein verfügbares Modell; externe Anbieter erfordern Konfiguration und können Kosten verursachen.
+- Geben oder fügen Sie den zu bearbeitenden Text ein. Prüfen Sie die Inhaltsvorschau, entfernen Sie unnötige personenbezogene Daten und Geheimnisse und bestätigen Sie die Verarbeitung ausdrücklich.
+- Lesen und korrigieren Sie das Ergebnis vor dem Kopieren ins Ticket oder Versand. Automatisches Maskieren einiger Kontaktdaten ist keine vollständige Anonymisierung. Geben Sie keine Zugangsdaten, vollständigen Datenbanken oder sensiblen Daten ein.
+## WhatsApp
+- Öffnen Sie „WhatsApp konfigurieren“ und wählen Sie den für Ihre Installation vorgesehenen Modus. Der Code umfasst Web, Desktop, Cloud und deaktiviert; die tatsächlich unterstützten Modi müssen im endgültigen Produkt bestätigt werden.
+- Wählen Sie beim Anlegen eines Tickets den Versand nur bei Bedarf und prüfen Sie Nummer und Einwilligung jedes Empfängers (Kunde und Mitarbeiter). Prüfen Sie im manuellen Modus die Nachricht vor dem Versand im Chat.
+- Das Ticket kann auch ohne Einwilligung, bei falscher Nummer oder nicht verfügbarem Anbieter gespeichert werden. Chatöffnung und Annahme durch den Anbieter beweisen keine Zustellung.
+! Wiederholen Sie keine Kommunikation mit ungewissem Ergebnis automatisch. Verwenden Sie bei Tests externer Dienste keine realen Daten.
+# Sicherung, Übertragung und Wiederherstellung
+Sicherungen sind für die Datenwiederherstellung unerlässlich. Lokale und portable Sicherungen dienen unterschiedlichen Zwecken.
+## Sicherung und Prüfung
+- Öffnen Sie „Sicherung und Wiederherstellung“. Prüfen Sie automatische Sicherungen und konfigurieren Sie Häufigkeit/Aufbewahrung und gegebenenfalls externen Speicherort gemäß verfügbaren Optionen. Erstellen Sie vor wichtigen Vorgängen eine manuelle Kopie.
+- Das Entwicklungsarchiv verwendet SQLCipher und Windows-DPAPI-Schutz. Eine lokale Kopie kann vom Windows-Schlüssel und -Profil abhängen; gehen Sie nicht davon aus, dass sie auf einem anderen PC funktioniert.
+- Erstellen Sie für die Übertragung eine portable .topbackup-Sicherung. Wählen Sie einen sicheren Speicherort, legen Sie ein Passwort mit mindestens 12 Zeichen fest und bewahren Sie es getrennt auf. Verwenden Sie die Sicherungsprüfung.
+## Geführte Wiederherstellung
+- Öffnen Sie auf einem PC mit kompatibler Version die geführte Wiederherstellung, wählen Sie die .topbackup-Datei und autorisieren Sie den Vorgang mit Windows Hello. Geben Sie das Sicherungspasswort ein und lesen Sie die Zusammenfassung.
+- Die Wiederherstellung ersetzt das aktive Archiv und führt zwei Archive nicht zusammen. Eine vorsorgliche Kopie ist vorgesehen: Prüfen Sie das Ziel und bestätigen Sie erst, wenn Sie sicher sind, dass die richtige Datei ausgewählt ist. Starten Sie die Anwendung anschließend neu.
+- Prüfen Sie wiederhergestellte Kunden, Tickets, Arbeitsberichte, Lager und Dokumente. Löschen Sie ältere Kopien erst nach geprüfter Wiederherstellung.
+! Löschen Sie Schlüssel, Datenbanken oder Wiederherstellungsdateien nicht manuell. Die endgültige Prüfung der DEV-1.8-Wiederherstellung auf einem zweiten PC bleibt eine Freigabeanforderung.
+# Kunden löschen und wiederherstellen
+Geschützte Wiederherstellung ist autorisierten Benutzern vorbehalten. Das Entfernen aus der Arbeitsansicht bedeutet keine sofortige Vernichtung aller Kopien.
+## Geschützte Löschung
+- Suchen Sie den Kunden in der Stammdatenverwaltung und prüfen Sie die Auswahl sorgfältig. Wählen Sie „Profil löschen“ und lesen Sie die Bestätigung; der gelöschte Datensatz verschwindet aus der Arbeitsliste.
+- Das dokumentierte Verfahren bewahrt eine verschlüsselte, 30 Tage wiederherstellbare Quarantäne und eine separate Historie der vorgesehenen Aktivitäten auf. Suchen, verschieben oder ändern Sie Dateien nicht manuell.
+## Administrative Wiederherstellung
+- Öffnen Sie Sicherung und Wiederherstellung und wählen Sie „Archiv gelöschter Kunden“. Bestätigen Sie Ihre Identität über Windows Hello. Das Fenster ist für autorisierten administrativen Zugriff reserviert.
+- Wählen Sie auf der Registerkarte „Wiederherstellbar“ den Kunden aus, prüfen Sie Ablaufdatum und Vorschau, wählen Sie „Kunden wiederherstellen“ und bestätigen Sie.
+- Beenden Sie den Vorgang bei abgelaufenem Zugriff, beschädigtem Archiv oder Konflikten mit aktiven Daten. Ersetzen Sie keinen vorhandenen Kundendatensatz.
+## Historie und Aufbewahrung
+- Rufen Sie auf der Registerkarte „Einsatzverlauf“ die verfügbaren historischen Informationen ab. Die Historie kann nach Ablauf der Quarantäne verfügbar bleiben; ältere Sicherungen können bereits gelöschte Daten enthalten.
+! 30 Tage sind die dokumentierte, von DEV17 übernommene Frist; prüfen Sie sie in Version 1.8. Aufbewahrungs- und Löschanforderungen gelten auch für externe Kopien.
+# Abonnements, Lizenz und Offlinezugriff
+Version 1.8 führt drei Tarifstufen ein. Diese Seite beschreibt die experimentelle, im Code geprüfte Funktionsmatrix, kein bereits käufliches kommerzielles Angebot.
+## Vorgesehene Tarife
+- Essential: Kunden, Mitarbeiter, Kalender, Tickets, Berichte, Sicherungen und Datenexport.
+- Business: zusätzlich Angebote, Lager, Lieferantenbestellungen, Gewährleistungen, WhatsApp und Sentinel-Basisfunktionen.
+- Enterprise: zusätzlich technisches Gedächtnis, KI, Predict, Health, Advisor, Guardian, Briefing und Simulator. Einige bestehende Werkzeuge sind noch zuzuordnen.
+## Lizenz prüfen
+- Rufen Sie im Lizenzfenster den geprüften Tarif und „Abonnements vergleichen“ auf. Die 1.8-Demo bietet ein Aktivierungsfenster mit maskiertem Codefeld, „Einfügen“ und „Lizenz prüfen“.
+- Der vorgesehene kommerzielle Ablauf verwendet einen Code nach verifizierter Zahlung und prüft ihn auf dem autorisierten Computer. Teilen Sie den Code nicht und kaufen Sie bei einem vorübergehenden Netzfehler nicht erneut.
+- Unterscheiden Sie „Lizenz abgelehnt“ von „Prüfung nicht verfügbar“. Nach der Entwicklungsrichtlinie kann ein gültiges Token höchstens 48 Stunden seit der letzten Prüfung gültig sein, ohne den bezahlten Zeitraum zu überschreiten. Dies ist keine kommerzielle Offlinezugriffsgarantie.
+## Tarifwechsel und Archive
+- Das Konzept sieht vor, bei einem Tarifwechsel nach unten das Lesen und Exportieren historischer Daten zu erhalten. Das separate schreibgeschützte Archiv befindet sich in Entwicklung; die vollständige Abdeckung muss vor Veröffentlichung geprüft werden.
+! Preise, Gerätelimits, Testphase, Verlängerungen und endgültige Bedingungen sind noch nicht genehmigt. Sandbox-Lizenzen gelten nicht für kommerziellen Verkauf oder Aktivierung.
+# Fehlerbehebung und bewährte Verfahren
+Prüfen Sie vor einer Wiederholung, ob die Daten bereits gespeichert wurden. Vermeiden Sie destruktive Maßnahmen zur Fehlerbehebung.
+## Häufige Probleme
+- Kunde oder Ticket nicht auffindbar: Setzen Sie Filter zurück, prüfen Sie Status, Schreibweise und ID. Erstellen Sie keine Duplikate, um Filter zu umgehen.
+- Eine Funktion ist nicht verfügbar: Prüfen Sie Tarif, Lizenzstatus und Version. Ein Netzfehler beweist keinen Ablauf des Abonnements.
+- PDF nicht sichtbar oder Druck nicht möglich: Prüfen Sie Pfad, Berechtigungen und Standardanzeigeprogramm sowie Druckerbereitschaft. Ändern Sie die Datenbank nicht zur Behebung eines Druckproblems.
+- Falscher Lagerbestand: Prüfen Sie Lagerort und Bewegungshistorie vor einer Korrektur. Import blockiert: Korrigieren Sie die Datei und lesen Sie die Vorschau erneut.
+- KI oder WhatsApp reagiert nicht: Prüfen Sie Konfiguration, Netzwerk, Anbieter und Versandstatus. Senden Sie ohne Nachweis nicht doppelt.
+## Archiv schützen
+- Halten Sie Windows aktuell, sperren Sie den PC beim Verlassen und teilen Sie keine PINs oder Passwörter. Bewahren Sie verschlüsselte Kopien auf separaten Datenträgern auf und testen Sie regelmäßig die Wiederherstellung.
+- Deinstallieren Sie bei schweren Fehlern nicht und löschen Sie keine Datenordner. Erfassen Sie Version, Fehlerbildschirm und ausgeführten Vorgang; entfernen Sie personenbezogene Daten und Geheimnisse aus Screenshots.
+## Support
+- Nutzen Sie den mit der kommerziellen Version veröffentlichten offiziellen Kanal. Stellen Sie nur die zur Reproduktion erforderlichen Informationen bereit; senden Sie keine Datenbanken, Sicherungen, Passwörter oder Lizenzcodes im Klartext.
+! Die Software ist kein System für elektronische Rechnungsstellung, zertifizierte digitale Signaturen, Steuerbuchhaltung oder Cloud-Synchronisierung für mehrere Benutzer.
