@@ -1,0 +1,228 @@
+# Installation and first launch
+Before entering company data, check that the installed version is authorised and that your data archive is protected.
+## Before you start
+- Use a Windows PC compatible with the distributed release. Development version 1.8 was prepared for Windows 11; final minimum requirements will be confirmed with the commercial package.
+- Install only the official package when it is published. The currently distributed beta 1.5.1 is a different product and does not necessarily contain the features described here.
+- DEV 1.8 uses a separate data profile. Do not manually rename, copy or replace databases from previous versions.
+## Initial configuration
+- Launch the program and choose a language from the side menu: Italian, English, Spanish, French or German. Select the light or dark theme according to your preference.
+- Open Help to view the tutorial and choose whether to display mouse-over hints. The tutorial guides you through the sections without creating or deleting data.
+- Check Backup and Restore before starting. Set a secure destination and verify a portable backup using test data.
+## Final check
+- Check that the language, theme and settings are correct. Before updating or transferring data, keep a previous copy and use only a compatible, verified migration procedure.
+! Do not use the development package as a commercial installation. A final 1.8 MSIX package is not yet available.
+# Finding your way around the interface
+The side menu groups the operational functions; the top bar provides shortcuts and information about program status.
+## Work areas
+- Master data: registering and managing customers, team members and job roles. Jobs: new, open, completed and permanent tickets; calendar and reports.
+- Inventory: items, stock balances, movements, quotes and archives. Tools: work reports and other organisational functions. TOP Sentinel: checks, evidence and proactive tools.
+- Backup and Restore: backup copies and recovery. Configure WhatsApp: communication settings. Help: tutorial and hints.
+## Controls and useful tips
+- Follow the highlighted section in the menu and use the internal arrows where available. If a function opens a window, close it when finished to return to your main work area.
+- Use Ctrl+C and Ctrl+V in compatible text fields. The context menu may offer copy, paste and selection; in compatible grids you can copy a cell, row or table. Copying is restricted in password fields.
+- F1 opens Help; Esc closes Help/Tutorial windows. Partial-match search filters help you find records. Reset clears filters, not data.
+## Saving and alerts
+- Save your work before changing screens. Always read confirmation prompts, particularly for deletions, restores, imports and external communications.
+! The exact position of controls may change in the final build. Quoted labels correspond to the controls identified in the source code or branch guides, translated here.
+# Customers, sites and team members
+Master data is the basis for tickets, quotes, reports and history. Check identity before creating or modifying a record.
+## Registering a customer
+- Open customer registration. In “Customer / Company name”, enter the customer's first and last name or company name. Telephone and address are optional.
+- If available, enter street and number, postal code, city, province and country. Check the data and select “Register Customer”. The customer will appear in the operational selection lists.
+- To edit a customer, search in customer management, select the record, update the details and use “Save Changes”. If an existing field is left blank, read the confirmation: do not delete data accidentally.
+## Additional sites
+- In customer management, select the record and open “Manage additional sites”. Register the different places where work is performed. When creating a ticket, select the appropriate site and check the selected address.
+## Registering a team member
+- Enter first and last name; telephone and job role are optional. Use “Register Team Member”. Add a new job role in the dedicated section if needed.
+- To edit a profile, select the team member and save. Before deleting a profile, check references to jobs; do not confuse this operation with protected recovery of deleted customers.
+! Fictional example: customer Studio Esempio, depot site; team member Luca Verdi. Do not use a customer with the same name without verifying their identity.
+# Jobs, tickets and calendar
+A ticket represents a task to be planned, performed and documented. The calendar displays appointments in chronological order.
+## Creating a ticket
+- Open the new job section and select a customer and team member. Check the contact details, job location and any additional site.
+- Set the appointment date and time, describe the request and check the text. Choose whether to create the ticket without notifications or with the available notifications; check the separate consents. Save the ticket.
+- Open the calendar and check the time and assigned team member. Use the ticket ID to find the job again.
+## Updating and completing
+- In open tickets, select the job and enter notes about the work performed. “Update Ticket” saves changes without completing the task.
+- When work is finished, check the notes and use “Close Ticket”, confirming the operation. The ticket moves to Completed.
+## Viewing and archiving
+- In completed tickets you can filter by first/last name, date and retention period. The Permanent section is for tickets archived using the features enabled by the licence.
+- Before permanent deletion, check reports and backups. A permanent ticket is not a backup; exporting a document does not preserve the entire archive.
+! If a ticket has been saved but the notification was not sent, do not create a duplicate: check ticket and message status separately.
+# Work reports, documents and statistics
+After a job, record what was actually done. Work report data contributes to reports and local checks.
+## Completing the work report
+- Open Tools, then Work Reports, and select the ticket. Enter duration, materials and notes. If a value has already been recorded, check it before editing; do not use zero as a placeholder.
+- Save and reopen the summary to verify the entry. Materials described in a work report do not automatically represent a stock issue.
+## Reports and export
+- In Reports, filter by customer and ticket status; check the preview. Use “Export Report TXT” or “Export Report PDF”, when permitted by the licence, and choose an appropriate folder.
+- For an individual job PDF, check any equipment, checklist, duration, notes and company heading. Open the generated file and check readability before sending or printing.
+- Printing uses the viewer associated with the document: choose the printer and check preview, orientation and number of copies.
+## Statistics
+- View counts by status, customer and team member, and average duration when available. Do not interpret missing data as zero. Profitability statistics are described in the relevant chapter.
+! PDF and TXT files are exported documents, not encrypted backups. Keep them in protected folders, particularly when they contain customer data.
+# Productivity tools
+Seven local tools help organise recurring tasks, procedures and technical information without requiring a dedicated external service.
+## Scheduling and checklists
+- Recurrences: record weekly, monthly or annual frequency and check dates in the calendar. A recurrence does not create new tickets on its own: create the ticket through the normal workflow when needed.
+- Checklists: select or customise a professional template, then apply it to an existing ticket. Tick tasks as they are performed; checklists are not proof of technical compliance.
+## Documentation and equipment
+- PDF work reports: complete the ticket summary and generate the document when the feature is permitted. Systems and equipment: associate the asset with the correct customer, then link the ticket to view its history.
+## Daily organisation
+- Reminders: view due tasks, overdue open tickets and reported overlaps. Alerts are local, not automatic SMS or email.
+- Statistics: view available counts and durations; use the report to verify the evidence.
+- Quick text templates: save recurring text; insert it into a new ticket after checking whether the description will be replaced. The template does not send the text or create the ticket.
+! The commercial plan allocation of certain legacy tools, including these modules, must be confirmed before launch.
+# Inventory: items, suppliers and locations
+Inventory distinguishes catalogue data from actual stock: registering an item does not mean that it is physically available.
+## Preparing master data
+- Open Inventory. Register suppliers and create the necessary locations, such as central warehouse, van or job site. Use clear names to avoid incorrect selections.
+- Create an item with a unique code and description. If available, specify unit of measure, supplier, cost, price and minimum stock. Quantities allow up to three decimal places, monetary amounts up to two.
+- Save and find the item in the catalogue. An initial stock greater than zero requires a valid location. Do not enter fictitious quantities at a non-existent location.
+## Reading stock balances
+- Select the item and view the summary by location. The total row is the sum of available stock in the registered locations.
+- Stock below the minimum is a signal to investigate. Distinguish ordered goods from goods already received: only the latter are available.
+## Organisation example
+- Register code FIL-001, description Example filter, unit pieces. Enter actual quantities separately in the warehouse and van. Check the total after each movement.
+! Do not assign an item with no stock to a fictitious location. Whether the location can be left empty on an individual screen must be verified in the final GUI test.
+# Stock movements, physical counts and barcodes
+Every change in availability must be recorded with the correct movement type to maintain a consistent history.
+## Recording movements
+- Receipt (IN): select the item, destination location and actual quantity received. Check and confirm.
+- Issue (OUT): select the item, location, quantity and associated ticket. The issue must not exceed available stock. Check the recorded movement.
+- Transfer: specify source, destination and quantity. Stock decreases at one location and increases at the other; the total is unchanged. Return: select the original issue and specify the quantity returned. Adjustment: use only for a verified and justified discrepancy.
+## Physical inventory count
+- Choose the item and location, count actual quantities and enter the result. Compare the count with the recorded balance before confirming the adjustment. If stock has changed in the meantime, refresh the preview.
+## Barcodes and labels
+- Associate a unique code with the item. You can type, paste or use a scanner that acts as a keyboard; preserve leading zeros.
+- Select the saved association for “PDF Labels”. Code 128 format, 1 to 100 copies, standard 90 × 42 mm or wide 190 × 42 mm label. Print the A4 PDF at 100% and verify that the scanner recognises the code.
+! QR codes are not promised in this revision: the module guide documents Code 128 barcodes. Do not duplicate a movement if the save result is uncertain.
+# Data imports and supplier orders
+Imports must be checked before confirmation. Supplier orders record what is expected and what has actually been received.
+## Importing data
+- Before importing, create a verified backup. Prepare a file with clear headers, unique item codes and consistent data. Select the file in the import procedure and check the automatic column mapping.
+- Check preview, errors, duplicates, units, prices and locations. Do not accept data exclusions without checking them; tax identification codes are not included in the new imported master data. Confirm only correct rows.
+- The verified inventory reader supports CSV, TXT, TSV and XLSX. Other formats and the mixed customer/team member/item import workflow require confirmation in the final package. Do not rename a file extension to convert it.
+## Orders and receipts
+- Create a draft, select the supplier and add items, quantities and prices. Check the document and export PDF if necessary. Send the order through your usual channel, then mark it as ordered.
+- When goods arrive, record the line, quantity received and location. For a partial delivery, record only what arrived and retain the outstanding quantity. Cancelling the outstanding quantity does not remove goods already received.
+! An order document is not an invoice and does not prove that the supplier received the message. Do not import unknown files or files containing unnecessary data.
+# Quotes and commercial archive
+A quote helps present a proposal to a customer while keeping internal information separate from what is delivered.
+## Preparing a quote
+- Open Quotes and create a new draft. Select the customer and enter the job description, information to show the customer, validity and terms.
+- Add a catalogue line or a free-text line for labour or services. Check quantity, internal cost and price. Edit, duplicate or remove incorrect lines; apply a fixed or percentage discount if needed.
+- Check subtotal and total, then save. VAT is not calculated by the documented module; a quote is not an invoice. Internal costs and margins must not appear in the customer copy.
+## Archiving, exporting and printing
+- Find the quote in Archive, select it and open the preview. Export PDF or TXT where available and check the heading, customer details and amounts. Print via the external viewer.
+- Record accepted or rejected status after the customer's actual decision. Decided quotes cannot be edited as drafts: duplicate them for a new proposal.
+## From quote to job
+- For an accepted quote, use “Create job from quote”. Check the transferred description, choose the site, appointment and team member, then save. The link does not automatically issue materials from stock.
+! Local acceptance is not a qualified digital signature and does not automatically generate payments, orders or invoices.
+# Company heading, photos, attachments and acknowledgement
+Customise documents with your business details and add evidence of work performed without confusing acknowledgement with a digital signature.
+## Company profile
+- In company settings, enter the business details to appear on documents. Select your logo and check proportions, readability and preview. The software brand is not the logo of the business using it.
+- Check the result in PDF and on paper before delivering documents to customers. Do not enter fiscal information that has not yet been confirmed.
+## Ticket attachments
+- In Tools / Work Reports, select the ticket and open “Photos, attachments and signature”. Add relevant before/after JPEG or PNG photos and PDF documents.
+- Photos are resized and EXIF metadata is removed. Documented limits are 100 items and 20 MiB per customer, 2 MiB per PDF. PDFs are not opened automatically.
+## Acknowledgement
+- Save the work report first, show the summary to the customer, collect the stated name and drawn mark using a mouse or touchscreen, then confirm.
+- If the summary changes, the previous acknowledgement is not included as valid in the new PDF. On export, choose whether to include photos and acknowledgement; attached PDFs are listed, not embedded.
+! A drawn acknowledgement is not a certified digital signature. Protect original files and copies exported outside the archive too.
+# Warranties, deadlines and profitability
+Operational data helps track deadlines and observe direct profitability without replacing accounting or professional advice.
+## Warranties and deadlines
+- Select the ticket and open “Warranties and deadlines”. Choose the type, labour or material, and add a description, start date and actual applicable end date.
+- Check deadlines in local reminders. Verify the contract and applicable rules before telling the customer about their rights: recorded dates do not determine them automatically. This module does not send automatic notices to customers.
+## Recording actual amounts
+- Enter revenue, materials, labour and other direct costs in euros excluding VAT. Record zero only when it represents an actual value. Inventory costs and quote revenue do not automatically populate all profitability fields.
+- Direct margin = recorded revenue minus recorded direct costs. Statistics cover completed jobs with recorded amounts and indicate data coverage.
+## Example
+- Revenue €250, materials €80, labour €70, other costs €20: direct margin €80. Any fixed costs, taxes or other unrecorded charges have not been deducted.
+! Direct margin is neither net profit nor a tax return. Always interpret indicators in light of data coverage.
+# TOP Sentinel: proactive monitoring
+TOP Sentinel analyses evidence available in the management software to help identify operational issues. It does not change data autonomously.
+## Dashboard and priorities
+- Open “TOP Sentinel” from the top bar. View the summary, filter by priority and open details. If you have changed data, use “Refresh checks”.
+- Checks include stock below minimum, negative margins, appointments with the same start time, expiring warranties, unidentified team members, and missing work report data or amounts.
+- Read the alert details and go to the relevant function to check or correct the data. An unavailable or partial check does not mean there are no problems.
+## Proactive centre
+- Briefing: summarises the first five alerts in priority order. Health: shows the status and coverage of checks, not an overall assessment of business health.
+- Advisor: suggests evidence-based actions; it does not execute them. Guardian: indicates the presence and age of local backups and allows explicit archive checks. A recent date alone does not prove backup integrity.
+- Predict: indicates deterministic scenarios concerning loss-making jobs and stock consumption, based on recorded data. It is not a probabilistic forecast and does not automatically account for future supplies.
+! Use priorities as guidance, not a diagnosis or binding instruction. Module names and availability depend on the final release and plan.
+# TOP Sentinel: memory and simulations
+Additional tools explore history and allow you to try economic and organisational scenarios without altering the real archive.
+## Technical memory
+- Select the customer and job context. Search completed tickets and check original evidence and any associated equipment. Results depend on history, shared terms and search limits.
+- Do not treat a similar job as proof of the cause of a new problem. Check on site and update the work report with actual observations.
+## Economic simulator
+- Enter hypothetical revenue and direct costs, then compare margin and cost-change scenarios. The simulator can suggest a hypothetical price for a target margin.
+- Results are simulations: they do not create tax documents or automatically change quote prices or accounting data.
+## Training and backup checks
+- Launch the Sentinel exercise to familiarise yourself with simulated alerts and corrections. The demonstration scenario is separate from real data; it is not a test mode for the entire management application.
+- When available, Sentinel's backup verification checks isolated encrypted copies; it does not replace the active archive or certify recovery on another PC. Perform guided restore only as described in the Backup chapter.
+! Do not confuse local technical memory with an AI engine that automatically knows all company data.
+# AI assistant and WhatsApp communications
+The AI assistant prepares drafts; WhatsApp enables operational communications. Both features require human review and control.
+## AI assistant
+- Open AI Assistant and choose an available provider: local Ollama, OpenAI or OpenRouter. Ollama requires installation and an available model; external providers require configuration and may incur costs.
+- Enter or paste the text to process. Check the content preview, remove unnecessary personal data and secrets, then explicitly confirm processing.
+- Read and correct the result before copying it to a ticket or sending it. Automatic masking of certain contact details is not full anonymisation. Do not enter credentials, entire databases or sensitive data.
+## WhatsApp
+- Open “Configure WhatsApp” and choose the mode provided by your installation. The code includes Web, Desktop, Cloud and disabled modes; the modes actually supported in the final product must be confirmed.
+- When creating a ticket, choose to send only if needed and check the number and consent of each recipient (customer and team member). In manual mode, check the message in the chat before sending.
+- A ticket can be saved even if consent is missing, the number is incorrect or the provider is unavailable. Opening a chat and provider acceptance do not prove delivery.
+! Do not automatically repeat communications with an uncertain outcome. Do not use real data during tests of external services.
+# Backup, transfer and restore
+Backups are essential for recovering data. A local backup and a portable backup serve different purposes.
+## Backup and verification
+- Open “Backup and Restore”. Check the status of automatic backups and set frequency/retention and any external destination according to available options. Create a manual copy before important operations.
+- The development archive uses SQLCipher and Windows DPAPI protection. A local copy may depend on the Windows key and profile; do not assume that it works on another PC.
+- To transfer data, create a portable .topbackup backup. Choose a secure destination, set a password of at least 12 characters and keep the password separately. Use backup verification.
+## Guided restore
+- On a PC with a compatible version, open guided restore, select the .topbackup file and authorise the operation with Windows Hello. Enter the backup password and read the summary.
+- Restore replaces the active archive; it does not merge two archives. A precautionary copy is provided for: check the destination and confirm only when certain of the chosen file. Restart the app when finished.
+- Check recovered customers, tickets, work reports, inventory and documents. Do not delete earlier copies until you have verified the recovery.
+! Do not manually delete keys, databases or recovery files. Definitive verification of DEV 1.8 restore on a second PC remains a release requirement.
+# Deleting and recovering a customer
+Protected recovery is restricted to authorised users. Removal from the operational view does not imply immediate destruction of all copies.
+## Protected deletion
+- Find the customer in master data management and carefully check the selection. Use “Delete Profile” and read the confirmation; the deleted record disappears from the operational list.
+- The documented procedure keeps an encrypted quarantine recoverable for 30 days and a separate history of the specified activities. Do not manually locate, move or modify the files.
+## Administrative recovery
+- Open Backup and Restore and select “Deleted customer archive”. Confirm your identity through Windows Hello. The window is restricted to authorised administrative access.
+- In the “Recoverable” tab, select the customer, check expiry and preview, then use “Restore customer” and confirm.
+- If access expires, the archive is corrupted or there is a conflict with active data, stop the operation. Do not replace an existing customer record.
+## History and retention
+- In the “Service history” tab, view available historical information. History may remain accessible after quarantine expires; older backups may contain data already removed.
+! 30 days is the documented retention period inherited from DEV17; verify it in the 1.8 release. Retention and deletion requirements must also be managed for external copies.
+# Subscriptions, licensing and offline access
+Version 1.8 introduces a three-tier structure. This page describes the experimental feature matrix checked in the code, not a commercial offer that can already be purchased.
+## Planned tiers
+- Essential: customers, team members, calendar, tickets, reports, backup and data exports.
+- Business: adds quotes, inventory, supplier orders, warranties, WhatsApp and basic Sentinel.
+- Enterprise: adds technical memory, AI, Predict, Health, Advisor, Guardian, Briefing and simulator. Some legacy tools still need to be classified.
+## Verifying the licence
+- In the licence window, view the verified plan and “Compare subscriptions”. The 1.8 demo includes an activation window with a masked code field, “Paste” and “Verify license”.
+- The intended commercial workflow uses a code obtained after verified payment and checks it on the authorised computer. Do not share the code or purchase again merely because of a temporary network error.
+- Distinguish “License denied” from “Verification unavailable”. Under the development policy, a valid token can last at most 48 hours after the last verification, without exceeding the paid period. This is not a commercial offline access guarantee.
+## Plan changes and archives
+- The design aims to preserve reading and exporting historical data on downgrade. The dedicated read-only archive is under development; full coverage must be verified before release.
+! Prices, device limits, trial, renewals and final terms have not yet been approved. Sandbox licences are not valid for commercial sales or activation.
+# Troubleshooting and good practices
+Before repeating an operation, check whether data has already been saved. Avoid destructive actions when trying to resolve errors.
+## Common problems
+- Cannot find a customer or ticket: clear filters, check status, spelling and ID. Do not create duplicates to bypass a filter.
+- A feature is unavailable: check plan, licence status and version. A network failure does not prove the subscription has expired.
+- PDF not visible or printing unavailable: check path, permissions and default viewer; check that the printer is ready. Do not alter the database to fix a printing problem.
+- Incorrect stock: check location and movement history before adjusting. Import blocked: correct the file and review the preview.
+- AI or WhatsApp not responding: check configuration, network, provider and sending status. Do not send twice without evidence.
+## Protecting the archive
+- Keep Windows updated, lock the PC when leaving it, and do not share PINs or passwords. Keep encrypted copies on separate media and test recovery periodically.
+- In case of serious errors, do not uninstall or delete data folders. Collect the version, error screenshot and operation performed; remove personal data or secrets from screenshots.
+## Support
+- Use the official channel published with the commercial release. Provide the minimum needed to reproduce the issue; do not send databases, backups, passwords or licence codes in plain text.
+! The software is not an electronic invoicing system, certified digital signature service, tax accounting system or multi-user cloud synchronisation system.
