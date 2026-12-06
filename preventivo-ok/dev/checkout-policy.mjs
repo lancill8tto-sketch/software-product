@@ -2,6 +2,7 @@
 // No personal/quote data, no network, no storage. Policy MUST be supplied by trusted server config.
 // Never enable from client values. Immediate execution must be classified by legal counsel.
 // Returning ok does not prove payment, record consent, authorize a credit or prove delivery.
+import {approvedPrices} from "./product-catalog.mjs";
 export function validateCheckout(body, policy) {
   const fail=(reason)=>({ok:false,reason});
   if(!policy || policy.enabled!==true || policy.legalApproved!==true || policy.privacyApproved!==true || policy.deliveryApproved!==true || policy.paymentApproved!==true || policy.priceApproved!==true || policy.withdrawalApproved!==true) return fail("RELEASE_BLOCKED");
@@ -18,7 +19,9 @@ export function validateCheckout(body, policy) {
   } else return fail("INVALID_EXECUTION_MODE");
   const p=policy.products[body.product];
   if(!p||!Number.isSafeInteger(p.priceCents)||p.priceCents<=0||p.currency!=="EUR"||!Number.isSafeInteger(p.credits)||p.credits<1) return fail("PRICE_NOT_CONFIGURED");
-  return {ok:true,order:{product:body.product,priceCents:p.priceCents,currency:p.currency,credits:p.credits,termsVersion:body.termsVersion,privacyVersion:body.privacyVersion,termsAccepted:true,privacyAcknowledged:true,executionMode:body.executionMode,earlyExecutionRequested:body.earlyExecutionRequested,lossAfterCompletionAcknowledged:body.lossAfterCompletionAcknowledged}};
+  const approved=approvedPrices[body.product];
+  if(!approved||p.priceCents!==approved.priceCents||p.currency!==approved.currency||p.credits!==approved.credits) return fail("CATALOG_MISMATCH");
+  return {ok:true,order:{product:body.product,priceCents:p.priceCents,currency:p.currency,credits:p.credits,maxDocuments:approved.documents,termsVersion:body.termsVersion,privacyVersion:body.privacyVersion,termsAccepted:true,privacyAcknowledged:true,executionMode:body.executionMode,earlyExecutionRequested:body.earlyExecutionRequested,lossAfterCompletionAcknowledged:body.lossAfterCompletionAcknowledged}};
 }
 
 export const releasePolicy = Object.freeze({enabled:false,legalApproved:false,privacyApproved:false,deliveryApproved:false,paymentApproved:false,priceApproved:false,withdrawalApproved:false,termsVersion:"",privacyVersion:"",products:Object.freeze({})});
