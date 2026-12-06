@@ -11,7 +11,7 @@ Stato: NO-GO commerciale. Non distribuire il motore come file offline; il preced
 7. Cancellazione logica sessione e azzeramento UI. Nessun recupero remoto dei preventivi.
 
 ## Gate obbligatori prima del lancio
-- [ ] P.IVA e identità legale, inquadramento fiscale, venditore effettivo e prezzi.
+- [ ] P.IVA e identità legale, inquadramento fiscale, venditore effettivo e trattamento fiscale. Prezzi commerciali approvati: CHECK 4,99 EUR / 1 preventivo; COMPARE 11,90 EUR / fino a 3 preventivi.
 - [ ] Revisione legale dei testi e pubblicazione informativa effettiva.
 - [ ] Contratti/ruoli fornitori, retention, trasferimenti, valutazione GDPR e DPIA.
 - [ ] Cookie/log/network audit, nessuna fuga di dati in traffico, errori, URL o email.
@@ -22,3 +22,5 @@ Stato: NO-GO commerciale. Non distribuire il motore come file offline; il preced
 - [ ] Invio email senza backend MYTICS, niente chiavi nel client, collaudo consegna.
 - [ ] Test E2E Windows e browser mobile, revisione finale.
 Fino a tutti i gate approvati: nessun checkout, nessun upload, nessun invio.
+
+Catalogo approvato: dev/product-catalog.mjs. Verificare identità di prodotto, prezzo, valuta e limite documenti anche nei webhook del provider; i test usano configurazioni simulate. Nessuna attivazione live.
