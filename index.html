@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="it">
 <head>
   <meta charset="utf-8">
@@ -178,6 +178,11 @@
     @media(min-width:1500px){.product-identity .product-logo{display:none}}
     @media(max-width:1100px){.nav{flex-wrap:wrap;gap:16px}.nav-links{order:3;justify-content:space-between;width:100%;flex-wrap:wrap;padding-top:8px}.company-logo{width:164px;height:123px}}
     @media(max-width:480px){.company-logo{width:136px;height:102px}.nav{gap:10px}.nav .pill{white-space:normal;text-align:center;max-width:145px}.product-identity .product-logo{width:34px;height:51px}}
+    .mor-notice{max-width:840px;margin:0 auto 30px;padding:24px;border:1px solid var(--cyan);border-left:5px solid var(--orange,#ff941f);border-radius:16px;background:#082541;color:#f5faff;font-size:16px;line-height:1.65}
+    .mor-notice h3{margin:0 0 12px;color:var(--cyan);font-size:clamp(20px,2.4vw,25px);line-height:1.3}
+    .mor-notice p{margin:10px 0}
+    .mor-notice a{color:#75e8ff;text-decoration:underline;text-underline-offset:3px}
+    .mor-notice .mor-status{font-weight:700;color:#ffbd68}
   </style>
 </head>
 <body>
@@ -188,7 +193,7 @@
           <img class="company-logo" src="./mytics-logo.webp" alt="MYTICS Solution — Soft...ware for hard job" width="300" height="225" loading="eager">
         </a>
         <div class="nav-links">
-          <a href="#funzionalita">Funzionalità</a><a href="#aziende">Per le aziende</a><a href="#progetto">Il progetto</a><a href="#prodotti">Software</a><a href="./preventivo-ok/">Preventivo OK</a><a href="#manuali">Manuali</a><a href="./privacy/team-organizer-pro/">Privacy</a><a href="#contatti">Contatti</a>
+          <a href="#funzionalita">Funzionalità</a><a href="#aziende">Per le aziende</a><a href="#progetto">Il progetto</a><a href="#prodotti">Software</a><a href="./preventivo-ok/">Preventivo OK</a><a href="#manuali">Manuali</a><a href="#pagamenti-top">Pagamenti</a><a href="./rimborsi/team-organizer-pro/">Rimborsi e recesso</a><a href="./privacy/team-organizer-pro/">Privacy</a><a href="#contatti">Contatti</a>
         </div>
         <a class="pill" href="#contatti">Richiedi informazioni <span aria-hidden="true">↗</span></a>
       </nav>
@@ -310,8 +315,15 @@
         <div class="section-title">
           <div class="bar"></div>
           <h2 id="manuals-title">Manuali utente / User manuals</h2>
-          <p>Team Organizer PRO 1.8 · Documentazione preliminare gratuita in cinque lingue. Offerta in preparazione per aziende, professionisti e consumatori privati (B2B e B2C): prova gratuita di 15 giorni (fino a 10 PC, senza rinnovo automatico). I manuali illustrano anche preventivi, rapportini di intervento, gestione del magazzino, operatività locale e assistente AI; le funzioni dipendono dal piano previsto.</p><p><strong>Listino mensile B2B (IVA esclusa):</strong> Essential € 19,90; Business € 34,90 (extra € 9,90); Enterprise € 69,90 (extra € 8,90).</p><p><strong>Listino mensile B2C Italia (IVA ordinaria 22% inclusa):</strong> Essential € 24,28; Business € 42,58 (extra € 12,08); Enterprise € 85,28 (extra € 10,86). Il totale effettivo, comprensivo di imposte e supplementi, sarà indicato da Paddle prima dell'ordine.</p><p>Per i consumatori si applica il diritto di recesso nei casi previsti dalla legge, distinto dalla disdetta del rinnovo. Per acquisti effettuati tramite Paddle: <a href="https://paddle.net/">portale clienti</a> · <a href="https://www.paddle.com/legal/refund-policy">politica rimborsi e recesso</a>. Vendite non ancora attive.</p>
+          <p>Team Organizer PRO 1.8 · Documentazione preliminare gratuita in cinque lingue. Offerta in preparazione per aziende, professionisti e consumatori privati (B2B e B2C): prova gratuita di 15 giorni (fino a 10 PC, senza rinnovo automatico). I manuali illustrano anche preventivi, rapportini di intervento, gestione del magazzino, operatività locale e assistente AI; le funzioni dipendono dal piano previsto.</p><p><strong>Listino mensile B2B (IVA esclusa):</strong> Essential € 19,90; Business € 34,90 (extra € 9,90); Enterprise € 69,90 (extra € 8,90).</p><p><strong>Listino mensile B2C Italia (IVA ordinaria 22% inclusa):</strong> Essential € 24,28; Business € 42,58 (extra € 12,08); Enterprise € 85,28 (extra € 10,86). Il totale effettivo, comprensivo di imposte e supplementi, sarà indicato da Paddle prima dell'ordine.</p><p>Per i consumatori si applica il diritto di recesso nei casi previsti dalla legge, distinto dalla disdetta del rinnovo. Per acquisti effettuati tramite Paddle: <a href="https://paddle.net/">portale clienti</a> · <a href="./rimborsi/team-organizer-pro/">rimborsi e recesso TOP</a>. Vendite non ancora attive.</p>
         </div>
+        <aside id="pagamenti-top" class="mor-notice" aria-labelledby="pagamenti-top-title">
+          <h3 id="pagamenti-top-title">Paddle: rivenditore e Merchant of Record</h3>
+          <p>Per i futuri acquisti di <strong>Team Organizer PRO</strong> effettuati tramite il checkout Paddle, <strong>Paddle agirà come rivenditore e Merchant of Record</strong>: gestirà pagamento, fatturazione della transazione e relative imposte, oltre alla gestione di rinnovi, disdette e rimborsi secondo le condizioni applicabili.</p>
+          <p><strong>MYTICS Solution</strong> resta responsabile dello sviluppo del software, della fornitura della licenza e dell’assistenza tecnica: <a href="mailto:teamorganizerpro.dev@outlook.com">teamorganizerpro.dev@outlook.com</a>.</p>
+          <p><a href="https://paddle.net/">Assistenza pagamenti e gestione abbonamento Paddle</a> · <a href="./rimborsi/team-organizer-pro/">Rimborsi e recesso TOP</a> · <a href="https://www.paddle.com/legal/buyer-terms">Condizioni di acquisto Paddle</a></p>
+          <p class="mor-status">Vendite non ancora attive. Il totale finale e le condizioni applicabili saranno mostrati prima dell’ordine. Restano salvi i diritti inderogabili del cliente.</p>
+        </aside>
         <div class="features">
           <article class="feature" lang="it" style="min-height:0;display:flex;flex-direction:column;gap:10px"><h3 style="margin:0">Italiano</h3><p>Manuale utente · 1.8 · PDF · 21 pag.</p><a class="pill secondary" style="white-space:normal;text-align:center;margin-top:auto" href="./manuals/team-organizer-pro-1.8-it.pdf" download="Team_Organizer_PRO_1.8_it.pdf">Scarica PDF</a><a href="./manuals/aggiornamento-20261206.html#it">Aggiornamento 06/12</a></article>
           <article class="feature" lang="en" style="min-height:0;display:flex;flex-direction:column;gap:10px"><h3 style="margin:0">English</h3><p>User manual · 1.8 · PDF · 21 pag.</p><a class="pill secondary" style="white-space:normal;text-align:center;margin-top:auto" href="./manuals/team-organizer-pro-1.8-en.pdf" download="Team_Organizer_PRO_1.8_en.pdf">Download PDF</a><a href="./manuals/aggiornamento-20261206.html#en">Update 06/12</a></article>
@@ -323,7 +335,6 @@
       </section>
     </main>
   </div>
-  <footer id="contatti"><div class="shell foot"><span>© 2026 MYTICS Solution · Sito di presentazione</span><span>Contatto: <a href="mailto:teamorganizerpro.dev@outlook.com">teamorganizerpro.dev@outlook.com</a> · <a href="./privacy/team-organizer-pro/">Informativa privacy TOP 1.8</a> · <a href="https://lancill8tto-sketch.github.io/team-organizer-pro-privacy/">Condizioni precedenti (in revisione)</a> · <a href="https://github.com/lancill8tto-sketch/team-organizer-pro-privacy/pull/1">Bozza aggiornata B2B/B2C (GitHub, non in vigore)</a></span></div></footer>
+  <footer id="contatti"><div class="shell foot"><span>© 2026 MYTICS Solution · Sito di presentazione</span><span>Contatto: <a href="mailto:teamorganizerpro.dev@outlook.com">teamorganizerpro.dev@outlook.com</a> · <a href="./privacy/team-organizer-pro/">Informativa privacy TOP 1.8</a> · <a href="./rimborsi/team-organizer-pro/">Rimborsi e recesso TOP</a> · <a href="https://lancill8tto-sketch.github.io/team-organizer-pro-privacy/">Condizioni precedenti (in revisione)</a> · <a href="https://github.com/lancill8tto-sketch/team-organizer-pro-privacy/pull/1">Bozza aggiornata B2B/B2C (GitHub, non in vigore)</a></span></div></footer>
 </body>
 </html>
-
