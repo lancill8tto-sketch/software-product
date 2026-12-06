@@ -183,6 +183,20 @@
     .mor-notice p{margin:10px 0}
     .mor-notice a{color:#75e8ff;text-decoration:underline;text-underline-offset:3px}
     .mor-notice .mor-status{font-weight:700;color:#ffbd68}
+    .plans-scroll{overflow-x:auto;border:1px solid #315472;border-radius:16px;margin:24px 0 18px;background:#082541}
+    .plans-scroll:focus-visible{outline:3px solid var(--orange,#ff941f);outline-offset:4px}
+    .plans-table{width:100%;min-width:880px;border-collapse:collapse;font-size:16px;line-height:1.55;text-align:left}
+    .plans-table caption{text-align:left;padding:18px 20px;color:#c0d2e3;font-size:16px}
+    .plans-table th,.plans-table td{padding:16px 18px;border-top:1px solid #315472;vertical-align:top}
+    .plans-table thead th{background:#123756;color:#f5faff;font-weight:700}
+    .plans-table tbody th{color:#ffb35c}
+    .plans-table tbody tr:nth-child(even){background:#102e4c}
+    .plans-table small{display:block;color:#c0d2e3;font-size:14px}
+    .plans-details{max-width:900px;margin:0 auto 28px;color:#c0d2e3;font-size:16px;line-height:1.65}
+    .plans-details p{margin:12px 0}
+    .plans-details strong{color:#f5faff}
+    .plans-details a{color:#75e8ff;text-decoration:underline;text-underline-offset:3px}
+    .plans-status{color:#ffbd68!important;font-weight:700}
   </style>
 </head>
 <body>
@@ -193,7 +207,7 @@
           <img class="company-logo" src="./mytics-logo.webp" alt="MYTICS Solution — Soft...ware for hard job" width="300" height="225" loading="eager">
         </a>
         <div class="nav-links">
-          <a href="#funzionalita">Funzionalità</a><a href="#aziende">Per le aziende</a><a href="#progetto">Il progetto</a><a href="#prodotti">Software</a><a href="./preventivo-ok/">Preventivo OK</a><a href="#manuali">Manuali</a><a href="#pagamenti-top">Pagamenti</a><a href="./rimborsi/team-organizer-pro/">Rimborsi e recesso</a><a href="./privacy/team-organizer-pro/">Privacy</a><a href="#contatti">Contatti</a>
+          <a href="#funzionalita">Funzionalità</a><a href="#aziende">Per le aziende</a><a href="#progetto">Il progetto</a><a href="#prodotti">Software</a><a href="./preventivo-ok/">Preventivo OK</a><a href="#abbonamenti">Abbonamenti</a><a href="#manuali">Manuali</a><a href="#pagamenti-top">Pagamenti</a><a href="./rimborsi/team-organizer-pro/">Rimborsi e recesso</a><a href="./privacy/team-organizer-pro/">Privacy</a><a href="#contatti">Contatti</a>
         </div>
         <a class="pill" href="#contatti">Richiedi informazioni <span aria-hidden="true">↗</span></a>
       </nav>
@@ -311,11 +325,33 @@
           <article class="feature"><div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="5" y="4" width="17" height="24" rx="3"/><path d="M9 10h9M9 15h7"/><circle cx="23" cy="21" r="6" fill="#0b3756"/><path d="m20 21 2 2 4-5"/></svg></div><h3>PREVENTIVO OK</h3><p>Progetto in sviluppo per chi riceve preventivi di ristrutturazione e impianti: prezzi, IVA e voci da chiarire.</p><div class="actions"><a class="pill secondary" href="./preventivo-ok/">Scopri PREVENTIVO OK</a></div></article>
         </div>
       </section>
-      <section id="manuali" class="section shell" aria-labelledby="manuals-title">
+      <section id="abbonamenti" class="section shell" aria-labelledby="plans-title">
         <div class="section-title">
           <div class="bar"></div>
-          <h2 id="manuals-title">Manuali utente / User manuals</h2>
-          <p>Team Organizer PRO 1.8 · Documentazione preliminare gratuita in cinque lingue. Offerta in preparazione per aziende, professionisti e consumatori privati (B2B e B2C): prova gratuita di 15 giorni (fino a 10 PC, senza rinnovo automatico). I manuali illustrano anche preventivi, rapportini di intervento, gestione del magazzino, operatività locale e assistente AI; le funzioni dipendono dal piano previsto.</p><p><strong>Listino mensile B2B (IVA esclusa):</strong> Essential € 19,90; Business € 34,90 (extra € 9,90); Enterprise € 69,90 (extra € 8,90).</p><p><strong>Listino mensile B2C Italia (IVA ordinaria 22% inclusa):</strong> Essential € 24,28; Business € 42,58 (extra € 12,08); Enterprise € 85,28 (extra € 10,86). Il totale effettivo, comprensivo di imposte e supplementi, sarà indicato da Paddle prima dell'ordine.</p><p>Per i consumatori si applica il diritto di recesso nei casi previsti dalla legge, distinto dalla disdetta del rinnovo. Per acquisti effettuati tramite Paddle: <a href="https://paddle.net/">portale clienti</a> · <a href="./rimborsi/team-organizer-pro/">rimborsi e recesso TOP</a>. Vendite non ancora attive.</p>
+          <h2 id="plans-title">Abbonamenti Team Organizer PRO 1.8</h2>
+          <p>Confronta canoni mensili, PC inclusi e postazioni aggiuntive.</p>
+          <p class="plans-status">Listino in preparazione · Vendite non ancora attive.</p>
+        </div>
+        <div class="plans-scroll" role="region" aria-labelledby="plans-title" aria-describedby="plans-scroll-help" tabindex="0">
+          <table class="plans-table">
+            <caption>Canoni mensili per abbonamento. Supplementi mensili per ciascun PC oltre quelli inclusi.</caption>
+            <thead>
+              <tr><th scope="col">Piano</th><th scope="col">Canone B2B<small>IVA esclusa</small></th><th scope="col">Canone B2C Italia<small>IVA ordinaria 22% inclusa</small></th><th scope="col">PC inclusi</th><th scope="col">PC massimi<small>Totali per abbonamento</small></th><th scope="col">Ogni PC aggiuntivo B2B<small>IVA esclusa</small></th><th scope="col">Ogni PC aggiuntivo B2C Italia<small>IVA ordinaria 22% inclusa</small></th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Essential</th><td>€ 19,90 / mese</td><td>€ 24,28 / mese</td><td>1</td><td>1</td><td>Non disponibili</td><td>Non disponibili</td></tr>
+              <tr><th scope="row">Business</th><td>€ 34,90 / mese</td><td>€ 42,58 / mese</td><td>2</td><td>10</td><td>€ 9,90 / mese</td><td>€ 12,08 / mese</td></tr>
+              <tr><th scope="row">Enterprise</th><td>€ 69,90 / mese</td><td>€ 85,28 / mese</td><td>5</td><td>20</td><td>€ 8,90 / mese</td><td>€ 10,86 / mese</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="plans-details">
+          <p id="plans-scroll-help">Su schermi stretti puoi scorrere la tabella in orizzontale per leggere tutte le colonne.</p>
+          <p><strong>Come si contano i PC.</strong> Il massimo comprende i PC inclusi: Business consente fino a 8 PC aggiuntivi (10 totali), Enterprise fino a 15 (20 totali). Essential non prevede postazioni aggiuntive. Il canone totale è il canone base più il supplemento moltiplicato per i PC aggiuntivi acquistati; nessun supplemento è dovuto per i PC già inclusi.</p>
+          <p><strong>Prova gratuita prevista:</strong> 15 giorni, fino a 10 PC, senza carta e senza rinnovo automatico a pagamento. La prova non si converte automaticamente in un abbonamento.</p>
+          <p><strong>Abbonamenti a pagamento:</strong> fatturazione mensile con rinnovo automatico, salvo disdetta. Il prezzo totale, la periodicità e le postazioni acquistate saranno mostrati e accettati nel checkout prima dell’ordine. Le postazioni aggiuntive richiedono un acquisto esplicito: non vengono addebitate automaticamente.</p>
+          <p>I prezzi B2B sono al netto dell’IVA; gli importi B2C riportati sono riferiti all’Italia con IVA ordinaria al 22%. Il totale effettivo, comprensivo delle imposte applicabili e degli eventuali supplementi, sarà indicato da Paddle prima dell’ordine.</p>
+          <p><a href="./rimborsi/team-organizer-pro/">Recesso, rimborsi e disdetta</a> · <a href="./manuals/aggiornamento-20261206.html#it">Dettaglio e limiti dell’offerta nei manuali aggiornati</a>. Le funzionalità dipendono dal piano e dalla versione distribuita; i limiti di postazioni non certificano la capacità della rete LAN P2P pilota.</p>
         </div>
         <aside id="pagamenti-top" class="mor-notice" aria-labelledby="pagamenti-top-title">
           <h3 id="pagamenti-top-title">Paddle: rivenditore e Merchant of Record</h3>
@@ -324,6 +360,13 @@
           <p><a href="https://paddle.net/">Assistenza pagamenti e gestione abbonamento Paddle</a> · <a href="./rimborsi/team-organizer-pro/">Rimborsi e recesso TOP</a> · <a href="https://www.paddle.com/legal/buyer-terms">Condizioni di acquisto Paddle</a></p>
           <p class="mor-status">Vendite non ancora attive. Il totale finale e le condizioni applicabili saranno mostrati prima dell’ordine. Restano salvi i diritti inderogabili del cliente.</p>
         </aside>
+      </section>
+      <section id="manuali" class="section shell" aria-labelledby="manuals-title">
+        <div class="section-title">
+          <div class="bar"></div>
+          <h2 id="manuals-title">Manuali utente / User manuals</h2>
+          <p>Team Organizer PRO 1.8 · Documentazione preliminare gratuita in cinque lingue. Offerta in preparazione per aziende, professionisti e consumatori privati (B2B e B2C): prova gratuita di 15 giorni (fino a 10 PC, senza rinnovo automatico). I manuali illustrano anche preventivi, rapportini di intervento, gestione del magazzino, operatività locale e assistente AI; le funzioni dipendono dal piano previsto.</p><p>Consulta la <a href="#abbonamenti">tabella completa degli abbonamenti</a> per canoni, PC inclusi, postazioni aggiuntive e limiti di ogni piano.</p>
+        </div>
         <div class="features">
           <article class="feature" lang="it" style="min-height:0;display:flex;flex-direction:column;gap:10px"><h3 style="margin:0">Italiano</h3><p>Manuale utente · 1.8 · PDF · 21 pag.</p><a class="pill secondary" style="white-space:normal;text-align:center;margin-top:auto" href="./manuals/team-organizer-pro-1.8-it.pdf" download="Team_Organizer_PRO_1.8_it.pdf">Scarica PDF</a><a href="./manuals/aggiornamento-20261206.html#it">Aggiornamento 06/12</a></article>
           <article class="feature" lang="en" style="min-height:0;display:flex;flex-direction:column;gap:10px"><h3 style="margin:0">English</h3><p>User manual · 1.8 · PDF · 21 pag.</p><a class="pill secondary" style="white-space:normal;text-align:center;margin-top:auto" href="./manuals/team-organizer-pro-1.8-en.pdf" download="Team_Organizer_PRO_1.8_en.pdf">Download PDF</a><a href="./manuals/aggiornamento-20261206.html#en">Update 06/12</a></article>
