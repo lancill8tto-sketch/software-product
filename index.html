@@ -168,7 +168,29 @@
     .plans-details a{color:#75e8ff;text-decoration:underline;text-underline-offset:3px}
     .plans-status{color:#ffbd68!important;font-weight:700}
   
-.catalog-hero{padding:64px 0 16px;text-align:center}.catalog-hero h1{font-size:clamp(36px,6vw,68px);line-height:1.08;letter-spacing:-1.6px;margin:15px 0}.catalog-hero .lead{max-width:680px;margin:20px auto}.catalog-hero img{width:min(230px,60%);height:auto}.catalog-hero .actions{justify-content:center}.nav-links{flex-wrap:wrap;gap:16px}.catalog-hero h1 em{color:var(--cyan);font-style:normal}</style></head><body><div class="page"><header class="shell"><nav class="nav" aria-label="Navigazione principale"><a href="./" class="identity company-identity" aria-label="MYTICS Solution — Home"><img class="company-logo" src="./mytics-logo.webp" alt="MYTICS Solution — Soft...ware for hard job" width="300" height="225" loading="eager"></a><div class="nav-links"><a href="./">Home</a><a href="./team-organizer-pro/">Team Organizer PRO</a><a href="./preventivo-ok/">PREVENTIVO OK</a><a href="#contatti">Contatti</a></div><a class="pill" href="./#prodotti">Tutti i prodotti</a></nav></header><main id="inizio"><section class="catalog-hero shell" aria-labelledby="hero-title"><img src="./mytics-logo.webp" alt="MYTICS Solution" width="300" height="225"><div class="eyebrow">Software MYTICS Solution</div><h1 id="hero-title">Software per il <em>tuo lavoro.</em></h1><p class="slogan">Soft...ware for hard job</p><p class="lead">Soluzioni software per organizzare l’attività e valutare i preventivi. Scopri ogni prodotto nella sua pagina dedicata.</p></section><section class="section shell" id="prodotti" aria-labelledby="products-title">
+.catalog-hero{padding:64px 0 16px;text-align:center}.catalog-hero h1{font-size:clamp(36px,6vw,68px);line-height:1.08;letter-spacing:-1.6px;margin:15px 0}.catalog-hero .lead{max-width:680px;margin:20px auto}.catalog-hero img{width:min(230px,60%);height:auto}.catalog-hero .actions{justify-content:center}.nav-links{flex-wrap:wrap;gap:16px}.catalog-hero h1 em{color:var(--cyan);font-style:normal}
+/* Homepage only — fixed technology backdrop, 06/12/2026 */
+body{background-color:#06152b;background-image:linear-gradient(180deg,rgba(3,13,30,.46),rgba(3,13,30,.69)),url('./mytics-background.webp');background-position:center center;background-size:cover;background-repeat:no-repeat;background-attachment:fixed}
+.page{background:transparent}
+.page::before{display:none}
+.nav{background:rgba(4,17,36,.64);padding-inline:16px;border-radius:0 0 16px 16px}
+.catalog-hero{padding:clamp(64px,10vh,120px) 24px clamp(52px,8vh,92px);min-height:clamp(360px,54vh,560px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-shadow:0 2px 12px #020a18}
+.catalog-hero h1{max-width:980px}
+.catalog-hero .lead{color:#e6f4ff}
+#prodotti{padding:40px 32px 64px}
+#prodotti .section-title{text-shadow:0 2px 8px #000}
+#prodotti .section-title p{color:#e2eef8}
+#prodotti .features{gap:22px}
+#prodotti .feature{display:flex;flex-direction:column;min-width:0;padding:26px;background:linear-gradient(145deg,rgba(13,42,76,.94),rgba(5,22,44,.95))}
+#prodotti .feature h3{font-size:clamp(20px,2.1vw,25px)}
+#prodotti .feature p{font-size:15px;line-height:1.6}
+#prodotti .feature .actions{margin-top:auto;padding-top:24px}
+#prodotti .pill{white-space:normal;text-align:center}
+.bottom{text-shadow:0 2px 8px #000;padding:52px 24px 64px}
+.bottom p{color:#e2eef8}
+@media(max-width:780px){body{background-attachment:scroll;background-size:cover}.catalog-hero{padding:58px 18px 48px;min-height:0}#prodotti{padding:28px 18px 42px}.nav{padding-inline:10px}}
+@media(prefers-reduced-motion:reduce){body{background-attachment:scroll}}
+</style></head><body><div class="page"><header class="shell"><nav class="nav" aria-label="Navigazione principale"><a href="./" class="identity company-identity" aria-label="MYTICS Solution — Home"><img class="company-logo" src="./mytics-logo.webp" alt="MYTICS Solution — Soft...ware for hard job" width="300" height="225" loading="eager"></a><div class="nav-links"><a href="./">Home</a><a href="./team-organizer-pro/">Team Organizer PRO</a><a href="./preventivo-ok/">PREVENTIVO OK</a><a href="#contatti">Contatti</a></div><a class="pill" href="./#prodotti">Tutti i prodotti</a></nav></header><main id="inizio"><section class="catalog-hero shell" aria-labelledby="hero-title"><div class="eyebrow">Software MYTICS Solution</div><h1 id="hero-title">Software per il <em>tuo lavoro.</em></h1><p class="slogan">Soft...ware for hard job</p><p class="lead">Soluzioni software per organizzare l’attività e valutare i preventivi. Scopri ogni prodotto nella sua pagina dedicata.</p></section><section class="section shell" id="prodotti" aria-labelledby="products-title">
         <div class="section-title"><div class="bar"></div><h2 id="products-title">I prodotti MYTICS Solution.</h2><p>Software per il lavoro e strumenti per scegliere con più informazioni. Un unico marchio.</p></div>
         <div class="features" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));max-width:1050px;margin:auto">
           <article class="feature"><div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="4" y="5" width="24" height="18" rx="3"/><path d="M10 28h12M16 23v5M9 12h14M9 16h9"/></svg></div><h3>Team Organizer PRO</h3><p>Gestionale Windows per clienti, collaboratori, agenda e interventi.</p><div class="actions"><a class="pill secondary" href="./team-organizer-pro/">Scopri il gestionale</a></div></article>
