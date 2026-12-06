@@ -507,3 +507,9 @@ const cases=[
 for(const [name,body,config,expected] of cases) test(name,()=>assert.equal(validateCheckout(body,config).ok,expected));
 test("production default remains blocked",()=>assert.equal(validateCheckout(cases[0][1],releasePolicy).reason,"RELEASE_BLOCKED"));
 test("price only from server policy",()=>assert.equal(validateCheckout(cases[0][1],policy).order.priceCents,499));
+
+const valid=cases[0][1];
+test("approved compare",()=>{const result=validateCheckout({...valid,product:"COMPARE"},{...policy,products:{COMPARE:{priceCents:1190,currency:"EUR",credits:1}}});assert.equal(result.ok,true);assert.equal(result.order.maxDocuments,3);assert.equal(result.order.priceCents,1190);});
+test("old price rejected",()=>assert.equal(validateCheckout(valid,{...policy,products:{CHECK:{priceCents:399,currency:"EUR",credits:1}}}).reason,"CATALOG_MISMATCH"));
+test("old compare price rejected",()=>assert.equal(validateCheckout({...valid,product:"COMPARE"},{...policy,products:{COMPARE:{priceCents:890,currency:"EUR",credits:1}}}).reason,"CATALOG_MISMATCH"));
+test("extra credits rejected",()=>assert.equal(validateCheckout(valid,{...policy,products:{CHECK:{priceCents:499,currency:"EUR",credits:3}}}).reason,"CATALOG_MISMATCH"));
