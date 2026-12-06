@@ -1,0 +1,9 @@
+// Development-only reference comparator. Metadata must come from a trusted validated catalogue loader, not user input. No real catalogue bundled. No network or personal data. User must confirm semantic equivalence, net prices and matching units.
+export function compareReference(line, reference, snapshot, today) {
+  const fail=reason=>({status:"NOT_COMPARABLE",reason});
+  const iso=s=>typeof s==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;
+  if(!snapshot||snapshot.validated!==true||snapshot.reuseApproved!==true||!iso(today)||!iso(snapshot.validFrom)||!iso(snapshot.validUntil)||!iso(snapshot.checkedAt)||snapshot.validFrom>today||snapshot.validUntil<today||snapshot.checkedAt>today||(Date.parse(today)-Date.parse(snapshot.checkedAt))/86400000>7) return fail("SOURCE_NOT_VALIDATED_OR_CURRENT");
+  if(!snapshot.region||!snapshot.version||!snapshot.sourceUrl||!snapshot.license||!line||!reference||line.confirmedMatch!==true||line.region!==snapshot.region||reference.region!==snapshot.region||reference.version!==snapshot.version||typeof line.code!=="string"||!line.code||line.code!==reference.code||typeof line.unit!=="string"||!line.unit||line.unit!==reference.unit) return fail("MATCH_NOT_CONFIRMED");
+  if(!Number.isSafeInteger(line.unitNetCents)||line.unitNetCents<0||!Number.isSafeInteger(reference.unitNetCents)||reference.unitNetCents<=0) return fail("INVALID_UNIT_PRICE");
+  return {status:"COMPARABLE_REFERENCE",differenceCents:line.unitNetCents-reference.unitNetCents,deltaPercent:Math.round((line.unitNetCents/reference.unitNetCents-1)*1000)/10,source:{region:snapshot.region,version:snapshot.version,code:reference.code,unit:reference.unit,sourceUrl:snapshot.sourceUrl,license:snapshot.license,checkedAt:snapshot.checkedAt},note:"Confronto orientativo, non tariffa vincolante o giudizio di congruità."};
+}
