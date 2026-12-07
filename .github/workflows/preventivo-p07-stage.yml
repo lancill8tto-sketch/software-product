@@ -1,0 +1,40 @@
+name: PREVENTIVO OK - stage verified public assets
+on:
+  push:
+    branches: [feat/preventivo-ok-p02-integrated]
+    paths: ['.github/workflows/preventivo-p07-stage.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: preventivo-ok-P07-public-only
+          run-id: 47943275428
+          github-token: ${{ github.token }}
+          path: /tmp/po-verified
+      - name: Verify and stage only public assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd /tmp/po-verified
+          sha256sum -c SHA256SUMS --quiet
+          test ! -e preventivo-ok/backend-commerce
+          test ! -e preventivo-ok/documentazione-interna
+          test -z "$(find preventivo-ok -type l -print -quit)"
+          test -f preventivo-ok/demo/vendor/pdf/pdf.mjs
+          test -f preventivo-ok/demo/vendor/ocr/lang/ita.traineddata.gz
+          test -f preventivo-ok/demo/vendor/office/xlsx.full.min.js
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch --orphan stage/preventivo-ok-public-47943275428
+          cp -a /tmp/po-verified/preventivo-ok .
+          git add -f preventivo-ok
+          git commit -m "Verified PREVENTIVO OK public-only bundle from run 47943275428"
+          git push origin HEAD:refs/heads/stage/preventivo-ok-public-47943275428
