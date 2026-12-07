@@ -90,28 +90,8 @@ const ticketCore=(function ticketDemoCore(){
   });
   let lines=[];
   const report=$("ticket-sample-report");function renderReport(next){lines=next;report.replaceChildren();lines.forEach((s,i)=>{const p=document.createElement(i===0?"h3":"p");p.textContent=s;report.append(p);});}renderReport(ticketCore.exampleReport());
-  $("ticket-print").addEventListener("click",()=>window.print());
-  // Minimal standards-based OOXML package, stored ZIP entries, no dependencies.
-  const encoder=new TextEncoder();
-  const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-  function crc32(bytes){let crc=-1;for(const b of bytes){crc^=b;for(let i=0;i<8;i++)crc=(crc>>>1)^((crc&1)?0xedb88320:0);}return (crc^-1)>>>0;}
-  function zip(entries){
-    const parts=[],central=[];let offset=0,centralSize=0;
-    for(const [name,value] of entries){
-      const n=encoder.encode(name),data=encoder.encode(value),crc=crc32(data);
-      const h=new Uint8Array(30+n.length),v=new DataView(h.buffer);v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(12,33,true);v.setUint32(14,crc,true);v.setUint32(18,data.length,true);v.setUint32(22,data.length,true);v.setUint16(26,n.length,true);h.set(n,30);
-      const c=new Uint8Array(46+n.length),w=new DataView(c.buffer);w.setUint32(0,0x02014b50,true);w.setUint16(4,20,true);w.setUint16(6,20,true);w.setUint16(14,33,true);w.setUint32(16,crc,true);w.setUint32(20,data.length,true);w.setUint32(24,data.length,true);w.setUint16(28,n.length,true);w.setUint32(42,offset,true);c.set(n,46);
-      parts.push(h,data);central.push(c);offset+=h.length+data.length;centralSize+=c.length;
-    }
-    const end=new Uint8Array(22),e=new DataView(end.buffer);e.setUint32(0,0x06054b50,true);e.setUint16(8,entries.length,true);e.setUint16(10,entries.length,true);e.setUint32(12,centralSize,true);e.setUint32(16,offset,true);
-    return new Blob([...parts,...central,end],{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});
-  }
-  $("ticket-word").addEventListener("click",()=>{
-    const blob=zip([
-      ["[Content_Types].xml",'<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'],
-      ["_rels/.rels",'<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
-      ["word/document.xml",'<?xml version="1.0" encoding="UTF-8"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+lines.map(s=>'<w:p><w:r><w:t xml:space="preserve">'+esc(s)+'</w:t></w:r></w:p>').join("")+'<w:sectPr/></w:body></w:document>']
-    ]);
-    const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="TICKET_OK_FACSIMILE.docx";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
-  });
+
+  function download(bytes,type,name){const blob=new Blob([bytes],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+  $("ticket-print").addEventListener("click",()=>download(ticketExports.pdf(lines),"application/pdf","TICKET_OK_FACSIMILE.pdf"));
+  $("ticket-word").addEventListener("click",()=>download(ticketExports.docx(lines),"application/vnd.openxmlformats-officedocument.wordprocessingml.document","TICKET_OK_FACSIMILE.docx"));
 })();
