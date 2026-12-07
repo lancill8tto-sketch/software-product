@@ -1,7 +1,9 @@
 name: PREVENTIVO OK — monitoraggio nazionale
 on:
   schedule:
-    - cron: '0 8 * * 1'
+    - cron: '0,20,40 8-18 * * 1'
+    - cron: '0,20 19 * * 1'
+    - cron: '40 19 * * 1'
   workflow_dispatch:
   push:
     branches: [main]
@@ -15,72 +17,64 @@ concurrency:
 jobs:
   test:
     name: Test software (indipendente dai portali)
+    if: github.event_name == 'push'
     runs-on: ubuntu-24.04
     timeout-minutes: 3
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Test rules
+      - name: Test rules and weekly recovery
         working-directory: .github/preventivo-monitor
-        run: python3 -m unittest -v test_monitor.py
-  first:
-    name: Primo controllo delle 21 fonti
-    needs: test
+        run: python3 -m unittest -v test_monitor.py test_cycle.py
+  monitor:
+    name: Controllo settimanale o recupero mirato
+    if: github.event_name != 'push'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Retrieve previous report
+      - name: Test rules and weekly recovery
+        working-directory: .github/preventivo-monitor
+        run: python3 -m unittest -v test_monitor.py test_cycle.py
+      - name: Retrieve latest published report
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          mkdir -p /tmp/po-cycle/previous
-          previous=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/preventivo-monitor-nazionale.yml/runs?per_page=50&status=completed" --jq '.workflow_runs[].id' | head -n 1)
+          mkdir -p /tmp/po-prev
+          previous=$(gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts?name=preventivo-monitor-report&per_page=100" --jq '[.artifacts[] | select(.expired==false)] | sort_by(.created_at) | last | .workflow_run.id // empty')
           if [ -n "$previous" ]; then
-            gh run download "$previous" --repo "$GITHUB_REPOSITORY" --name preventivo-monitor-report --dir /tmp/po-cycle/previous || echo "Previous artifact unavailable; baseline will be explicit"
+            gh run download "$previous" --repo "$GITHUB_REPOSITORY" --name preventivo-monitor-report --dir /tmp/po-prev
+            test -s /tmp/po-prev/report.json
           fi
-      - name: Monitor all territories
-        run: python3 .github/preventivo-monitor/monitor.py --previous /tmp/po-cycle/previous/report.json --out /tmp/po-cycle/initial
+      - name: Check only missing observations
+        id: cycle
+        env:
+          FINAL_SLOT: ${{ github.event.schedule == '40 19 * * 1' }}
+        run: |
+          args=()
+          if [ "$FINAL_SLOT" = "true" ]; then args+=(--final-slot); fi
+          python3 .github/preventivo-monitor/cycle.py --previous /tmp/po-prev --out /tmp/po-monitor --github-output "$GITHUB_OUTPUT" "${args[@]}"
       - name: Summary
-        run: cat /tmp/po-cycle/initial/report.md >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: preventivo-monitor-first-pass
-          path: /tmp/po-cycle/
-          retention-days: 7
-          if-no-files-found: error
-  retry:
-    name: Recupero fonti fallite e verifica finale
-    needs: first
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/download-artifact@v4
-        with:
-          name: preventivo-monitor-first-pass
-          path: /tmp/po-cycle
-      - name: Retry only failed observations on a fresh runner
-        run: python3 .github/preventivo-monitor/monitor.py --previous /tmp/po-cycle/previous/report.json --retry-report /tmp/po-cycle/initial/report.json --out /tmp/po-monitor
-      - name: Summary
+        if: steps.cycle.outputs.performed == 'true'
         run: cat /tmp/po-monitor/report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Already complete
+        if: steps.cycle.outputs.performed == 'false'
+        run: echo "Ciclo già concluso: nessuna richiesta ai portali." >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
+        if: steps.cycle.outputs.performed == 'true'
         with:
           name: preventivo-monitor-report
           path: /tmp/po-monitor/
           retention-days: 90
           if-no-files-found: error
-      - name: Flag changes or inaccessible sources
+      - name: Retry scheduled
+        if: steps.cycle.outputs.retry_pending == 'true'
+        run: echo "::warning::Copertura incompleta; recupero mirato al prossimo intervallo programmato."
+      - name: Final review gate
+        if: steps.cycle.outputs.final_review == 'true'
         run: |
-          python3 - <<'PY'
-          import json,sys
-          r=json.load(open('/tmp/po-monitor/report.json'))
-          if r['requires_review']:
-              print('::warning::Review required: read the regional report')
-              sys.exit(1)
-          PY
+          echo "::warning::Ciclo concluso con anomalie da verificare; consultare il rapporto."
+          exit 1
