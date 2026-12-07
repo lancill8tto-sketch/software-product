@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "mode": "laboratory",
+  "payments_enabled": false,
+  "delivery_enabled": false,
+  "provider": "paddle",
+  "billing": "one_time",
+  "currency": "EUR",
+  "price_id": null,
+  "amount_cents": null,
+  "require_complete_verified_analysis": true,
+  "retention_policy": null,
+  "contact_verification_required": true
+}

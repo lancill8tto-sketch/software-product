@@ -22,3 +22,6 @@ Rapporto facsimile A4 stampabile dal browser, dati strutturati confermati, confr
 
 ## Import documenti esteso
 Lettura locale XLS/XLSX/ODS con SheetJS CE 0.20.3 da tarball ufficiale, DOCX XML con fflate 0.8.2, CSV/TXT UTF-8 o Windows-1252. Worker con timeout, preflight ZIP (limiti dichiarati, non garanzia contro ogni archivio malevolo), limiti righe/colonne/celle e niente esecuzione macro o formule; formule non valutate e campi da correggere. Estrazione solo con intestazioni esplicite; proposta da PDF digitale con posizione testo, OCR/testo delimitato quando riconoscibile. Nessuna invenzione di quantità, prezzi o aliquote; tutte le proposte richiedono conferma. Nessuna connessione esterna durante la lettura; asset serviti localmente. Serve revisione supply chain e test con documenti rappresentativi prima del rilascio.
+
+## P11–P12 — contratto commerciale offline
+Modello di ordine e consegna con condizioni fail-closed, test sintetici di pagamento riconciliato, binding, replay, revoca e token monouso. Configurazione reale senza prezzo e disabilitata; nessun endpoint o adattatore Paddle/Brevo attivo. Vedi commerce/README.md. Il facsimile nel browser non è un paywall sicuro; futuro rapporto commerciale protetto lato server privato. Nessun addebito né invio reale.
