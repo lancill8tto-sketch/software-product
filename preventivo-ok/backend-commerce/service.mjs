@@ -29,7 +29,7 @@ export class Commerce{
  constructor({config,ledger,provider,render,getAnalysis,webhookSecret}){configCheck(config);Object.assign(this,{config,ledger,provider,render,getAnalysis,webhookSecret})}
  async checkout(analysisId,auth,now=Date.now()){
   must(auth?.verified===true&&typeof auth.ownerId==="string"&&auth.ownerId&&/^[a-f0-9]{64}$/.test(auth.contactHash),"Verified owner required");
-  const a=await this.getAnalysis(analysisId,auth);must(a?.id===analysisId&&a.ownerId===auth.ownerId&&a.contactHash===auth.contactHash&&a.confirmed===true,"Analysis not confirmed");
+  const a=await this.getAnalysis(analysisId,auth,now);must(a?.id===analysisId&&a.ownerId===auth.ownerId&&a.contactHash===auth.contactHash&&a.confirmed===true,"Analysis not confirmed");
   must(receiptOk(a,auth,now),"Source acknowledgement required");
   const model=createInternalReport({lines:a.lines,declaredTotal:a.declaredTotal,catalog:a.catalog,record:a.record,acknowledged:true,supplierVat:a.supplierVat,now:new Date(now)});
   const pdf=Buffer.from(await this.render(model));

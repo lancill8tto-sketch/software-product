@@ -46,11 +46,11 @@ export function sandboxAdapter(config,{apiKey,checkoutOrigin,fetchImpl=fetch}={}
    const {data:price}=await call("/prices/"+config.price_id);assertPrice(price,config);
    const {data:tx}=await call("/transactions","POST",{items:[{price_id:config.price_id,quantity:1}],currency_code:"EUR",collection_mode:"automatic",custom_data:{po_order:order.id}});
    must(validTransaction(tx.id)&&tx.custom_data?.po_order===order.id,"Invalid created transaction");
-   const u=new URL(tx.checkout.url);must(u.origin===checkoutOrigin&&u.searchParams.get("_ptxn")===tx.id,"Unexpected checkout URL");
+   const u=new URL(tx.checkout.url);must(u.origin===checkoutOrigin&&u.pathname==="/checkout"&&u.searchParams.get("_ptxn")===tx.id,"Unexpected checkout URL");
    return {id:tx.id,url:u.href};
   },
   async transaction(tx){must(validTransaction(tx),"Invalid transaction ID");return (await call("/transactions/"+tx)).data},
   async adjustment(adj){must(id(adj,"adj"),"Invalid adjustment ID");return (await call("/adjustments/"+adj)).data},
-  async adjustments(tx){must(validTransaction(tx),"Invalid transaction ID");const j=await call("/adjustments?transaction_id="+encodeURIComponent(tx)+"&per_page=100");must(Array.isArray(j.data)&&j.meta?.pagination?.has_more===false,"Adjustment list incomplete");return j.data}
+  async adjustments(tx){must(validTransaction(tx),"Invalid transaction ID");const j=await call("/adjustments?transaction_id="+encodeURIComponent(tx)+"&per_page=50");must(Array.isArray(j.data)&&j.meta?.pagination?.has_more===false,"Adjustment list incomplete");return j.data}
  };
 }

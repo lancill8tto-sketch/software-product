@@ -1,0 +1,23 @@
+name: PREVENTIVO OK - P05C integrated sandbox
+on:
+  push:
+    branches: [feat/preventivo-ok-p02-integrated]
+    paths: ['preventivo-ok/backend-commerce/runtime.mjs','preventivo-ok/backend-commerce/sandbox-ui/**','preventivo-ok/backend-commerce/tests/runtime.test.mjs','.github/workflows/preventivo-p05c.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integrated:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: preventivo-ok/backend-commerce
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install chromium
+      - run: npm test

@@ -3,3 +3,4 @@
 *.db-shm
 .env
 *.pdf
+node_modules/

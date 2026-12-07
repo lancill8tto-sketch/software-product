@@ -41,5 +41,6 @@ export class Ledger{
    const d=createDecipheriv("aes-256-gcm",this.key,r.iv);d.setAAD(Buffer.from(id+":"+o.reportHash));d.setAuthTag(r.tag);const pdf=Buffer.concat([d.update(r.pdf),d.final()]);must(sha(pdf)===o.reportHash,"Report integrity mismatch");
    this.db.prepare("UPDATE orders SET state='delivered',token_hash=NULL,token_exp=NULL,pdf=NULL,iv=NULL,tag=NULL WHERE id=?").run(id);return pdf});
  }
+ purgeExpired(now){return this.db.prepare("UPDATE orders SET pdf=NULL,iv=NULL,tag=NULL,token_hash=NULL,token_exp=NULL WHERE pdf IS NOT NULL AND json_extract(data,'$.deliveryUntil')<=?").run(now).changes}
  close(){this.db.close()}
 }

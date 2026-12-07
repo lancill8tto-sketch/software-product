@@ -1,8 +1,5 @@
 name: PREVENTIVO OK - P05B HTTP and identity
 on:
-  push:
-    branches: [feat/preventivo-ok-p02-integrated]
-    paths: ['preventivo-ok/backend-commerce/identity.mjs','preventivo-ok/backend-commerce/analyses.mjs','preventivo-ok/backend-commerce/http.mjs','preventivo-ok/backend-commerce/tests/http.test.mjs','.github/workflows/preventivo-p05b.yml']
   workflow_dispatch:
 permissions:
   contents: read
