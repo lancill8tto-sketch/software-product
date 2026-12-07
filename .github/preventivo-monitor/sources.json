@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "registry_date": "2026-12-07",
+  "directory": "https://www.serviziocontrattipubblici.it/it/consultazione/prezzari-regionali/",
+  "territories": [
+    {
+      "id": "abruzzo",
+      "name": "Abruzzo",
+      "url": "https://www.regione.abruzzo.it/argomenti/lavori-pubblici/prezzario-regionale/prezzario-regionale-vigente",
+      "mode": "page",
+      "files": []
+    },
+    {
+      "id": "basilicata",
+      "name": "Basilicata",
+      "url": "https://prezzariooperepubbliche.regione.basilicata.it/prezzarioop/prezzario/prezzari.xhtml",
+      "mode": "dynamic",
+      "files": []
+    },
+    {
+      "id": "bolzano",
+      "name": "Provincia autonoma di Bolzano",
+      "url": "https://prezzario.provincia.bz.it/",
+      "mode": "dynamic",
+      "files": []
+    },
+    {
+      "id": "calabria",
+      "name": "Calabria",
+      "url": "https://www.regione.calabria.it/infrastrutture-difesa-del-suolo-e-mobilita/prezzario-regionale-oo-pp/",
+      "mode": "page",
+      "files": []
+    },
+    {
+      "id": "campania",
+      "name": "Campania",
+      "url": "https://prezzario.regione.campania.it/",
+      "mode": "dynamic",
+      "files": []
+    },
+    {
+      "id": "emilia-romagna",
+      "name": "Emilia-Romagna",
+      "url": "https://territorio.regione.emilia-romagna.it/osservatorio/elenco_regionale_prezzi",
+      "mode": "page",
+      "files": []
+    },
+    {
+      "id": "friuli-venezia-giulia",
+      "name": "Friuli-Venezia Giulia",
+      "url": "https://www.regione.fvg.it/rafvg/cms/RAFVG/infrastrutture-lavori-pubblici/lavori-pubblici/FOGLIA7/",
+      "mode": "page",
+      "files": []
+    },
+    {
+      "id": "lazio",
+      "name": "Lazio",
+      "url": "https://www.regione.lazio.it/cittadini/lavori-pubblici-infrastrutture/tariffa-prezzi-lavori-pubblici",
+      "mode": "page",
+      "files": []
+    },
+    {
+      "id": "liguria",
+      "name": "Liguria",
+      "url": "https://appaltiliguria.regione.liguria.it/upload/prezzarioDTS/docs/2026/Prezzario.pdf",
+      "mode": "edition_specific",
+      "files": []
+    },
+    {
+      "id": "lombardia",
+      "name": "Lombardia",
+      "url": "https://www.regione.lombardia.it/infrastrutture-trasporti-e-mobilita/opere-pubbliche/prezzario-regionale-dei-lavori-pubblici/ser-prezzario-infr",
+      "mode": "page",
+      "files": []
+    },
+    {
+      "id": "marche",
+      "name": "Marche",
+      "url": "https://www.regione.marche.it/Regione-Utile/Edilizia-e-Lavori-Pubblici/Prezzario-regionale-lavori-pubblici",
+      "mode": "page",
+      "files": []
+    },
+    {
+      "id": "molise",
+      "name": "Molise",
+      "url": "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/193",
+      "mode": "page",
+      "files": []
+    },
+    {
+      "id": "piemonte",
+      "name": "Piemonte",
+      "url": "https://www.regione.piemonte.it/web/temi/protezione-civile-difesa-suolo-opere-pubbliche/opere-pubbliche/prezzario-regione-piemonte-2026",
+      "mode": "edition_specific",
+      "files": []
+    },
+    {
+      "id": "puglia",
+      "name": "Puglia",
+      "url": "https://www.regione.puglia.it/web/territorio-mobilita-e-infrastrutture/elenco-prezzi-opere-pubbliche",
+      "mode": "page",
+      "files": []
+    },
+    {
+      "id": "sardegna",
+      "name": "Sardegna",
+      "url": "https://prezzario.regione.sardegna.it/",
+      "mode": "dynamic",
+      "files": []
+    },
+    {
+      "id": "sicilia",
+      "name": "Sicilia",
+      "url": "https://www.regione.sicilia.it/istituzioni/regione/strutture-regionali/assessorato-infrastrutture-mobilita/dipartimento-regionale-tecnico/commissione-regionale-prezziario/prezziario-unico-regionale-per-lavori-pubblici/prezziario-vigente",
+      "mode": "page",
+      "files": [
+        "https://www.regione.sicilia.it/system/files/2026-09/prezzario_2024.xls"
+      ],
+      "known_valid_until": "2026-12-31",
+      "known_file_sha256": "f9e7595f3148767378b55da6b50ab0b16edf2dea7655e398ccc2507112b05f9c"
+    },
+    {
+      "id": "toscana",
+      "name": "Toscana",
+      "url": "https://prezzariollpp.regione.toscana.it/",
+      "mode": "dynamic",
+      "files": []
+    },
+    {
+      "id": "trento",
+      "name": "Provincia autonoma di Trento",
+      "url": "https://contrattipubblici.provincia.tn.it/Servizi/Elenco-Prezzi-P.A.T.",
+      "mode": "page",
+      "files": []
+    },
+    {
+      "id": "umbria",
+      "name": "Umbria",
+      "url": "https://www.regione.umbria.it/opere-pubbliche/edizione-in-vigore",
+      "mode": "page",
+      "files": []
+    },
+    {
+      "id": "valle-daosta",
+      "name": "Valle d'Aosta",
+      "url": "https://www.regione.vda.it/operepubbliche/prezziario/elenco_prezzi_2026_i.aspx",
+      "mode": "edition_specific",
+      "files": []
+    },
+    {
+      "id": "veneto",
+      "name": "Veneto",
+      "url": "https://www.regione.veneto.it/web/lavori-pubblici/prezzario-regionale",
+      "mode": "page",
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+name: PREVENTIVO OK — monitoraggio nazionale
+on:
+  schedule:
+    - cron: '0 8 * * 1'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/preventivo-monitor/**', '.github/workflows/preventivo-monitor-nazionale.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: preventivo-monitor-nazionale
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test rules
+        working-directory: .github/preventivo-monitor
+        run: python3 -m unittest -v test_monitor.py
+      - name: Retrieve previous report
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/po-prev
+          previous=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/preventivo-monitor-nazionale.yml/runs?per_page=50&status=completed" --jq '.workflow_runs[].id' | head -n 1)
+          if [ -n "$previous" ]; then
+            gh run download "$previous" --repo "$GITHUB_REPOSITORY" --name preventivo-monitor-report --dir /tmp/po-prev || echo "Previous artifact unavailable; baseline will be explicit"
+          fi
+      - name: Monitor all territories
+        run: python3 .github/preventivo-monitor/monitor.py --previous /tmp/po-prev/report.json --out /tmp/po-monitor
+      - name: Summary
+        run: cat /tmp/po-monitor/report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preventivo-monitor-report
+          path: /tmp/po-monitor/
+          retention-days: 90
+          if-no-files-found: error
+      - name: Flag changes or inaccessible sources
+        run: |
+          python3 - <<'PY'
+          import json,sys
+          r=json.load(open('/tmp/po-monitor/report.json'))
+          if r['requires_review']:
+              print('::warning::Review required: read the regional report')
+              sys.exit(1)
+          PY
