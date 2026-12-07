@@ -24,5 +24,7 @@ class MonitorTest(unittest.TestCase):
    r=run(s,{},"2026-12-07")
   self.assertEqual(r["statuses"],["unreachable","baseline"])
   self.assertEqual(len(r["discovery"]),1)
+  self.assertFalse(r["primary_reachable"])
+  self.assertTrue(r["institutional_fallback_reachable"])
   self.assertFalse(r["approved_catalog_updated"])
 if __name__=="__main__":unittest.main()

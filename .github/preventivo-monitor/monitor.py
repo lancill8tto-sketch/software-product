@@ -67,6 +67,7 @@ def run(source,previous,today):
  checks=[probe(url) for url in [source["url"],*source.get("files",[])]]
  alt,discovery=alternatives(source,checks[0])
  checks.extend(alt)
+ evidence=[probe(u) for u in source.get("institutional_evidence",[])] if "error" in checks[0] else []
  old={x["url"]:x for x in prior.get("last_successful",[])}
  statuses=[compare(x,old.get(x["url"])) for x in checks]
  last=dict(old)
@@ -74,6 +75,8 @@ def run(source,previous,today):
   if "fingerprint" in x:last[x["url"]]=x
  notes=[]
  if "error" in checks[0] and any("fingerprint" in a for a in alt):notes.append("Fonte primaria non raggiungibile; alternativa istituzionale raggiunta, verificare copertura e rettifiche")
+ if evidence:notes.append("Riscontro istituzionale separato: "+", ".join(e["url"]+" ("+("non raggiungibile" if "error" in e else "raggiungibile")+")" for e in evidence))
+ if alt and source.get("alternative_scope"):notes.append(source["alternative_scope"])
  if discovery:notes.append("Fonti di orientamento controllate separatamente; non autorizzano prezzi o PASS della fonte primaria")
  for item in checks:
   if "error" in item:notes.append(item["url"]+": "+item["error"])
@@ -83,7 +86,7 @@ def run(source,previous,today):
  if source.get("known_valid_until") and today>=source["known_valid_until"]:notes.append("Scadenza nota raggiunta: verificare nuovo atto prima di qualsiasi confronto")
  for x in checks[1:]:
   if x["url"] in source.get("files",[]) and source.get("known_file_sha256") and x.get("sha256") and x["sha256"]!=source["known_file_sha256"]:notes.append("File sorgente diverso dalla copia acquisita: revisione obbligatoria")
- return dict(id=source["id"],name=source["name"],mode=source["mode"],statuses=statuses,checks=checks,discovery=discovery,last_successful=list(last.values()),notes=notes,approved_catalog_updated=False)
+ return dict(id=source["id"],name=source["name"],mode=source["mode"],statuses=statuses,checks=checks,discovery=discovery,institutional_evidence=evidence,primary_reachable="fingerprint" in checks[0],institutional_fallback_reachable=any("fingerprint" in a for a in alt+evidence),last_successful=list(last.values()),notes=notes,approved_catalog_updated=False)
 def main():
  p=argparse.ArgumentParser();p.add_argument("--previous",type=pathlib.Path);p.add_argument("--out",type=pathlib.Path,required=True);a=p.parse_args()
  cfg=json.loads((ROOT/"sources.json").read_text());sources=cfg["territories"];assert len(sources)==21 and len({x["id"] for x in sources})==21
@@ -97,7 +100,7 @@ def main():
  a.out.mkdir(parents=True,exist_ok=True);(a.out/"report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
  lines=["# PREVENTIVO OK — monitoraggio nazionale",f"Controllo {report['checked_at']} UTC",f"Indice MIT: {index_status}","Nessun catalogo produttivo modificato. 'Unchanged' significa solo che la fonte controllata non mostra variazioni rilevate.","| Territorio | Esito fonte | Limiti |","|---|---|---|"]
  for r in rows:lines.append("| "+r["name"]+" | "+", ".join(r["statuses"])+" | "+"; ".join(r["notes"]).replace("|","/").replace("\n"," ")+" |")
- lines+=["","Esito: "+("VERIFICA NECESSARIA" if alert else "Nessuna variazione rilevata nei controlli configurati"),"La verifica di vigenza, rettifiche, prezzi e riuso richiede approvazione separata."]
+ lines+=["",f"Fonti primarie raggiungibili: {sum(r['primary_reachable'] for r in rows)}/{len(rows)}",f"Riscontri istituzionali alternativi raggiungibili tra i primari non raggiungibili: {sum(not r['primary_reachable'] and r['institutional_fallback_reachable'] for r in rows)}","Esito: "+("VERIFICA NECESSARIA" if alert else "Nessuna variazione rilevata nei controlli configurati"),"La verifica di vigenza, rettifiche, prezzi e riuso richiede approvazione separata."]
  (a.out/"report.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
  print("\n".join(lines))
 if __name__=="__main__":main()

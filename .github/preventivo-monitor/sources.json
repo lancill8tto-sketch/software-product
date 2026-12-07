@@ -10,12 +10,15 @@
       "mode": "page",
       "files": [],
       "alternatives": [
-        "https://www.regione.abruzzo.it/index.php/argomenti/lavori-pubblici/prezzario-regionale/prezzario-regionale-vigente"
+        "https://folder.regione.abruzzo.it/ceremoco/prezzario-regionale/prezzario-regionale-vigente"
       ],
       "discovery_sources": [
-        "https://www.regione.abruzzo.it/contenuti/lavori-pubblici-e-infrastrutture",
-        "https://www.edilizia.com/prezzari-opere-edili/prezzario-regione-abruzzo/"
-      ]
+        "https://www.ancelaquila.it/Home/Dettaglio?contentId=1229&contentType=S"
+      ],
+      "institutional_evidence": [
+        "https://bura.regione.abruzzo.it/"
+      ],
+      "alternative_scope": "Pagina istituzionale CEREMOCO, contiene un rinvio al portale primario"
     },
     {
       "id": "basilicata",
@@ -58,9 +61,14 @@
       "url": "https://www.regione.fvg.it/rafvg/cms/RAFVG/infrastrutture-lavori-pubblici/lavori-pubblici/FOGLIA7/",
       "mode": "page",
       "files": [],
-      "alternatives": [
-        "https://www.regione.fvg.it/rafvg/cms/RAFVG/infrastrutture-lavori-pubblici/lavori-pubblici/prezzario-2026/"
-      ]
+      "alternatives": [],
+      "institutional_evidence": [
+        "https://bur.regione.fvg.it/arpebur/downloadPDF?doc=0&name=2026%2F06%2F03%2Fso+13_noLEGAL.pdf"
+      ],
+      "discovery_sources": [
+        "https://olympus.uniurb.it/index.php?id=36867%3Aregione-friuli-venezia-giulia%2C-dgr-22-maggio-2026%2C-n-728-lr-14-2002%2C-art-40-prezzario-regionale-dei-lavori-pubblici-edizione-2026-approvazione&option=com_content&view=article"
+      ],
+      "known_valid_until": "2026-12-31"
     },
     {
       "id": "lazio",
@@ -97,12 +105,14 @@
       "mode": "page",
       "files": [],
       "alternatives": [
-        "https://regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/193"
+        "https://cloud.urbi.it/urbi/progs/urp/ur2DE001.sto?DB_NAME=l1200158&IdDelibere=142312&StwEvent=101"
       ],
       "discovery_sources": [
         "https://www.legislazionetecnica.it/13656358/normativa-edilizia-appalti-professioni-tecniche-sicurezza-ambiente/deliberaz-gr-molise-28-01-2026-n-14/prezzario-opere-pubbliche-2026",
         "https://www.blumatica.it/download-prezzari/regioni-e-camere-di-commercio/molise/"
-      ]
+      ],
+      "known_valid_until": "2026-12-31",
+      "alternative_scope": "Delibera 14/2026 e allegati, non indice delle rettifiche future"
     },
     {
       "id": "piemonte",
