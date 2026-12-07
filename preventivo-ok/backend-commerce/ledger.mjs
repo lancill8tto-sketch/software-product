@@ -38,7 +38,7 @@ export class Ledger{
  }
  redeem(id,auth,t,now){
   return this.atomic(()=>{const o=this.read(id),r=this.db.prepare("SELECT pdf,iv,tag,token_hash,token_exp FROM orders WHERE id=?").get(id);
-   must(o?.state==="paid"&&o.ownerId===auth.ownerId&&o.contactHash===auth.contactHash&&now<=o.deliveryUntil&&typeof t==="string"&&/^[A-Za-z0-9_-]{43}$/.test(t)&&r?.pdf&&r.token_exp>now&&eq(r.token_hash,sha(t)),"Download unavailable");
+   must(["paid","delivered"].includes(o?.state)&&o.ownerId===auth.ownerId&&o.contactHash===auth.contactHash&&now<=o.deliveryUntil&&typeof t==="string"&&/^[A-Za-z0-9_-]{43}$/.test(t)&&r?.pdf&&r.token_exp>now&&eq(r.token_hash,sha(t)),"Download unavailable");
    const d=createDecipheriv("aes-256-gcm",this.key,r.iv);d.setAAD(Buffer.from(id+":"+o.reportHash));d.setAuthTag(r.tag);const pdf=Buffer.concat([d.update(r.pdf),d.final()]);must(sha(pdf)===o.reportHash,"Report integrity mismatch");
    this.db.prepare("UPDATE orders SET state='delivered',token_hash=NULL,token_exp=NULL WHERE id=?").run(id);return pdf});
  }
