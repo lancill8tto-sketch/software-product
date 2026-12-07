@@ -18,7 +18,7 @@ const ticketCore=(function ticketDemoCore(){
     ssn:{label:"Prestazione in regime SSN (fittizio)",options:["Sì","No","Non noto"]},
     firstAccess:{label:"Primo accesso documentato",options:["Sì","No","Non noto"]},
     noExceptions:{label:"Nessuna variazione di priorità, rinuncia a offerte o altra eccezione nota",options:["Sì","No","Non noto"]},
-    authority:{label:"Azienda sanitaria (esempio)",options:["ASP Palermo","Altra azienda"]},
+    authority:{label:"Azienda sanitaria (esempio)",options:["Azienda sanitaria dimostrativa","Altra azienda"]},
     priority:{label:"Classe di priorità già prescritta",options:["U","B","D","P","Non nota"]},
     surgical:{label:"Classe di priorità chirurgica già attribuita",options:["A","B","C","D","Non nota"]},
     booking:{label:"Data richiesta di prenotazione (esempio)",type:"date"},
@@ -50,9 +50,7 @@ const ticketCore=(function ticketDemoCore(){
     }
     return {complete:missing.length===0,missing,days,paymentAllowed:false,status:"Non verificabile: repertorio territoriale e integrazione commerciale non attivi",label:c?.label||"Prestazione non selezionata"};
   }
-  function exampleReport(){
-    return ["TICKET OK — MYTICS Solution","FACSIMILE GRATUITO — DATI INVENTATI — NON UTILIZZARE PER UN RECLAMO","Territorio illustrativo: Sicilia","Prestazione illustrativa: prima visita specialistica, priorità B già attribuita","Richiesta: 07/12/2026; appuntamento: 25/01/2027","Attesa aritmetica: 49 giorni. Riferimento ipotetico: 10 giorni. Differenza illustrativa: 39 giorni.","Esito: esempio di possibile incongruenza, non accertamento giuridico. Nessuna norma territoriale applicata in questo facsimile.","Verifiche previste: decorrenza, primo accesso, priorità, eventuali offerte alternative e percorso di tutela.","Contatti: il dossier effettivo conterrà soltanto recapiti ufficiali verificati per la specifica azienda sanitaria.","Comunicazioni: bozze distinte per competenza, revisionabili dal cittadino.","Nessun dato sanitario reale è stato elaborato. Nessun acquisto effettuato."];
-  }
+  function exampleReport(input=null,a=null){return ["TICKET OK — MYTICS Solution","FACSIMILE GRATUITO — DATI INVENTATI — NON UTILIZZARE PER UN RECLAMO","Territorio illustrativo: "+(input?.region||"Sicilia"),"Categoria illustrativa: "+(a?.label||"Prima visita specialistica"),"Intervallo aritmetico: "+(a?.days!=null?a.days+" giorni":"Non calcolato"),"Contenuto del dossier finale: confronto documentato, eventuali incongruenze, motivazioni, fonti applicabili, recapiti mirati e bozze di comunicazione.","Le valutazioni normative, i recapiti selezionati e le comunicazioni personalizzate non sono inclusi nella simulazione pubblica.","Nessun accertamento giuridico o clinico. Nessun acquisto effettuato."];}
   return {categories,territories,fields,analyse,exampleReport,requiredFields};
 })();
 
@@ -62,10 +60,6 @@ const ticketCore=(function ticketDemoCore(){
   if(!form||!category||!region||!dynamic||!result)return;
   function option(select,value,label){const o=document.createElement("option");o.value=value;o.textContent=label;select.append(o);}
   ticketCore.territories.forEach(x=>option(region,x,x));
-  function regionalCard(t,compact=false){const box=document.createElement("article");box.className="feature";const title=document.createElement(compact?"h4":"h3");title.textContent=t.territory;box.append(title);for(const line of [t.act,t.note,"Canale indicativo: "+t.channel,t.routeStatus||"Fonte indicizzata — vigenza da convalidare","Controllo: "+t.checked]){const p=document.createElement("p");p.textContent=line;box.append(p);}for(const [url,label] of [[t.url,"Fonte istituzionale"],[t.extra,"Informazioni aggiuntive"]]){if(!url)continue;const a=document.createElement("a");a.href=url;a.textContent=label;a.target="_blank";a.rel="noopener noreferrer";const p=document.createElement("p");p.append(a);box.append(p);}return box;}
-  const index=$("ticket-territorial-index"),regional=$("ticket-regional-info");
-  if(index)ticketTerritories.forEach(t=>index.append(regionalCard(t)));
-  function refreshRegional(){if(!regional)return;regional.replaceChildren();const t=ticketTerritoryInfo({region:region.value,category:category.value,priority:form.elements.namedItem("priority")?.value||"",booking:form.elements.namedItem("booking")?.value||""});if(t)regional.append(regionalCard(t,true));}
   Object.entries(ticketCore.categories).forEach(([k,v])=>option(category,k,v.label));
   function render(){
     dynamic.replaceChildren();result.textContent="";
@@ -80,17 +74,17 @@ const ticketCore=(function ticketDemoCore(){
       el.autocomplete="off";label.append(el);dynamic.append(label);
     }
   }
-  category.addEventListener("change",()=>{render();refreshRegional();renderReport(ticketCore.exampleReport());});region.addEventListener("change",()=>{result.textContent="";refreshRegional();renderReport(ticketCore.exampleReport());});
-  form.addEventListener("input",()=>{result.textContent="";refreshRegional();renderReport(ticketCore.exampleReport());});
+  category.addEventListener("change",()=>{render();renderReport(ticketCore.exampleReport());});region.addEventListener("change",()=>{result.textContent="";renderReport(ticketCore.exampleReport());});
+  form.addEventListener("input",()=>{result.textContent="";renderReport(ticketCore.exampleReport());});
   form.addEventListener("submit",e=>{
     e.preventDefault();const data=Object.fromEntries(new FormData(form));const a=ticketCore.analyse(data);
-    if(!a.complete){result.textContent="Dati mancanti o non validi: "+a.missing.join("; ")+". Nessun pagamento consentito.";renderReport(ticketCore.exampleReport());return;}const rule=ticketRules.assess(data);result.textContent="Campi della simulazione completi. "+(a.days!==null?"Intervallo aritmetico: "+a.days+" giorni. ":"")+rule.status+". "+rule.reason+" "+rule.regionalStatus+". Nessun pagamento consentito.";renderReport(ticketRules.report(data,rule));
+    if(!a.complete){result.textContent="Dati mancanti o non validi: "+a.missing.join("; ")+". Nessun pagamento consentito.";renderReport(ticketCore.exampleReport());return;}result.textContent="Campi della simulazione completi. "+(a.days!==null?"Intervallo aritmetico: "+a.days+" giorni. ":"")+"Il confronto normativo dettagliato non è incluso nell’anteprima. Nessun pagamento consentito.";renderReport(ticketCore.exampleReport(data,a));
   });
-  form.addEventListener("reset",()=>{dynamic.replaceChildren();result.textContent="";if(regional)regional.replaceChildren();renderReport(ticketCore.exampleReport());});
+  form.addEventListener("reset",()=>{dynamic.replaceChildren();result.textContent="";renderReport(ticketCore.exampleReport());});
   $("ticket-example").addEventListener("click",()=>{
     region.value="Sicilia";category.value="first";render();
-    for(const [k,v] of Object.entries({priority:"B",booking:"2026-12-07",appointment:"2027-01-25",ssn:"Sì",firstAccess:"Sì",noExceptions:"Sì",authority:"ASP Palermo"}))form.elements.namedItem(k).value=v;
-    refreshRegional();form.requestSubmit();
+    for(const [k,v] of Object.entries({priority:"B",booking:"2026-12-07",appointment:"2027-01-25",ssn:"Sì",firstAccess:"Sì",noExceptions:"Sì",authority:"Azienda sanitaria dimostrativa"}))form.elements.namedItem(k).value=v;
+    form.requestSubmit();
   });
   let lines=[];
   const report=$("ticket-sample-report");function renderReport(next){lines=next;report.replaceChildren();lines.forEach((s,i)=>{const p=document.createElement(i===0?"h3":"p");p.textContent=s;report.append(p);});}renderReport(ticketCore.exampleReport());
