@@ -27,4 +27,25 @@ class MonitorTest(unittest.TestCase):
   self.assertFalse(r["primary_reachable"])
   self.assertTrue(r["institutional_fallback_reachable"])
   self.assertFalse(r["approved_catalog_updated"])
+ def test_targeted_retry_reuses_success_and_preserves_weekly_comparison(self):
+  good={"url":"https://example.test/primary","fingerprint":"new","final_url":"https://example.test/primary"}
+  old=dict(good,fingerprint="old")
+  file="https://example.test/file.xlsx"
+  source={"id":"test","name":"Test","url":good["url"],"mode":"page","files":[file]}
+  first={"checks":[good,{"url":file,"error":"timeout"}]}
+  recovered={"url":file,"fingerprint":"f","final_url":file}
+  with patch("monitor.probe",return_value=recovered) as probe:
+   r=run(source,{"test":{"last_successful":[old]}},"2026-12-07",first)
+   probe.assert_called_once_with(file)
+  self.assertEqual(r["statuses"],["changed","baseline"])
+  self.assertEqual(r["reused_same_cycle"],1)
+  self.assertFalse(r["approved_catalog_updated"])
+ def test_old_success_is_not_current_reachability(self):
+  url="https://example.test/primary"
+  good={"url":url,"fingerprint":"a","final_url":url}
+  source={"id":"test","name":"Test","url":url,"mode":"page"}
+  with patch("monitor.probe",return_value={"url":url,"error":"timeout"}):
+   r=run(source,{"test":{"last_successful":[good]}},"2026-12-07",{"checks":[{"url":url,"error":"timeout"}]})
+  self.assertFalse(r["primary_reachable"])
+  self.assertEqual(r["statuses"],["unreachable"])
 if __name__=="__main__":unittest.main()

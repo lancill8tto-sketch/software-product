@@ -51,27 +51,34 @@ def probe(url):
    if attempt==0 and retry and not isinstance(e,ValueError):
     time.sleep(2);continue
    return {"url":url,"error":type(e).__name__+": "+str(e)[:350]}
-def alternatives(source,primary):
+def alternatives(source,primary,check=probe):
  if "error" not in primary:return [],[]
  # A secondary information page is never counted as a replacement for the official price list.
- candidates=[probe(u) for u in source.get("alternatives",[])]
- discovery=[probe(u) for u in source.get("discovery_sources",[])]
+ candidates=[check(u) for u in source.get("alternatives",[])]
+ discovery=[check(u) for u in source.get("discovery_sources",[])]
  return candidates,discovery
 def compare(now,old):
  if "error" in now:return "unreachable"
  if not old or "fingerprint" not in old:return "baseline"
  if now["fingerprint"]!=old["fingerprint"] or now["final_url"]!=old["final_url"]:return "changed"
  return "unchanged"
-def run(source,previous,today):
+def successful_observations(first):
+ return {x["url"]:x for field in ("checks","institutional_evidence","discovery") for x in first.get(field,[]) if "fingerprint" in x}
+def run(source,previous,today,first=None):
  prior=previous.get(source["id"],{})
- checks=[probe(url) for url in [source["url"],*source.get("files",[])]]
- alt,discovery=alternatives(source,checks[0])
+ saved=successful_observations(first or {})
+ def check(url):
+  if url in saved:return saved[url]
+  result=probe(url)
+  return dict(result,observed_at=dt.datetime.now(dt.timezone.utc).isoformat())
+ checks=[check(url) for url in [source["url"],*source.get("files",[])]]
+ alt,discovery=alternatives(source,checks[0],check)
  checks.extend(alt)
- evidence=[probe(u) for u in source.get("institutional_evidence",[])] if "error" in checks[0] else []
+ evidence=[check(u) for u in source.get("institutional_evidence",[])] if "error" in checks[0] else []
  old={x["url"]:x for x in prior.get("last_successful",[])}
  statuses=[compare(x,old.get(x["url"])) for x in checks]
  last=dict(old)
- for x in checks:
+ for x in checks+evidence:
   if "fingerprint" in x:last[x["url"]]=x
  notes=[]
  if "error" in checks[0] and any("fingerprint" in a for a in alt):notes.append("Fonte primaria non raggiungibile; alternativa istituzionale raggiunta, verificare copertura e rettifiche")
@@ -87,21 +94,26 @@ def run(source,previous,today):
  if source.get("known_valid_until") and today>=source["known_valid_until"]:notes.append("Scadenza nota raggiunta: verificare nuovo atto prima di qualsiasi confronto")
  for x in checks[1:]:
   if x["url"] in source.get("files",[]) and source.get("known_file_sha256") and x.get("sha256") and x["sha256"]!=source["known_file_sha256"]:notes.append("File sorgente diverso dalla copia acquisita: revisione obbligatoria")
- return dict(id=source["id"],name=source["name"],mode=source["mode"],statuses=statuses,checks=checks,discovery=discovery,institutional_evidence=evidence,primary_reachable="fingerprint" in checks[0],institutional_fallback_reachable=any("fingerprint" in a for a in alt+evidence),last_successful=list(last.values()),notes=notes,approved_catalog_updated=False)
+ return dict(id=source["id"],name=source["name"],mode=source["mode"],statuses=statuses,checks=checks,discovery=discovery,institutional_evidence=evidence,primary_reachable="fingerprint" in checks[0],institutional_fallback_reachable=any("fingerprint" in a for a in alt+evidence),last_successful=list(last.values()),reused_same_cycle=len(saved.keys() & {x["url"] for x in checks+evidence+discovery}),notes=notes,approved_catalog_updated=False)
 def main():
- p=argparse.ArgumentParser();p.add_argument("--previous",type=pathlib.Path);p.add_argument("--out",type=pathlib.Path,required=True);a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument("--previous",type=pathlib.Path);p.add_argument("--out",type=pathlib.Path,required=True);p.add_argument("--retry-report",type=pathlib.Path);a=p.parse_args()
  cfg=json.loads((ROOT/"sources.json").read_text());sources=cfg["territories"];assert len(sources)==21 and len({x["id"] for x in sources})==21
  old=json.loads(a.previous.read_text()) if a.previous and a.previous.is_file() else {}
  previous={x["id"]:x for x in old.get("territories",[])}
  today=dt.datetime.now(dt.timezone.utc).date().isoformat()
- index=probe(cfg["directory"]);index_status=compare(index,old.get("directory_last_successful"));index_last=index if "fingerprint" in index else old.get("directory_last_successful")
- with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:rows=list(pool.map(lambda s:run(s,previous,today),sources))
+ first=json.loads(a.retry_report.read_text()) if a.retry_report else {}
+ first_rows={x["id"]:x for x in first.get("territories",[])}
+ if first and (first.get("schema")!=1 or set(first_rows)!={s["id"] for s in sources}):raise ValueError("Rapporto iniziale incompleto")
+ index=first.get("directory",{})
+ if "fingerprint" not in index or index.get("url")!=cfg["directory"]:index=probe(cfg["directory"])
+ index_status=compare(index,old.get("directory_last_successful"));index_last=index if "fingerprint" in index else old.get("directory_last_successful")
+ with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:rows=list(pool.map(lambda s:run(s,previous,today,first_rows.get(s["id"])),sources))
  alert=index_status in ("changed","unreachable") or any(any(s in ("changed","unreachable") for s in r["statuses"]) for r in rows) or any(r["notes"] and any("Scadenza" in n or "diverso" in n for n in r["notes"]) for r in rows)
- report=dict(schema=1,checked_at=dt.datetime.now(dt.timezone.utc).isoformat(),directory=index,directory_status=index_status,directory_last_successful=index_last,territories=rows,requires_review=alert,baseline_available=bool(old),production_changed=False)
+ report=dict(schema=1,checked_at=dt.datetime.now(dt.timezone.utc).isoformat(),directory=index,directory_status=index_status,directory_last_successful=index_last,territories=rows,requires_review=alert,baseline_available=bool(old),production_changed=False,cycle_started_at=first.get("cycle_started_at") or first.get("checked_at") or dt.datetime.now(dt.timezone.utc).isoformat(),targeted_retry=bool(first))
  a.out.mkdir(parents=True,exist_ok=True);(a.out/"report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
  lines=["# PREVENTIVO OK — monitoraggio nazionale",f"Controllo {report['checked_at']} UTC",f"Indice MIT: {index_status}","Nessun catalogo produttivo modificato. 'Unchanged' significa solo che la fonte controllata non mostra variazioni rilevate.","| Territorio | Esito fonte | Limiti |","|---|---|---|"]
  for r in rows:lines.append("| "+r["name"]+" | "+", ".join(r["statuses"])+" | "+"; ".join(r["notes"]).replace("|","/").replace("\n"," ")+" |")
- lines+=["",f"Fonti primarie raggiungibili: {sum(r['primary_reachable'] for r in rows)}/{len(rows)}",f"Riscontri istituzionali alternativi raggiungibili tra i primari non raggiungibili: {sum(not r['primary_reachable'] and r['institutional_fallback_reachable'] for r in rows)}",f"Territori con almeno un riferimento istituzionale raggiungibile (non copertura cataloghi): {sum(r['primary_reachable'] or r['institutional_fallback_reachable'] for r in rows)}/{len(rows)}","Esito: "+("VERIFICA NECESSARIA" if alert else "Nessuna variazione rilevata nei controlli configurati"),"La verifica di vigenza, rettifiche, prezzi e riuso richiede approvazione separata."]
+ lines+=["",f"Osservazioni positive riutilizzate nello stesso ciclo: {sum(r['reused_same_cycle'] for r in rows)}",f"Fonti primarie raggiungibili: {sum(r['primary_reachable'] for r in rows)}/{len(rows)}",f"Riscontri istituzionali alternativi raggiungibili tra i primari non raggiungibili: {sum(not r['primary_reachable'] and r['institutional_fallback_reachable'] for r in rows)}",f"Territori con almeno un riferimento istituzionale raggiungibile (non copertura cataloghi): {sum(r['primary_reachable'] or r['institutional_fallback_reachable'] for r in rows)}/{len(rows)}","Esito: "+("VERIFICA NECESSARIA" if alert else "Nessuna variazione rilevata nei controlli configurati"),"La verifica di vigenza, rettifiche, prezzi e riuso richiede approvazione separata."]
  (a.out/"report.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
  print("\n".join(lines))
 if __name__=="__main__":main()

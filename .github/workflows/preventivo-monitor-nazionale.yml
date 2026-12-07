@@ -13,9 +13,10 @@ concurrency:
   group: preventivo-monitor-nazionale
   cancel-in-progress: false
 jobs:
-  check:
+  test:
+    name: Test software (indipendente dai portali)
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 3
     steps:
       - uses: actions/checkout@v4
         with:
@@ -23,17 +24,49 @@ jobs:
       - name: Test rules
         working-directory: .github/preventivo-monitor
         run: python3 -m unittest -v test_monitor.py
+  first:
+    name: Primo controllo delle 21 fonti
+    needs: test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Retrieve previous report
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          mkdir -p /tmp/po-prev
+          mkdir -p /tmp/po-cycle/previous
           previous=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/preventivo-monitor-nazionale.yml/runs?per_page=50&status=completed" --jq '.workflow_runs[].id' | head -n 1)
           if [ -n "$previous" ]; then
-            gh run download "$previous" --repo "$GITHUB_REPOSITORY" --name preventivo-monitor-report --dir /tmp/po-prev || echo "Previous artifact unavailable; baseline will be explicit"
+            gh run download "$previous" --repo "$GITHUB_REPOSITORY" --name preventivo-monitor-report --dir /tmp/po-cycle/previous || echo "Previous artifact unavailable; baseline will be explicit"
           fi
       - name: Monitor all territories
-        run: python3 .github/preventivo-monitor/monitor.py --previous /tmp/po-prev/report.json --out /tmp/po-monitor
+        run: python3 .github/preventivo-monitor/monitor.py --previous /tmp/po-cycle/previous/report.json --out /tmp/po-cycle/initial
+      - name: Summary
+        run: cat /tmp/po-cycle/initial/report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preventivo-monitor-first-pass
+          path: /tmp/po-cycle/
+          retention-days: 7
+          if-no-files-found: error
+  retry:
+    name: Recupero fonti fallite e verifica finale
+    needs: first
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: preventivo-monitor-first-pass
+          path: /tmp/po-cycle
+      - name: Retry only failed observations on a fresh runner
+        run: python3 .github/preventivo-monitor/monitor.py --previous /tmp/po-cycle/previous/report.json --retry-report /tmp/po-cycle/initial/report.json --out /tmp/po-monitor
       - name: Summary
         run: cat /tmp/po-monitor/report.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
