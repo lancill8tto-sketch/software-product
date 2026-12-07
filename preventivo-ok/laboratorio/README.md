@@ -9,3 +9,5 @@ Fonte: https://www.regione.sicilia.it/istituzioni/regione/strutture-regionali/as
 XLS: https://www.regione.sicilia.it/system/files/2026-09/prezzario_2024.xls
 
 Revisione: test browser distingue errore di lettura da timeout e riporta diagnostica console; prova digitale PDF con lunghezza stream corretta. L'analisi XLS riutilizza la copia ufficiale acquisita con hash verificato, senza ripetere download dalla Regione. Le esclusioni vengono campionate nel log; non approvare il catalogo prima della riconciliazione.
+
+P03: usa bundle legacy ufficiale PDF.js (main e worker), test aggiuntivi rendering PDF/OCR e rifiuto file non valido. P04: conserva il blocco risorse a partire da riga 7673 come dati grezzi separati; registra righe anomale e codici originali, non usa prezzi risorse come lavorazioni. Inventario nazionale dei collegamenti candidati dal rapporto di monitoraggio già acquisito, nessun download indiscriminato e nessuna approvazione automatica. La classificazione delle risorse e i 20 importatori ulteriori richiedono ancora verifica.
