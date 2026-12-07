@@ -13,8 +13,11 @@
   ],
   "extension": "D.A. 03/Gab 06/03/2026",
   "source_checked_at": "2026-12-07",
-  "approval": "pending_source_review",
-  "source_sha256": null,
+  "approval": "acquired_pending_reconciliation",
+  "source_sha256": "f9e7595f3148767378b55da6b50ab0b16edf2dea7655e398ccc2507112b05f9c",
   "reviewed_at": null,
-  "rows": []
+  "rows": [],
+  "source_bytes": 3885056,
+  "source_sheet": "Prezzario SICILIA 2024",
+  "source_sheet_rows": 14185
 }

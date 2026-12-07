@@ -47,8 +47,12 @@ jobs:
               print(s.name,s.nrows,s.ncols)
               for i in range(min(s.nrows,15)): print(i+1,repr(s.row_values(i)))
           PY
+      - run: python tools/import_sicilia.py /tmp/prezzario_2024.xls /tmp/po-candidate
       - uses: actions/upload-artifact@v4
         with:
           name: sicilia-xls-source-candidate
-          path: /tmp/prezzario_2024.xls
+          path: |
+            /tmp/prezzario_2024.xls
+            /tmp/po-candidate/candidate-sicilia.json
+            /tmp/po-candidate/audit-sicilia.json
           retention-days: 7
