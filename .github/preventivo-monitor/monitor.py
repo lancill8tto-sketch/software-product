@@ -75,6 +75,7 @@ def run(source,previous,today):
   if "fingerprint" in x:last[x["url"]]=x
  notes=[]
  if "error" in checks[0] and any("fingerprint" in a for a in alt):notes.append("Fonte primaria non raggiungibile; alternativa istituzionale raggiunta, verificare copertura e rettifiche")
+ if evidence and source.get("evidence_scope"):notes.append(source["evidence_scope"])
  if evidence:notes.append("Riscontro istituzionale separato: "+", ".join(e["url"]+" ("+("non raggiungibile" if "error" in e else "raggiungibile")+")" for e in evidence))
  if alt and source.get("alternative_scope"):notes.append(source["alternative_scope"])
  if discovery:notes.append("Fonti di orientamento controllate separatamente; non autorizzano prezzi o PASS della fonte primaria")
@@ -100,7 +101,7 @@ def main():
  a.out.mkdir(parents=True,exist_ok=True);(a.out/"report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
  lines=["# PREVENTIVO OK — monitoraggio nazionale",f"Controllo {report['checked_at']} UTC",f"Indice MIT: {index_status}","Nessun catalogo produttivo modificato. 'Unchanged' significa solo che la fonte controllata non mostra variazioni rilevate.","| Territorio | Esito fonte | Limiti |","|---|---|---|"]
  for r in rows:lines.append("| "+r["name"]+" | "+", ".join(r["statuses"])+" | "+"; ".join(r["notes"]).replace("|","/").replace("\n"," ")+" |")
- lines+=["",f"Fonti primarie raggiungibili: {sum(r['primary_reachable'] for r in rows)}/{len(rows)}",f"Riscontri istituzionali alternativi raggiungibili tra i primari non raggiungibili: {sum(not r['primary_reachable'] and r['institutional_fallback_reachable'] for r in rows)}","Esito: "+("VERIFICA NECESSARIA" if alert else "Nessuna variazione rilevata nei controlli configurati"),"La verifica di vigenza, rettifiche, prezzi e riuso richiede approvazione separata."]
+ lines+=["",f"Fonti primarie raggiungibili: {sum(r['primary_reachable'] for r in rows)}/{len(rows)}",f"Riscontri istituzionali alternativi raggiungibili tra i primari non raggiungibili: {sum(not r['primary_reachable'] and r['institutional_fallback_reachable'] for r in rows)}",f"Territori con almeno un riferimento istituzionale raggiungibile (non copertura cataloghi): {sum(r['primary_reachable'] or r['institutional_fallback_reachable'] for r in rows)}/{len(rows)}","Esito: "+("VERIFICA NECESSARIA" if alert else "Nessuna variazione rilevata nei controlli configurati"),"La verifica di vigenza, rettifiche, prezzi e riuso richiede approvazione separata."]
  (a.out/"report.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
  print("\n".join(lines))
 if __name__=="__main__":main()

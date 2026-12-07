@@ -60,15 +60,23 @@
       "name": "Friuli-Venezia Giulia",
       "url": "https://www.regione.fvg.it/rafvg/cms/RAFVG/infrastrutture-lavori-pubblici/lavori-pubblici/FOGLIA7/",
       "mode": "page",
-      "files": [],
+      "files": [
+        "https://www.regione.fvg.it/rafvg/cms/RAFVG/infrastrutture-lavori-pubblici/lavori-pubblici/FOGLIA7/allegati/20260630_Prezzario_FVG_2026.1_descrizioni_brevi.xlsx"
+      ],
       "alternatives": [],
       "institutional_evidence": [
+        "https://udine.ordingegneri.it/blog/2026/07/08/direzione-centrale-infrastrutture-e-territorio-regione-fvg-prezzario-regionale-dei-lavori-pubblici-del-friuli-venezia-giulia-edizione-2026/",
+        "https://pordenone.ordingegneri.it/wp-content/uploads/sites/47/2026/07/COMUNICAZIONE-PREZZARIO-FVG-2026.pdf",
         "https://bur.regione.fvg.it/arpebur/downloadPDF?doc=0&name=2026%2F06%2F03%2Fso+13_noLEGAL.pdf"
       ],
       "discovery_sources": [
-        "https://olympus.uniurb.it/index.php?id=36867%3Aregione-friuli-venezia-giulia%2C-dgr-22-maggio-2026%2C-n-728-lr-14-2002%2C-art-40-prezzario-regionale-dei-lavori-pubblici-edizione-2026-approvazione&option=com_content&view=article"
+        "https://olympus.uniurb.it/index.php?id=36867%3Aregione-friuli-venezia-giulia%2C-dgr-22-maggio-2026%2C-n-728-lr-14-2002%2C-art-40-prezzario-regionale-dei-lavori-pubblici-edizione-2026-approvazione&option=com_content&view=article",
+        "https://leeno.org/prezzario-regione-autonoma-friuli-venezia-giulia-edizione-2026-1/"
       ],
-      "known_valid_until": "2026-12-31"
+      "known_valid_until": "2026-12-31",
+      "evidence_scope": "Comunicazione della Direzione centrale del FVG pubblicata dagli Ordini provinciali; non prova completezza prezzi o assenza di nuove rettifiche. XLS con descrizioni brevi da riconciliare con catalogo integrale.",
+      "known_edition": "2026/1",
+      "known_revision": "Decreto 35294 del 30/06/2026"
     },
     {
       "id": "lazio",
