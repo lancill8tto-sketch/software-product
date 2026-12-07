@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     defaults:
       run:
@@ -26,3 +26,29 @@ jobs:
           npm run serve > /tmp/po-server.log 2>&1 &
           for i in $(seq 1 30); do if curl -fsS http://127.0.0.1:4173/ >/dev/null; then break; fi; sleep 1; done
           npm run smoke
+  acquire-sicilia:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: preventivo-ok/laboratorio
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install -r tools/requirements.txt
+      - run: |
+          curl --fail --location --retry 2 --connect-timeout 15 --max-time 90 --proto '=https' --proto-redir '=https' 'https://www.regione.sicilia.it/system/files/2026-09/prezzario_2024.xls' -o /tmp/prezzario_2024.xls
+          python - <<'PY'
+          import hashlib, pathlib, xlrd
+          raw=pathlib.Path('/tmp/prezzario_2024.xls').read_bytes()
+          assert raw[:8]==bytes.fromhex('d0cf11e0a1b11ae1'), 'Non è un XLS OLE'
+          print('SHA256',hashlib.sha256(raw).hexdigest(),'bytes',len(raw))
+          book=xlrd.open_workbook(file_contents=raw)
+          for s in book.sheets():
+              print(s.name,s.nrows,s.ncols)
+              for i in range(min(s.nrows,15)): print(i+1,repr(s.row_values(i)))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sicilia-xls-source-candidate
+          path: /tmp/prezzario_2024.xls
+          retention-days: 7
