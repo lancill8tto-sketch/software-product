@@ -1,3 +1,4 @@
+import {initAnalysis} from "./analysis-ui.mjs";
 import * as pdf from "./vendor/pdf/pdf.mjs";
 import {classify,dimensions,MAX_BYTES,MAX_PAGES,usable,lookup,pdfText} from "./core.mjs";
 const $=id=>document.getElementById(id),url=p=>new URL(p,import.meta.url).href;
@@ -21,3 +22,5 @@ $("clear").onclick=reset;$("output").oninput=()=>$("review").checked=false;$("re
 $("read").onclick=async()=>{if(busy||!$("file").files[0])return;lock(true);status("Lettura in corso…");$("review").checked=false;$("output").value="";$("pages").replaceChildren();try{const r=await extract($("file").files[0]);$("output").value=r.map(x=>"--- PAGINA "+x.page+" ---\n"+x.text).join("\n\n");for(const x of r){const p=document.createElement("p");p.textContent="Pagina "+x.page+" · "+x.method+(x.confidence===undefined?"":" · confidenza "+x.confidence+"%");$("pages").append(p)}status("Lettura completata. Verifica manuale necessaria.")}catch(e){status("Lettura non completata: "+e.message);$("output").value="";$("pages").replaceChildren()}finally{if(worker){try{await worker.terminate()}catch{}worker=null}lock(false)}};
 $("lookup").onclick=()=>{const r=lookup(catalog,$("code").value);$("result").textContent=r?[r.code,r.description,r.unit,new Intl.NumberFormat("it-IT",{style:"currency",currency:"EUR"}).format(r.price_cents/100),r.source_sheet+" riga "+r.source_row].join("\n"):"Nessuna voce verificabile."};
 status("Seleziona un documento di prova.");try{const r=await fetch("./data/sicilia.json",{cache:"no-store"});if(!r.ok)throw Error();catalog=await r.json();const ok=usable(catalog);$("catalogStatus").textContent=ok?"Catalogo approvato e vigente":"Catalogo non approvato o fuori validità: confronti bloccati.";$("code").disabled=$("lookup").disabled=!ok}catch{$("catalogStatus").textContent="Catalogo non disponibile: confronti bloccati."}
+
+initAnalysis();
