@@ -34,7 +34,8 @@ jobs:
           mkdir -p public-release/preventivo-ok/demo/vendor/licenses
           for package in pdfjs-dist tesseract.js tesseract.js-core @tesseract.js-data/ita xlsx fflate; do
             name=$(echo "$package" | tr '/@' '_')
-            find "preventivo-ok/demo/node_modules/$package" -maxdepth 1 -type f \( -iname 'license*' -o -iname 'notice*' -o -iname 'copying*' \) -exec cp {} "public-release/preventivo-ok/demo/vendor/licenses/$name-$(basename {})" \;
+            mkdir -p "public-release/preventivo-ok/demo/vendor/licenses/$name"
+            find "preventivo-ok/demo/node_modules/$package" -maxdepth 1 -type f \( -iname 'license*' -o -iname 'notice*' -o -iname 'copying*' \) -exec cp {} "public-release/preventivo-ok/demo/vendor/licenses/$name/" \;
           done
           test ! -d public-release/preventivo-ok/backend-commerce
           test ! -d public-release/preventivo-ok/documentazione-interna
