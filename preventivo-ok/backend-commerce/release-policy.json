@@ -7,5 +7,13 @@
   "tax_registration_reference": null,
   "security_review_reference": null,
   "catalog_review_reference": null,
-  "commercial_approval_reference": null
+  "commercial_approval_reference": null,
+  "privacy_notice_reference": null,
+  "terms_reference": null,
+  "consumer_rights_review_reference": null,
+  "processor_review_reference": null,
+  "retention_review_reference": null,
+  "acceptance_flow_review_reference": null,
+  "webhook_reconciliation_review_reference": null,
+  "delivery_recovery_review_reference": null
 }

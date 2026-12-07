@@ -3,6 +3,7 @@ import {resolve,relative,isAbsolute,dirname} from "node:path";
 import {fileURLToPath} from "node:url";
 import {createServer} from "node:http";
 import {Ledger} from "./ledger.mjs";
+import {releaseApproved} from "./release-gate.mjs";
 import {Identity,brevoLive,checkBrevo} from "./identity.mjs";
 import {Analyses,trustedCatalog} from "./analyses.mjs";
 import {Commerce} from "./service.mjs";
@@ -16,7 +17,7 @@ const key=v=>{must(typeof v==="string"&&/^[a-f0-9]{64}$/i.test(v),"Missing 32-by
 const release=JSON.parse(await readFile(new URL("./release-policy.json",import.meta.url),"utf8"));
 export function settings(e){
  must(e.PO_MODE==="live"&&e.PO_CONFIRM==="LIVE_CONFIGURATION_ONLY","Explicit production configuration required");
- const approved=release.schema===1&&release.product==="PREVENTIVO OK"&&release.environment==="live"&&release.sales_allowed===true&&["legal_review_reference","tax_registration_reference","security_review_reference","catalog_review_reference","commercial_approval_reference"].every(k=>typeof release[k]==="string"&&release[k].trim().length>0);
+ const approved=releaseApproved(release);
  const open=approved&&e.PO_ENABLE_SALES==="YES";must(e.PO_ENABLE_SALES===undefined||e.PO_ENABLE_SALES==="NO"||open,"Release not approved");
  const u=new URL(e.PO_ORIGIN);must(u.protocol==="https:"&&u.origin===e.PO_ORIGIN,"HTTPS origin required");
  must(/^live_[A-Za-z0-9_]+$/.test(e.PO_PADDLE_CLIENT_TOKEN||""),"LIVE client-side token required");

@@ -7,7 +7,7 @@ const eq=(a,b)=>typeof a==="string"&&typeof b==="string"&&a.length===b.length&&t
 export class Ledger{
  constructor(path,key){
   must(Buffer.isBuffer(key)&&key.length===32,"32-byte encryption key required");this.key=key;
-  this.db=new DatabaseSync(path);this.db.exec("PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000;");
+  this.db=new DatabaseSync(path);this.db.exec("PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000; PRAGMA secure_delete=ON;");
   this.db.exec("CREATE TABLE IF NOT EXISTS orders(id TEXT PRIMARY KEY, tx TEXT UNIQUE, analysis TEXT UNIQUE NOT NULL, owner TEXT NOT NULL, contact TEXT NOT NULL, state TEXT NOT NULL, data TEXT NOT NULL, pdf BLOB, iv BLOB, tag BLOB, token_hash TEXT, token_exp INTEGER, expires INTEGER NOT NULL); CREATE TABLE IF NOT EXISTS events(id TEXT PRIMARY KEY, order_id TEXT NOT NULL REFERENCES orders(id));");
  }
  atomic(fn){this.db.exec("BEGIN IMMEDIATE");try{const r=fn();this.db.exec("COMMIT");return r}catch(e){this.db.exec("ROLLBACK");throw e}}
@@ -41,6 +41,6 @@ export class Ledger{
    const d=createDecipheriv("aes-256-gcm",this.key,r.iv);d.setAAD(Buffer.from(id+":"+o.reportHash));d.setAuthTag(r.tag);const pdf=Buffer.concat([d.update(r.pdf),d.final()]);must(sha(pdf)===o.reportHash,"Report integrity mismatch");
    this.db.prepare("UPDATE orders SET state='delivered',token_hash=NULL,token_exp=NULL,pdf=NULL,iv=NULL,tag=NULL WHERE id=?").run(id);return pdf});
  }
- purgeExpired(now){return this.db.prepare("UPDATE orders SET pdf=NULL,iv=NULL,tag=NULL,token_hash=NULL,token_exp=NULL WHERE pdf IS NOT NULL AND json_extract(data,'$.deliveryUntil')<=?").run(now).changes}
+ purgeExpired(now){const n=this.db.prepare("UPDATE orders SET pdf=NULL,iv=NULL,tag=NULL,token_hash=NULL,token_exp=NULL WHERE pdf IS NOT NULL AND json_extract(data,'$.deliveryUntil')<=?").run(now).changes;if(n)this.db.exec('PRAGMA wal_checkpoint(TRUNCATE)');return n}
  close(){this.db.close()}
 }

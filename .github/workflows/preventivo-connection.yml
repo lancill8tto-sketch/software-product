@@ -1,8 +1,5 @@
 name: PREVENTIVO OK - site and webhook connection
 on:
-  push:
-    branches: [feat/preventivo-ok-p02-integrated]
-    paths: ['preventivo-ok/backend-commerce/http.mjs','preventivo-ok/backend-commerce/tests/connection.test.mjs','preventivo-ok/service-connection.mjs','.github/workflows/preventivo-connection.yml']
   workflow_dispatch:
 permissions:
   contents: read
