@@ -33,7 +33,7 @@ export async function compose({config,origin,clientToken,dbPath,ledgerKey,identi
  const identity=new Identity({key:identityKey,send}),analyses=new Analyses({loadCatalog});
  const commerce=new Commerce({config,ledger,provider,render,getAnalysis:(id,a,now)=>analyses.get(id,a,now),webhookSecret});
  const open=config.checkout_enabled===true&&(config.mode!=="live"||config.release_approved===true);
- const api=handler({identity,analyses,commerce,origin,enabled:open,clock});
+ const api=handler({identity,analyses,commerce,origin,enabled:open,diagnosticSecret:config.mode==="live"&&!open?webhookSecret:null,publicOrigin:origin==="https://preventivo.myticssolution.com"?"https://myticssolution.com":null,clock});
  const assets=new Map(await Promise.all(["index.html","checkout.html","ui.js","checkout.js","style.css"].map(async n=>[n,await readFile(new URL((config.mode==="live"?"./live-ui/":"./sandbox-ui/")+n,import.meta.url))])));
  const web=async(req,res)=>{
   const path=String(req.url||"").split("?")[0];

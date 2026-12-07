@@ -1,3 +1,4 @@
+import {verifySignature} from "./paddle.mjs";
 import {sourceOffer,acceptSource} from "./service.mjs";
 import {analyseQuote} from "../demo/comparison.mjs";
 import {localDate} from "../demo/core.mjs";
@@ -14,17 +15,28 @@ async function body(req,limit){
 const obj=b=>{const r=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(b));must(r&&typeof r==="object"&&!Array.isArray(r),"Invalid JSON");return r};
 const fields=(b,allowed)=>must(Object.keys(b).every(k=>allowed.includes(k)),"Unknown fields");
 const preview=r=>({count:r.comparisons.length,matched:r.matched,countCoverage:r.countCoverage,valueCoverage:r.valueCoverage,eligible:r.eligible,reason:r.reason,amountCents:1500,currency:"EUR"});
-export function handler({identity,analyses,commerce,origin,enabled=false,clock=Date.now}){
+export function handler({identity,analyses,commerce,origin,enabled=false,diagnosticSecret=null,publicOrigin=null,clock=Date.now}){
  const u=new URL(origin);must(u.protocol==="https:"&&u.origin===origin,"HTTPS origin required");
  return async(req,res)=>{
   res.setHeader("Cache-Control","no-store");res.setHeader("Pragma","no-cache");res.setHeader("X-Content-Type-Options","nosniff");res.setHeader("Referrer-Policy","no-referrer");res.setHeader("Content-Security-Policy","default-src 'none'; frame-ancestors 'none'");
   const json=(status,data)=>{res.statusCode=status;res.setHeader("Content-Type","application/json; charset=utf-8");res.end(JSON.stringify(data))};
+  const requestOrigin=req.headers.origin;
+  const allowed=requestOrigin===origin||(publicOrigin&&requestOrigin===publicOrigin);
+  // Only the two exact HTTPS origins may read responses. Never use wildcard or reflect arbitrary origins.
+  if(allowed){res.setHeader("Access-Control-Allow-Origin",requestOrigin);res.setHeader("Access-Control-Allow-Credentials","true");res.setHeader("Vary","Origin")}
+  if(req.method==="GET"&&req.url==="/api/status")return json(200,{service:"PREVENTIVO OK",salesEnabled:enabled===true,amountCents:1500,currency:"EUR"});
+  // Permanent webhook address: while closed, authenticate only, no ledger, provider, email or PDF.
+  if(!enabled&&diagnosticSecret&&req.method==="POST"&&req.url==="/api/paddle/webhook"){
+   try{const raw=await body(req,1024*1024);const e=verifySignature(raw,req.headers["paddle-signature"],diagnosticSecret,clock());must(["transaction.completed","adjustment.created","adjustment.updated"].includes(e.event_type),"Unsupported event");console.log("PASS - WEBHOOK FIRMA VALIDA - VENDITE BLOCCATE - "+e.event_type);return json(200,{received:true,commercialProcessing:false})}
+   catch{return json(400,{error:"Notifica non valida"})}
+  }
   if(!enabled)return json(503,{error:"Servizio non attivo"});
+  if(req.method==="OPTIONS"&&allowed&&req.url.startsWith("/api/")&&req.url!=="/api/paddle/webhook"){res.setHeader("Access-Control-Allow-Methods","POST, GET, OPTIONS");res.setHeader("Access-Control-Allow-Headers","Content-Type");res.statusCode=204;return res.end()}
   if(req.method!=="POST"||req.url.includes("?"))return json(405,{error:"Metodo non ammesso"});
   const now=clock(),ip=req.socket.remoteAddress||"unknown";
   try{
    if(req.url==="/api/paddle/webhook"){const raw=await body(req,1024*1024);await commerce.webhook(raw,req.headers["paddle-signature"],now);return json(200,{received:true})}
-   must(req.headers.origin===origin&&req.headers["sec-fetch-site"]!=="cross-site","Origin rejected");
+   must(allowed&&req.headers["sec-fetch-site"]!=="cross-site","Origin rejected");
    const b=obj(await body(req,512*1024));
    if(req.url==="/api/email/request"){fields(b,["email"]);const challenge=await identity.request(b.email,ip,now);return json(200,{challenge})}
    if(req.url==="/api/email/verify"){fields(b,["challenge","code"]);const s=identity.verify(b.challenge,b.code,ip,now);identity.logout(session(req));res.setHeader("Set-Cookie",cookieValue(s,86400));return json(200,{verified:true})}
