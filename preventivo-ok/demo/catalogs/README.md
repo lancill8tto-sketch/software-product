@@ -1,0 +1,2 @@
+# Cataloghi PREVENTIVO OK
+Registro volutamente vuoto. Non aggiungere dati reali finché P01 non approva completezza, vigenza, diritti di riuso e redistribuzione sul sito. Il loader richiede stato del monitor, fonte/edizione/vigenza/hash coerenti, hash del JSON normalizzato e riferimento di approvazione. Attualmente supporta solo una fonte per catalogo; gestire fonti multiple prima di ammetterle. Nessun catalogo di prova nel percorso pubblico. Il codice client non è una barriera commerciale: P05 dovrà ripetere tutte le verifiche su servizio privato autorizzato.

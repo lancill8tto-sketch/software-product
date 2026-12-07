@@ -1,9 +1,5 @@
 name: PREVENTIVO OK - P02 import integration
 on:
-  push:
-    branches: [feat/preventivo-ok-p02-integrated]
-  pull_request:
-    paths: ['preventivo-ok/**', '.github/workflows/preventivo-p02-integrated.yml']
   workflow_dispatch:
 permissions:
   contents: read
