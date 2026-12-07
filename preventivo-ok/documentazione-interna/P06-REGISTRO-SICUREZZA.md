@@ -20,3 +20,6 @@ Stato 7 dicembre 2026: vendite bloccate, nessun dato cliente da usare. Documento
  
 Registro dei trattamenti: identificare titolare, finalità, interessati (clienti e possibili terzi), categorie, destinatari, trasferimenti, retention e misure. Valutare DPIA e bilanciamento del legittimo interesse. Referenti, procedure e riferimenti approvazione devono essere documentati. Il gate release-policy.json richiede ora anche evidenze relative a privacy, condizioni, recesso, fornitori, retention, accettazione, riconciliazione e recupero consegna; non riempire con valori fittizi.
 Fonti: https://eur-lex.europa.eu/eli/reg/2016/679/oj/?locale=it ; https://www.normattiva.it/eli/id/2005/10/08/005G0232/ORIGINAL (consultare versione vigente) ; https://www.paddle.com/legal/buyer-terms ; https://www.paddle.com/legal/refund-policy ; https://www.paddle.com/legal/terms .
+
+## Verifica recesso dicembre 2026
+Art. 54-bis applicabile dal 19/06/2026: accesso al portale Paddle aggiunto in sviluppo; verificare disponibilità effettiva del pulsante, conferma su supporto durevole con data/ora/contenuto, assenza di rinuncia automatica e coerenza con la politica di tutela proposta. La verifica documentale non è approvazione giuridica o collaudo del portale. Mantenere gate chiuso.
