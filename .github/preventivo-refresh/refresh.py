@@ -30,6 +30,7 @@ def inspect(data,fmt):
  if fmt=="xls" and data.startswith(bytes.fromhex("d0cf11e0a1b11ae1")):return fmt
  if fmt=="xml" and data.lstrip().startswith(b"<?xml") and not re.search(br"<!DOCTYPE|<!ENTITY",data,re.I):return fmt
  if fmt in ("xlsx","ods","zip"):
+  if not zipfile.is_zipfile(io.BytesIO(data)):raise ValueError("Invalid archive signature")
   with zipfile.ZipFile(io.BytesIO(data)) as z:
    m=z.infolist()
    if not m or len(m)>5000 or sum(x.file_size for x in m)>600*1024*1024 or any(x.flag_bits&1 for x in m):raise ValueError("Archive bounds")
