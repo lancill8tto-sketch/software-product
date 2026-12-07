@@ -1,7 +1,10 @@
+import {reportModel,renderReport} from "./report.mjs";
 import {checkQuote,compareLine,italianVat,fmt} from "./analysis.mjs";
 const $=id=>document.getElementById(id);
-let catalog=null;
-function invalidate(){$("quoteConfirm").checked=false;$("analysisResult").textContent="Dati da confermare."}
+let catalog=null,printModel=null;
+function clearReport(){printModel=null;$("printSheet").replaceChildren();$("printSheet").hidden=true;$("printReport").disabled=true;$("reportStatus").textContent="Esegui prima la verifica delle voci."}
+function refreshReport(){if(printModel)renderReport($("printSheet"),printModel)}
+function invalidate(){clearReport();$("quoteConfirm").checked=false;$("analysisResult").textContent="Dati da confermare."}
 function addLine(){
  if($("quoteLines").children.length>=200)return;
  const wrap=document.createElement("fieldset");wrap.className="quote-line";
@@ -20,24 +23,30 @@ export function initAnalysis(){
  $("addQuoteLine").onclick=addLine;
  $("quoteLines").addEventListener("input",invalidate);
  for(const k of ["declaredTotal","territory"])$(k).addEventListener("input",invalidate);
- $("supplierVat").addEventListener("input",()=>{$("vatStatus").textContent=""});
- $("checkVat").onclick=()=>{$("vatStatus").textContent=italianVat($("supplierVat").value).message};
+ $("supplierVat").addEventListener("input",()=>{$("vatStatus").textContent="";clearReport()});
+ $("checkVat").onclick=()=>{clearReport();$("vatStatus").textContent=italianVat($("supplierVat").value).message};
+ $("quoteConfirm").addEventListener("change",()=>{if(!$("quoteConfirm").checked)clearReport()});
+ $("printReport").onclick=()=>{if(!printModel||!$("quoteConfirm").checked)return;refreshReport();window.print()};
  $("analyse").onclick=()=>{
-  const result=$("analysisResult");if(!$("quoteConfirm").checked){result.textContent="Conferma prima le voci trascritte.";return}
+  clearReport();const result=$("analysisResult");if(!$("quoteConfirm").checked){result.textContent="Conferma prima le voci trascritte.";return}
   try{
    const lines=readLines();if(lines.some(l=>!l.description.trim()))throw Error("Inserisci una descrizione per ogni voce.");
    const q=checkQuote(lines,$("declaredTotal").value),out=["Metodo: quantità × prezzo unitario, arrotondamento per riga; IVA per imponibile raggruppato per aliquota. Non valuta agevolazioni, regimi fiscali, sconti o ritenute non inseriti.",""];
+   const comparisons=[];
    for(let i=0;i<lines.length;i++){
     const l=lines[i],c=q.lines[i];out.push("Voce "+(i+1)+" — "+l.description,"Netto calcolato: "+fmt(c.net)+(c.delta===null?" · importo dichiarato mancante":" · differenza dichiarato-calcolato: "+fmt(c.delta)));
-    const ref=compareLine(l,catalog,$("territory").value);
+    const ref=compareLine(l,catalog,$("territory").value);comparisons.push(ref);
     out.push(ref.status==="compared"?"Riferimento "+ref.code+" · "+fmt(ref.reference)+" · differenza unitaria "+fmt(ref.delta)+" · scostamento "+(Number(ref.percent)/100).toFixed(2)+"% · fonte "+ref.source+" · "+ref.sheet+" riga "+ref.row+" · "+ref.description:"Confronto: "+ref.reason);
    }
    out.push("","Imponibile: "+fmt(q.net),"IVA calcolata: "+fmt(q.vat),"Totale: "+fmt(q.total),q.totalDelta===null?"Totale dichiarato non inserito":"Differenza totale dichiarato-calcolato: "+fmt(q.totalDelta),"Il confronto non dimostra irregolarità, frodi o congruità legale. Le aliquote indicate non sono validate fiscalmente.");
    result.textContent=out.join("\n");
+   printModel=reportModel({lines,checked:q,comparisons,territory:$("territory").value,vatStatus:$("vatStatus").textContent,createdAt:new Intl.DateTimeFormat("it-IT",{dateStyle:"medium",timeStyle:"short",timeZone:"Europe/Rome"}).format(new Date())+" (Italia)"});refreshReport();$("printReport").disabled=false;$("reportStatus").textContent="Facsimile pronto. Il salvataggio PDF è una scelta dell’utente."
   }catch(e){result.textContent="Analisi non completata: "+e.message}
  };
  $("clear").addEventListener("click",reset);
  $("file").addEventListener("change",reset);
+ $("read").addEventListener("click",reset);
+ window.addEventListener("pagehide",reset);
  $("output").addEventListener("input",invalidate);
  reset();
  fetch("./data/sicilia.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(c=>{catalog=c}).catch(()=>{catalog=null});

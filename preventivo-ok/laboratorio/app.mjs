@@ -4,8 +4,8 @@ import {classify,dimensions,MAX_BYTES,MAX_PAGES,usable,lookup,pdfText} from "./c
 const $=id=>document.getElementById(id),url=p=>new URL(p,import.meta.url).href;
 pdf.GlobalWorkerOptions.workerSrc=url("./vendor/pdf/pdf.worker.mjs");
 let busy=false,worker=null,catalog=null;const status=t=>$("status").textContent=t;
-function lock(b){busy=b;for(const k of ["file","clear","force","output","review"])$(k).disabled=b;$("read").disabled=b||!$("file").files.length}
-function reset(){if(busy)return;$("file").value="";$("output").value="";$("pages").replaceChildren();$("review").checked=false;$("result").textContent="";status("Seleziona un documento di prova.");lock(false)}
+function lock(b){busy=b;for(const k of ["file","clear","clearBottom","force","output","review"])$(k).disabled=b;$("read").disabled=b||!$("file").files.length}
+function reset(){if(busy)return;$("file").value="";$("force").checked=false;$("code").value="";$("output").value="";$("pages").replaceChildren();$("review").checked=false;$("result").textContent="";status("Seleziona un documento di prova.");lock(false)}
 async function recognize(canvas){
  if(!worker)worker=await globalThis.Tesseract.createWorker("ita",1,{workerPath:url("./vendor/ocr/worker.min.js"),corePath:url("./vendor/ocr/core/"),langPath:url("./vendor/ocr/lang"),workerBlobURL:false,cacheMethod:"none",logger:m=>{if(m.status==="recognizing text")status("OCR locale "+Math.round(m.progress*100)+"%")}});
  const {data}=await worker.recognize(canvas);return {text:data.text.trim(),method:"OCR",confidence:Math.round(data.confidence)};
@@ -18,7 +18,7 @@ async function extract(file){
  return results;
 }
 $("file").onchange=()=>{status("Documento selezionato. Avvia la lettura.");$("review").checked=false;$("output").value="";$("pages").replaceChildren();lock(false)};
-$("clear").onclick=reset;$("output").oninput=()=>$("review").checked=false;$("review").onchange=()=>{if(!$("output").value.trim())$("review").checked=false};
+$("clear").onclick=reset;$("clearBottom").onclick=()=>$("clear").click();window.addEventListener("pagehide",()=>{if(!busy)reset()});window.addEventListener("pageshow",e=>{if(e.persisted)location.reload()});$("output").oninput=()=>$("review").checked=false;$("review").onchange=()=>{if(!$("output").value.trim())$("review").checked=false};
 $("read").onclick=async()=>{if(busy||!$("file").files[0])return;lock(true);status("Lettura in corso…");$("review").checked=false;$("output").value="";$("pages").replaceChildren();try{const r=await extract($("file").files[0]);$("output").value=r.map(x=>"--- PAGINA "+x.page+" ---\n"+x.text).join("\n\n");for(const x of r){const p=document.createElement("p");p.textContent="Pagina "+x.page+" · "+x.method+(x.confidence===undefined?"":" · confidenza "+x.confidence+"%");$("pages").append(p)}status("Lettura completata. Verifica manuale necessaria.")}catch(e){status("Lettura non completata: "+e.message);$("output").value="";$("pages").replaceChildren()}finally{if(worker){try{await worker.terminate()}catch{}worker=null}lock(false)}};
 $("lookup").onclick=()=>{const r=lookup(catalog,$("code").value);$("result").textContent=r?[r.code,r.description,r.unit,new Intl.NumberFormat("it-IT",{style:"currency",currency:"EUR"}).format(r.price_cents/100),r.source_sheet+" riga "+r.source_row].join("\n"):"Nessuna voce verificabile."};
 status("Seleziona un documento di prova.");try{const r=await fetch("./data/sicilia.json",{cache:"no-store"});if(!r.ok)throw Error();catalog=await r.json();const ok=usable(catalog);$("catalogStatus").textContent=ok?"Catalogo approvato e vigente":"Catalogo non approvato o fuori validità: confronti bloccati.";$("code").disabled=$("lookup").disabled=!ok}catch{$("catalogStatus").textContent="Catalogo non disponibile: confronti bloccati."}
