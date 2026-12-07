@@ -10,7 +10,8 @@ const contacts={
 const checked="2026-12-07";
 function date(v){if(typeof v!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(v))return null;const t=Date.parse(v+"T00:00:00Z");return Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===v?t:null}
 function assess(x){
- const r={status:"Non verificabile",days:null,reference:null,source:null,regionalStatus:"Recepimento territoriale non verificato",commercialAllowed:false,checked,contacts:[],drafts:[]};
+ const territorial=typeof ticketTerritoryInfo==="function"?ticketTerritoryInfo(x):null;
+ const r={status:"Non verificabile",days:null,reference:null,source:null,regionalStatus:"Vigenza e applicabilità territoriale non convalidate",territorial,commercialAllowed:false,checked,contacts:[],drafts:[]};
  const outpatient=["first","diagnostic"].includes(x.category),inpatient=["surgery","hospital"].includes(x.category);
  if(!outpatient&&!inpatient)return {...r,reason:"Categoria non coperta dal confronto nazionale di questa versione."};
  const a=date(outpatient?x.booking:x.listing),b=date(x.appointment);
@@ -42,6 +43,6 @@ function assess(x){
  }
  return r;
 }
-function report(x,r){return ["TICKET OK - MYTICS Solution","FACSIMILE GRATUITO - NON INVIARE - DATI INVENTATI","Territorio: "+x.region,"Prestazione: "+x.category,"Azienda dichiarata: "+(x.authority||"Non indicata"),"Intervallo aritmetico: "+(r.days===null?"Non verificabile":r.days+" giorni"),"Riferimento nazionale: "+(r.reference===null?"Non verificabile":r.reference+" giorni"),"Esito: "+r.status,r.reason,"Copertura territoriale: "+r.regionalStatus,"Fonte controllata: "+r.checked,...(r.source?[r.source]:[]),...r.contacts.flatMap(c=>[c.name+" - "+c.email,c.source,...(c.form?[c.form]:[])]),...r.drafts.flatMap(d=>[d.office+" - "+d.subject,d.body]),"Pagamento e invio email non attivi. Nessun accertamento legale o clinico."];}
+function report(x,r){return ["TICKET OK - MYTICS Solution","FACSIMILE GRATUITO - NON INVIARE - DATI INVENTATI","Territorio: "+x.region,"Prestazione: "+x.category,"Azienda dichiarata: "+(x.authority||"Non indicata"),"Intervallo aritmetico: "+(r.days===null?"Non verificabile":r.days+" giorni"),"Riferimento nazionale: "+(r.reference===null?"Non verificabile":r.reference+" giorni"),"Esito: "+r.status,r.reason,"Copertura territoriale: "+r.regionalStatus,"Fonte controllata: "+r.checked,...(r.source?[r.source]:[]),...(r.territorial?["Repertorio territoriale: "+r.territorial.act,r.territorial.note,"Canale indicativo: "+r.territorial.channel,r.territorial.routeStatus,"Fonte istituzionale: "+r.territorial.url,"Data di indicizzazione: "+r.territorial.checked,...(r.territorial.extra?["Fonte aggiuntiva: "+r.territorial.extra]:[])]:[]),...r.contacts.flatMap(c=>[c.name+" - "+c.email,c.source,...(c.form?[c.form]:[])]),...r.drafts.flatMap(d=>[d.office+" - "+d.subject,d.body]),"Pagamento e invio email non attivi. Nessun accertamento legale o clinico."];}
 return {assess,report};
 })();
