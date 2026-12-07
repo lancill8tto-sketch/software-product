@@ -1,0 +1,20 @@
+name: PREVENTIVO OK - site and webhook connection
+on:
+  push:
+    branches: [feat/preventivo-ok-p02-integrated]
+    paths: ['preventivo-ok/backend-commerce/http.mjs','preventivo-ok/backend-commerce/tests/connection.test.mjs','preventivo-ok/service-connection.mjs','.github/workflows/preventivo-connection.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  connection:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check preventivo-ok/service-connection.mjs
+      - run: node --check preventivo-ok/backend-commerce/runtime.mjs
+      - run: node --test preventivo-ok/backend-commerce/tests/connection.test.mjs

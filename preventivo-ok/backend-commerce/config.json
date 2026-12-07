@@ -1,0 +1,14 @@
+{
+  "schema": 2,
+  "mode": "live",
+  "provider": "paddle",
+  "currency": "EUR",
+  "gross_cents": 1500,
+  "billing": "one_time",
+  "price_id": null,
+  "product_id": null,
+  "checkout_enabled": false,
+  "delivery_enabled": false,
+  "release_approved": false,
+  "retention_policy": null
+}

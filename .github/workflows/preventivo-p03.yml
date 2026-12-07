@@ -1,0 +1,19 @@
+name: PREVENTIVO OK - P03 targeted
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  comparison:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: preventivo-ok/demo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check ../demo-input.mjs && node --check ../catalog-status.js && node --check catalog-loader.mjs && node --check comparison.mjs
+      - run: node --test tests/analysis.test.mjs tests/comparison.test.mjs

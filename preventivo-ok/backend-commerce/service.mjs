@@ -1,0 +1,67 @@
+import {randomUUID} from "node:crypto";
+import {configCheck,verifySignature,reconcileCompleted,revokedAdjustment} from "./paddle.mjs";
+import {sha} from "./ledger.mjs";
+import {createInternalReport} from "../demo/reporting/model.mjs";
+import {monitorAllows} from "../demo/catalog-loader.mjs";
+import {sourcePolicy} from "../demo/source-policy.mjs";
+import {localDate} from "../demo/core.mjs";
+const must=(v,m)=>{if(!v)throw Error(m)};
+const digest=x=>sha(JSON.stringify(x));
+export function sourceOffer(a,auth,now=Date.now()){
+ must(auth?.verified===true&&auth.ownerId===a.ownerId&&auth.contactHash===a.contactHash,"Verified owner required");
+ must(monitorAllows(a.record,a.catalog,new Date(now)),"Catalog unavailable");
+ const p=sourcePolicy(a.catalog,a.record.name,localDate(new Date(now)));
+ // Bind to exact analysis, verified account, lines, source and warning, not a browser flag.
+ const offerId=digest([a.id,auth.ownerId,auth.contactHash,a.lines,a.declaredTotal,a.supplierVat,p.identity,p.noticeVersion,p.noticeText,p.ackText]);
+ return {offerId,tier:p.tier,noticeVersion:p.noticeVersion,noticeText:p.noticeText,ackText:p.ackText};
+}
+export function acceptSource(a,auth,submitted,now=Date.now()){
+ const o=sourceOffer(a,auth,now);must(o.tier==="alternative"&&submitted?.accepted===true&&submitted.offerId===o.offerId,"Missing or stale acknowledgement");
+ return {...o,acceptedAt:now};
+}
+export function receiptOk(a,auth,now){
+ const o=sourceOffer(a,auth,now),r=a.sourceReceipt;
+ return o.tier==="official"||!!(r&&r.offerId===o.offerId&&r.noticeVersion===o.noticeVersion&&r.noticeText===o.noticeText&&r.ackText===o.ackText&&Number.isSafeInteger(r.acceptedAt)&&r.acceptedAt<=now&&now-r.acceptedAt<=1800000);
+}
+// Dependency boundary: getAnalysis and auth are trusted private server functions, never request JSON.
+// No HTTP endpoint or public checkout is installed by this module.
+export class Commerce{
+ constructor({config,ledger,provider,render,getAnalysis,webhookSecret}){configCheck(config);Object.assign(this,{config,ledger,provider,render,getAnalysis,webhookSecret})}
+ async checkout(analysisId,auth,now=Date.now()){
+  must(this.config.checkout_enabled===true&&(this.config.mode!=="live"||this.config.release_approved===true),"Sales locked");
+  must(auth?.verified===true&&typeof auth.ownerId==="string"&&auth.ownerId&&/^[a-f0-9]{64}$/.test(auth.contactHash),"Verified owner required");
+  const a=await this.getAnalysis(analysisId,auth,now);must(a?.id===analysisId&&a.ownerId===auth.ownerId&&a.contactHash===auth.contactHash&&a.confirmed===true,"Analysis not confirmed");
+  must(receiptOk(a,auth,now),"Source acknowledgement required");
+  const model=createInternalReport({lines:a.lines,declaredTotal:a.declaredTotal,catalog:a.catalog,record:a.record,acknowledged:true,supplierVat:a.supplierVat,now:new Date(now)});
+  const pdf=Buffer.from(await this.render(model));
+  const o={id:randomUUID(),analysisId,ownerId:auth.ownerId,contactHash:auth.contactHash,reportHash:sha(pdf),priceId:this.config.price_id,productId:this.config.product_id,amount:1500,currency:"EUR",expiresAt:now+30*60000,deliveryUntil:now+24*3600000,sourceReceipt:a.sourceReceipt||null};
+  // Durable unique analysis reservation before contacting provider. Ambiguous API failure is held for manual reconciliation; no automatic duplicate charge.
+  this.ledger.reserve(o,pdf);
+  try{const tx=await this.provider.create(o);this.ledger.bind(o.id,tx.id);return {orderId:o.id,checkoutUrl:tx.url,amount:1500,currency:"EUR"}}
+  catch(e){this.ledger.hold(o.id);throw Error("Checkout requires manual reconciliation",{cause:e})}
+ }
+ async webhook(raw,header,now=Date.now()){
+  const e=verifySignature(raw,header,this.webhookSecret,now);
+  if(e.event_type==="transaction.completed"){
+   const txId=e.data?.id,o=this.ledger.byTx(txId);must(o,"Unknown transaction");
+   const tx=await this.provider.transaction(txId);reconcileCompleted(tx,o);
+   const adjustments=await this.provider.adjustments(txId);
+   if(adjustments.some(a=>revokedAdjustment(a,txId)))return this.ledger.event(o.id,e.event_id,"revoke",now);
+   return this.ledger.event(o.id,e.event_id,"complete",now);
+  }
+  if(["adjustment.created","adjustment.updated"].includes(e.event_type)){
+   const a=await this.provider.adjustment(e.data?.id);must(a.id===e.data.id&&a.transaction_id===e.data.transaction_id,"Adjustment mismatch");
+   const o=this.ledger.byTx(a.transaction_id);must(o,"Unknown transaction");
+   return this.ledger.event(o.id,e.event_id,revokedAdjustment(a,o.transactionId)?"revoke":"ignore",now);
+  }
+  return null;
+ }
+ async ensurePaid(id,auth,now){
+  must(this.config.delivery_enabled===true&&(this.config.mode!=="live"||this.config.release_approved===true),"Delivery locked");
+  const o=this.ledger.read(id);must(auth?.verified===true&&o?.state==="paid"&&o.ownerId===auth.ownerId&&o.contactHash===auth.contactHash&&now<=o.deliveryUntil,"Delivery forbidden");
+  reconcileCompleted(await this.provider.transaction(o.transactionId),o);
+  must(!(await this.provider.adjustments(o.transactionId)).some(a=>revokedAdjustment(a,o.transactionId)),"Payment under dispute or refund");
+ }
+ async issue(id,auth,now=Date.now()){await this.ensurePaid(id,auth,now);return this.ledger.issue(id,auth,now)}
+ async redeem(id,auth,t,now=Date.now()){await this.ensurePaid(id,auth,now);return this.ledger.redeem(id,auth,t,now)}
+}

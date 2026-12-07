@@ -1,0 +1,1 @@
+{"name":"preventivo-ok-reporting","version":"1.0.0","private":true,"type":"module","scripts":{"test":"node --test tests/model.test.mjs","smoke":"node tests/pdf.mjs"},"devDependencies":{"playwright":"1.51.1"}}

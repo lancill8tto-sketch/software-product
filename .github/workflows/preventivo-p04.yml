@@ -1,0 +1,37 @@
+name: PREVENTIVO OK - P04 report
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  report:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: preventivo-ok/demo/reporting
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install chromium
+      - run: npm run smoke
+      - run: |
+          if ! command -v pdftotext >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils; fi
+          pdfinfo output/PREVENTIVO-OK-FACSIMILE.pdf
+          pdftotext output/PREVENTIVO-OK-FACSIMILE.pdf /tmp/po-report.txt
+          grep -q 'FACSIMILE' /tmp/po-report.txt
+          grep -q 'Netto escluso' /tmp/po-report.txt
+          pdftotext output/test-long.pdf /tmp/po-long.txt
+          grep -q 'Voce sintetica 40' /tmp/po-long.txt
+          pdftoppm -f 1 -l 1 -r 120 -png output/PREVENTIVO-OK-FACSIMILE.pdf output/preview
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preventivo-ok-p04-facsimile
+          path: |
+            preventivo-ok/demo/reporting/output/PREVENTIVO-OK-FACSIMILE.pdf
+            preventivo-ok/demo/reporting/output/preview-*.png
+          retention-days: 7
