@@ -26,7 +26,7 @@ h1{font-size:clamp(24px,5vw,34px);line-height:1.2;margin:26px 0 12px}p{margin:12
 <div id="status" role="status" aria-live="polite">Verifica del collegamento…</div>
 <button id="retry" type="button" hidden>Ricarica pagina</button>
 <noscript>Per aprire il pagamento è necessario abilitare JavaScript.</noscript>
-<footer><a href="/team-organizer-pro/" id="back">Torna a Team Organizer PRO</a><a href="/team-organizer-pro/termini/" id="terms">Termini</a><a href="/team-organizer-pro/privacy/" id="privacy">Privacy</a><a href="/rimborsi/" id="refunds">Rimborsi</a></footer>
+<footer><a href="/team-organizer-pro/" id="back">Torna a Team Organizer PRO</a><a href="/team-organizer-pro/termini/" id="terms">Termini</a><a href="/team-organizer-pro/privacy/" id="privacy">Privacy</a><a href="/rimborsi/team-organizer-pro/" id="refunds">Rimborsi</a><a href="/team-organizer-pro/cookie/" id="cookies">Cookie</a><a href="https://paddle.net/" id="manage">Portale Paddle</a></footer>
 </main>
 <script>
 "use strict";
@@ -47,6 +47,12 @@ h1{font-size:clamp(24px,5vw,34px);line-height:1.2;margin:26px 0 12px}p{margin:12
   set("heading",t[0]);set("intro",t[1]);set("retry",t[8]);set("back",t[9]);set("terms",t[10]);set("privacy",t[11]);set("refunds",t[12]);
   const button = document.getElementById("retry");
   button.addEventListener("click", () => location.reload());
+  // Commercial release gate: keep third-party payment code unloaded until launch approval.
+  const CHECKOUT_ENABLED = false;
+  const prelaunch = {it:"Vendite non ancora attive. Il checkout è predisposto; nessun pagamento può essere avviato da questa pagina.",en:"Sales are not open yet. Checkout is prepared; no payment can be started from this page.",es:"Las ventas aún no están activas. No se puede iniciar un pago desde esta página.",fr:"Les ventes ne sont pas encore ouvertes. Aucun paiement ne peut être lancé depuis cette page.",de:"Der Verkauf ist noch nicht freigegeben. Auf dieser Seite kann keine Zahlung gestartet werden."};
+  const manage = {it:"Portale Paddle",en:"Paddle customer portal",es:"Portal Paddle",fr:"Portail Paddle",de:"Paddle-Kundenportal"};
+  set("manage",manage[lang]);
+  if (!CHECKOUT_ENABLED) { set("status",prelaunch[lang]);return; }
   const query = new URLSearchParams(location.search);
   const transactions = query.getAll("_ptxn");
   // Only accept the existing transaction supplied in a Paddle payment link.
