@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-07T20:02:15.908665+00:00",
+  "checked_at": "2026-12-07T23:29:17.398674+00:00",
   "notice_version": "PO-ALT-2026-12-07-v1",
   "territories": [
     {
@@ -11,10 +11,17 @@
       "structural_review": "pending",
       "status": "blocked",
       "reason": "Catalogo non ancora ammesso: verifica di completezza, vigenza e diritti di riutilizzo necessaria.",
-      "checked_at": "2026-12-07T20:02:15.908665+00:00",
-      "last_success": "2026-12-07T20:02:15.908665+00:00",
+      "checked_at": "2026-12-07T23:29:17.398674+00:00",
+      "last_success": "2026-12-07T23:29:17.398674+00:00",
       "source_edition": "DGR 434 22/07/2026",
       "observations": [
+        {
+          "kind": "institutional",
+          "url": "https://www.regione.abruzzo.it/sites/default/files/allegati/3524/2026-08-05/prezzario-abruzzo-2026-editabile.zip",
+          "edition": "DGR 434 22/07/2026 — ZIP editabile istituzionale",
+          "result": "failed",
+          "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)>"
+        },
         {
           "kind": "alternative",
           "url": "https://www.edilizia.com/wp-content/uploads/2026/10/Prezzario-Abruzzo-2026-06-file-editabili-prezzario-regionale-aggiornamento-2026.zip",
@@ -66,8 +73,8 @@
       "structural_review": "pending",
       "status": "blocked",
       "reason": "Catalogo non ancora ammesso: verifica di completezza, vigenza e diritti di riutilizzo necessaria.",
-      "checked_at": "2026-12-07T20:02:15.908665+00:00",
-      "last_success": "2026-12-07T20:02:15.908665+00:00",
+      "checked_at": "2026-12-07T23:29:17.398674+00:00",
+      "last_success": "2026-12-07T23:29:17.398674+00:00",
       "source_edition": "DGR 494 12/08/2026",
       "observations": [
         {
@@ -116,8 +123,8 @@
       "structural_review": "pending",
       "status": "blocked",
       "reason": "Catalogo non ancora ammesso: verifica di completezza, vigenza e diritti di riutilizzo necessaria.",
-      "checked_at": "2026-12-07T20:02:15.908665+00:00",
-      "last_success": "2026-12-07T20:02:15.908665+00:00",
+      "checked_at": "2026-12-07T23:29:17.398674+00:00",
+      "last_success": "2026-12-07T23:29:17.398674+00:00",
       "source_edition": "Voci 2026 DGP 511",
       "observations": [
         {
@@ -164,8 +171,8 @@
       "structural_review": "pending",
       "status": "blocked",
       "reason": "Catalogo non ancora ammesso: verifica di completezza, vigenza e diritti di riutilizzo necessaria.",
-      "checked_at": "2026-12-07T20:02:15.908665+00:00",
-      "last_success": "2026-12-07T20:02:15.908665+00:00",
+      "checked_at": "2026-12-07T23:29:17.398674+00:00",
+      "last_success": "2026-12-07T23:29:17.398674+00:00",
       "source_edition": "Articoli 2025; vigenza 2026 da verificare",
       "observations": [
         {
@@ -232,8 +239,8 @@
       "structural_review": "pending",
       "status": "blocked",
       "reason": "Catalogo non ancora ammesso: verifica di completezza, vigenza e diritti di riutilizzo necessaria.",
-      "checked_at": "2026-12-07T20:02:15.908665+00:00",
-      "last_success": "2026-12-07T20:02:15.908665+00:00",
+      "checked_at": "2026-12-07T23:29:17.398674+00:00",
+      "last_success": "2026-12-07T23:29:17.398674+00:00",
       "source_edition": "DGR 14 29/01/2026",
       "observations": [
         {
@@ -282,8 +289,8 @@
       "structural_review": "pending",
       "status": "blocked",
       "reason": "Catalogo non ancora ammesso: verifica di completezza, vigenza e diritti di riutilizzo necessaria.",
-      "checked_at": "2026-12-07T20:02:15.908665+00:00",
-      "last_success": "2026-12-07T20:02:15.908665+00:00",
+      "checked_at": "2026-12-07T23:29:17.398674+00:00",
+      "last_success": "2026-12-07T23:29:17.398674+00:00",
       "source_edition": "2026, linked from corrected edition page",
       "observations": [
         {
@@ -385,8 +392,8 @@
       "structural_review": "pending",
       "status": "blocked",
       "reason": "Catalogo non ancora ammesso: verifica di completezza, vigenza e diritti di riutilizzo necessaria.",
-      "checked_at": "2026-12-07T20:02:15.908665+00:00",
-      "last_success": "2026-12-07T20:02:15.908665+00:00",
+      "checked_at": "2026-12-07T23:29:17.398674+00:00",
+      "last_success": "2026-12-07T23:29:17.398674+00:00",
       "source_edition": "Decreto 35294 30/06/2026",
       "observations": [
         {
@@ -437,8 +444,8 @@
       "structural_review": "pending",
       "status": "blocked",
       "reason": "Catalogo non ancora ammesso: verifica di completezza, vigenza e diritti di riutilizzo necessaria.",
-      "checked_at": "2026-12-07T20:02:15.908665+00:00",
-      "last_success": "2026-12-07T20:02:15.908665+00:00",
+      "checked_at": "2026-12-07T23:29:17.398674+00:00",
+      "last_success": "2026-12-07T23:29:17.398674+00:00",
       "source_edition": "Tariffa 2023; vigenza 2026 da verificare",
       "observations": [
         {
@@ -495,8 +502,8 @@
       "structural_review": "pending",
       "status": "blocked",
       "reason": "Catalogo non ancora ammesso: verifica di completezza, vigenza e diritti di riutilizzo necessaria.",
-      "checked_at": "2026-12-07T20:02:15.908665+00:00",
-      "last_success": "2026-12-07T20:02:15.908665+00:00",
+      "checked_at": "2026-12-07T23:29:17.398674+00:00",
+      "last_success": "2026-12-07T23:29:17.398674+00:00",
       "source_edition": "2026",
       "observations": [
         {
@@ -538,8 +545,8 @@
       "structural_review": "pending",
       "status": "blocked",
       "reason": "Catalogo non ancora ammesso: verifica di completezza, vigenza e diritti di riutilizzo necessaria.",
-      "checked_at": "2026-12-07T20:02:15.908665+00:00",
-      "last_success": "2026-12-07T20:02:15.908665+00:00",
+      "checked_at": "2026-12-07T23:29:17.398674+00:00",
+      "last_success": "2026-12-07T23:29:17.398674+00:00",
       "source_edition": "2026 LOM261",
       "observations": [
         {
@@ -701,8 +708,8 @@
       "structural_review": "pending",
       "status": "blocked",
       "reason": "Catalogo non ancora ammesso: verifica di completezza, vigenza e diritti di riutilizzo necessaria.",
-      "checked_at": "2026-12-07T20:02:15.908665+00:00",
-      "last_success": "2026-12-07T20:02:15.908665+00:00",
+      "checked_at": "2026-12-07T23:29:17.398674+00:00",
+      "last_success": "2026-12-07T23:29:17.398674+00:00",
       "source_edition": "2026, DGR 833 del 29/06/2026, validità ordinaria 01/07-31/12/2026",
       "observations": [
         {
@@ -779,8 +786,8 @@
       "structural_review": "pending",
       "status": "blocked",
       "reason": "Catalogo non ancora ammesso: verifica di completezza, vigenza e diritti di riutilizzo necessaria.",
-      "checked_at": "2026-12-07T20:02:15.908665+00:00",
-      "last_success": "2026-12-07T20:02:15.908665+00:00",
+      "checked_at": "2026-12-07T23:29:17.398674+00:00",
+      "last_success": "2026-12-07T23:29:17.398674+00:00",
       "source_edition": "Allegato della DGR 14 del 28/01/2026; contenuto da identificare, integrazione refusi 20/05/2026 da acquisire",
       "observations": [
         {
@@ -827,8 +834,8 @@
       "structural_review": "pending",
       "status": "blocked",
       "reason": "Catalogo non ancora ammesso: verifica di completezza, vigenza e diritti di riutilizzo necessaria.",
-      "checked_at": "2026-12-07T20:02:15.908665+00:00",
-      "last_success": "2026-12-07T20:02:15.908665+00:00",
+      "checked_at": "2026-12-07T23:29:17.398674+00:00",
+      "last_success": "2026-12-07T23:29:17.398674+00:00",
       "source_edition": "DGR 12-2656 09/06/2026; DD 1433 23/07/2026",
       "observations": [
         {
@@ -882,8 +889,8 @@
       "structural_review": "pending",
       "status": "blocked",
       "reason": "Catalogo non ancora ammesso: verifica di completezza, vigenza e diritti di riutilizzo necessaria.",
-      "checked_at": "2026-12-07T20:02:15.908665+00:00",
-      "last_success": "2026-12-07T20:02:15.908665+00:00",
+      "checked_at": "2026-12-07T23:29:17.398674+00:00",
+      "last_success": "2026-12-07T23:29:17.398674+00:00",
       "source_edition": "2026 open-data resource",
       "observations": [
         {
@@ -900,8 +907,8 @@
       "discovery": [
         {
           "url": "https://areeinterne.regione.puglia.it/web/territorio-mobilita-e-infrastrutture/elenco-prezzi-opere-pubbliche",
-          "result": "failed",
-          "error": "HTTP Error 421: Misdirected Request"
+          "result": "read",
+          "links": 15
         },
         {
           "url": "https://europuglia.regione.puglia.it/web/territorio-mobilita-e-infrastrutture/elenco-prezzi-opere-pubbliche",
@@ -930,8 +937,8 @@
       "structural_review": "pending",
       "status": "blocked",
       "reason": "Catalogo non ancora ammesso: verifica di completezza, vigenza e diritti di riutilizzo necessaria.",
-      "checked_at": "2026-12-07T20:02:15.908665+00:00",
-      "last_success": "2026-12-07T20:02:15.908665+00:00",
+      "checked_at": "2026-12-07T23:29:17.398674+00:00",
+      "last_success": "2026-12-07T23:29:17.398674+00:00",
       "source_edition": "2026 articles and analyses",
       "observations": [
         {
@@ -973,8 +980,8 @@
       "structural_review": "pending",
       "status": "blocked",
       "reason": "Catalogo non ancora ammesso: verifica di completezza, vigenza e diritti di riutilizzo necessaria.",
-      "checked_at": "2026-12-07T20:02:15.908665+00:00",
-      "last_success": "2026-12-07T20:02:15.908665+00:00",
+      "checked_at": "2026-12-07T23:29:17.398674+00:00",
+      "last_success": "2026-12-07T23:29:17.398674+00:00",
       "source_edition": "2024, prorogata al 31/12/2026",
       "observations": [
         {
@@ -1036,8 +1043,8 @@
       "structural_review": "pending",
       "status": "blocked",
       "reason": "Catalogo non ancora ammesso: verifica di completezza, vigenza e diritti di riutilizzo necessaria.",
-      "checked_at": "2026-12-07T20:02:15.908665+00:00",
-      "last_success": "2026-12-07T20:02:15.908665+00:00",
+      "checked_at": "2026-12-07T23:29:17.398674+00:00",
+      "last_success": "2026-12-07T23:29:17.398674+00:00",
       "source_edition": "2026 Arezzo. (CSV)",
       "observations": [
         {
@@ -1259,8 +1266,8 @@
       "structural_review": "pending",
       "status": "blocked",
       "reason": "Catalogo non ancora ammesso: verifica di completezza, vigenza e diritti di riutilizzo necessaria.",
-      "checked_at": "2026-12-07T20:02:15.908665+00:00",
-      "last_success": "2026-12-07T20:02:15.908665+00:00",
+      "checked_at": "2026-12-07T23:29:17.398674+00:00",
+      "last_success": "2026-12-07T23:29:17.398674+00:00",
       "source_edition": "DGP 2030 19/12/2025; publication 05/01/2026",
       "observations": [
         {
@@ -1309,8 +1316,8 @@
       "structural_review": "pending",
       "status": "blocked",
       "reason": "Catalogo non ancora ammesso: verifica di completezza, vigenza e diritti di riutilizzo necessaria.",
-      "checked_at": "2026-12-07T20:02:15.908665+00:00",
-      "last_success": "2026-12-07T20:02:15.908665+00:00",
+      "checked_at": "2026-12-07T23:29:17.398674+00:00",
+      "last_success": "2026-12-07T23:29:17.398674+00:00",
       "source_edition": "Capitoli 1-13 refusi corretti",
       "observations": [
         {
@@ -1397,8 +1404,8 @@
       "structural_review": "pending",
       "status": "blocked",
       "reason": "Catalogo non ancora ammesso: verifica di completezza, vigenza e diritti di riutilizzo necessaria.",
-      "checked_at": "2026-12-07T20:02:15.908665+00:00",
-      "last_success": "2026-12-07T20:02:15.908665+00:00",
+      "checked_at": "2026-12-07T23:29:17.398674+00:00",
+      "last_success": "2026-12-07T23:29:17.398674+00:00",
       "source_edition": "Allegato prezzi 2026 1",
       "observations": [
         {
@@ -1560,8 +1567,8 @@
       "structural_review": "pending",
       "status": "blocked",
       "reason": "Catalogo non ancora ammesso: verifica di completezza, vigenza e diritti di riutilizzo necessaria.",
-      "checked_at": "2026-12-07T20:02:15.908665+00:00",
-      "last_success": "2026-12-07T20:02:15.908665+00:00",
+      "checked_at": "2026-12-07T23:29:17.398674+00:00",
+      "last_success": "2026-12-07T23:29:17.398674+00:00",
       "source_edition": "ODS elenco prezzi 2026; endpoint download standard da verificare",
       "observations": [
         {
