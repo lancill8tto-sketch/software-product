@@ -1,8 +1,5 @@
 name: PREVENTIVO OK - P06 release gate and data cleanup
 on:
-  push:
-    branches: [feat/preventivo-ok-p02-integrated]
-    paths: ['preventivo-ok/backend-commerce/release-gate.mjs','preventivo-ok/backend-commerce/ledger.mjs','preventivo-ok/backend-commerce/tests/p06.test.mjs','.github/workflows/preventivo-p06.yml']
   workflow_dispatch:
 permissions:
   contents: read

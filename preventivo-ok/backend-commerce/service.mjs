@@ -1,6 +1,7 @@
 import {randomUUID} from "node:crypto";
 import {configCheck,verifySignature,reconcileCompleted,revokedAdjustment} from "./paddle.mjs";
 import {sha} from "./ledger.mjs";
+import {legalOffer,acceptLegal} from "./legal.mjs";
 import {createInternalReport} from "../demo/reporting/model.mjs";
 import {monitorAllows} from "../demo/catalog-loader.mjs";
 import {sourcePolicy} from "../demo/source-policy.mjs";
@@ -26,15 +27,16 @@ export function receiptOk(a,auth,now){
 // Dependency boundary: getAnalysis and auth are trusted private server functions, never request JSON.
 // No HTTP endpoint or public checkout is installed by this module.
 export class Commerce{
- constructor({config,ledger,provider,render,getAnalysis,webhookSecret}){configCheck(config);Object.assign(this,{config,ledger,provider,render,getAnalysis,webhookSecret})}
- async checkout(analysisId,auth,now=Date.now()){
+ constructor({config,ledger,provider,render,getAnalysis,webhookSecret,legalBundle=null}){configCheck(config);Object.assign(this,{config,ledger,provider,render,getAnalysis,webhookSecret,legalBundle})}
+ async checkout(analysisId,auth,now=Date.now(),legalAcceptance=null){
   must(this.config.checkout_enabled===true&&(this.config.mode!=="live"||this.config.release_approved===true),"Sales locked");
   must(auth?.verified===true&&typeof auth.ownerId==="string"&&auth.ownerId&&/^[a-f0-9]{64}$/.test(auth.contactHash),"Verified owner required");
   const a=await this.getAnalysis(analysisId,auth,now);must(a?.id===analysisId&&a.ownerId===auth.ownerId&&a.contactHash===auth.contactHash&&a.confirmed===true,"Analysis not confirmed");
   must(receiptOk(a,auth,now),"Source acknowledgement required");
+  const legalReceipt=this.config.mode==="live"?acceptLegal(this.legalBundle,a,auth,sourceOffer(a,auth,now),legalAcceptance,now):null;
   const model=createInternalReport({lines:a.lines,declaredTotal:a.declaredTotal,catalog:a.catalog,record:a.record,acknowledged:true,supplierVat:a.supplierVat,now:new Date(now)});
   const pdf=Buffer.from(await this.render(model));
-  const o={id:randomUUID(),analysisId,ownerId:auth.ownerId,contactHash:auth.contactHash,reportHash:sha(pdf),priceId:this.config.price_id,productId:this.config.product_id,amount:1500,currency:"EUR",expiresAt:now+30*60000,deliveryUntil:now+24*3600000,sourceReceipt:a.sourceReceipt||null};
+  const o={id:randomUUID(),analysisId,ownerId:auth.ownerId,contactHash:auth.contactHash,reportHash:sha(pdf),priceId:this.config.price_id,productId:this.config.product_id,amount:1500,currency:"EUR",expiresAt:now+30*60000,deliveryUntil:now+24*3600000,sourceReceipt:a.sourceReceipt||null,legalReceipt};
   // Durable unique analysis reservation before contacting provider. Ambiguous API failure is held for manual reconciliation; no automatic duplicate charge.
   this.ledger.reserve(o,pdf);
   try{const tx=await this.provider.create(o);this.ledger.bind(o.id,tx.id);return {orderId:o.id,checkoutUrl:tx.url,amount:1500,currency:"EUR"}}
