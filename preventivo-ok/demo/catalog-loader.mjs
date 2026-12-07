@@ -1,3 +1,4 @@
+import {licenseAllows} from "./license-policy.mjs";
 import {sourcePolicy} from "./source-policy.mjs";
 import {localDate} from "./core.mjs";
 const hash=/^[a-f0-9]{64}$/;
@@ -25,5 +26,5 @@ export async function loadApproved(record,{signal,now=new Date()}={}){
  const digest=[...new Uint8Array(await crypto.subtle.digest("SHA-256",bytes))].map(x=>x.toString(16).padStart(2,"0")).join("");
  if(digest!==entry.sha256)return null;
  const catalog=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes));
- return monitorAllows(record,catalog,now)?catalog:null;
+ return licenseAllows(catalog,entry)&&monitorAllows(record,catalog,now)?catalog:null;
 }

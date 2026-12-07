@@ -1,12 +1,13 @@
 import {randomUUID,createHash} from "node:crypto";
 import {readFile,stat} from "node:fs/promises";
 import {join} from "node:path";
+import {licenseAllows} from "../demo/license-policy.mjs";
 import {monitorAllows} from "../demo/catalog-loader.mjs";
 import {analyseQuote} from "../demo/comparison.mjs";
 import {localDate} from "../demo/core.mjs";
 const must=(v,m)=>{if(!v)throw Error(m)};
 const bounded=(s,max,required=false)=>{must(typeof s==="string"&&s.length<=max&&(!required||s.trim())&&!/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(s),"Invalid structured field");return s.trim()};
-export async function trustedCatalog(directory,id,now=new Date()){
+export async function trustedCatalog(directory,id,now=new Date(),requireRights=false){
  must(typeof id==="string"&&/^[a-z0-9-]{1,60}$/.test(id),"Invalid territory");
  async function bytes(path,max){const full=join(directory,path);must((await stat(full)).size<=max,"Catalog exceeds limit");return readFile(full)}
  const parse=b=>JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(b));
@@ -14,7 +15,7 @@ export async function trustedCatalog(directory,id,now=new Date()){
  const record=status.schema===1&&status.territories?.find(t=>t.id===id),entry=manifest.schema===1&&manifest.catalogs?.[id];
  must(record&&entry?.redistribution_approved===true&&typeof entry.approval_reference==="string"&&entry.approval_reference.trim()&&/^[a-f0-9]{64}$/.test(entry.sha256),"Catalog not approved");
  const raw=await bytes(id+".json",25*1024*1024);must(createHash("sha256").update(raw).digest("hex")===entry.sha256,"Catalog integrity mismatch");
- const catalog=parse(raw);must(monitorAllows(record,catalog,now),"Catalog unavailable");return {record,catalog};
+ const catalog=parse(raw);must(!requireRights||licenseAllows(catalog,entry),"Catalog rights not approved");must(monitorAllows(record,catalog,now),"Catalog unavailable");return {record,catalog};
 }
 export function normalizeAnalysis(body){
  must(body&&typeof body==="object"&&!Array.isArray(body)&&Object.keys(body).every(k=>["territory","lines","declaredTotal","supplierVat","confirmed"].includes(k)),"Only structured data allowed");

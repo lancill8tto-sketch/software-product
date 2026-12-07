@@ -15,7 +15,7 @@ export function sourceOffer(a,auth,now=Date.now()){
  const p=sourcePolicy(a.catalog,a.record.name,localDate(new Date(now)));
  // Bind to exact analysis, verified account, lines, source and warning, not a browser flag.
  const offerId=digest([a.id,auth.ownerId,auth.contactHash,a.lines,a.declaredTotal,a.supplierVat,p.identity,p.noticeVersion,p.noticeText,p.ackText]);
- return {offerId,tier:p.tier,noticeVersion:p.noticeVersion,noticeText:p.noticeText,ackText:p.ackText};
+ return {offerId,attribution:p.identity?.attribution||"",tier:p.tier,noticeVersion:p.noticeVersion,noticeText:p.noticeText,ackText:p.ackText};
 }
 export function acceptSource(a,auth,submitted,now=Date.now()){
  const o=sourceOffer(a,auth,now);must(o.tier==="alternative"&&submitted?.accepted===true&&submitted.offerId===o.offerId,"Missing or stale acknowledgement");
@@ -42,7 +42,7 @@ export class Commerce{
   const legalReceipt=this.config.mode==="live"?acceptLegal(this.legalBundle,a,auth,sourceOffer(a,auth,now),legalAcceptance,now):null;
   const model=createInternalReport({lines:a.lines,declaredTotal:a.declaredTotal,catalog:a.catalog,record:a.record,acknowledged:true,supplierVat:a.supplierVat,now:new Date(now)});
   const pdf=Buffer.from(await this.render(model));
-  const o={id:randomUUID(),analysisId,ownerId:auth.ownerId,contactHash:auth.contactHash,reportHash:sha(pdf),priceId:this.config.price_id,productId:this.config.product_id,amount:1500,currency:"EUR",expiresAt:now+30*60000,deliveryUntil:now+24*3600000,sourceReceipt:a.sourceReceipt||null,legalReceipt};
+  const o={id:randomUUID(),analysisId,ownerId:auth.ownerId,contactHash:auth.contactHash,reportHash:sha(pdf),priceId:this.config.price_id,productId:this.config.product_id,amount:1500,currency:"EUR",expiresAt:now+30*60000,deliveryUntil:now+24*3600000,sourceReceipt:a.sourceReceipt||null,sourceAttribution:sourceOffer(a,auth,now).attribution,legalReceipt};
   // Durable unique analysis reservation before contacting provider. Ambiguous API failure is held for manual reconciliation; no automatic duplicate charge.
   this.ledger.reserve(o,pdf,this.config.mode==="live"?receiptPayload(o,this.legalBundle,auth.email):null);
   try{const tx=await this.provider.create(o);this.ledger.bind(o.id,tx.id);return {orderId:o.id,checkoutUrl:tx.url,amount:1500,currency:"EUR"}}

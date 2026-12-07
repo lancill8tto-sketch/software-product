@@ -70,7 +70,7 @@ export async function start(e=process.env){
  // Reuse the installed, automatically updated Microsoft Edge on Windows; no browser download.
  const browser=await chromium.launch({...(process.platform==="win32"?{channel:"msedge",chromiumSandbox:true}:{}),env:browserEnv,headless:true,timeout:30000});
  let runtime;try{
- runtime=await compose({...s,legalBundle,sendReceipt:brevoReceipt(s.brevo),dbPath:resolve(dir,"live-orders.db"),send,provider,loadCatalog:(id,now)=>trustedCatalog(resolve(dir,"catalogs"),id,now),render:m=>renderPdf(browser,m)});
+ runtime=await compose({...s,legalBundle,sendReceipt:brevoReceipt(s.brevo),dbPath:resolve(dir,"live-orders.db"),send,provider,loadCatalog:(id,now)=>trustedCatalog(resolve(dir,"catalogs"),id,now,true),render:m=>renderPdf(browser,m)});
  runtime.cleanup();const timer=setInterval(()=>{try{runtime.cleanup()}catch{console.error("Commercial cleanup failed")}},60000);timer.unref();
  const worker=setInterval(()=>runtime.operations.tick().catch(()=>console.warn("Commercial operations unavailable")),5000);worker.unref();
  runtime.server.once("close",()=>{clearInterval(timer);clearInterval(worker);runtime.close();browser.close().catch(()=>{})});

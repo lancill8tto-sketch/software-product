@@ -1,3 +1,4 @@
+import {attribution} from "./license-policy.mjs";
 import {usable,localDate} from "./core.mjs";
 export const NOTICE_VERSION="PO-ALT-2026-12-07-v1";
 export const NOTICE="Per il territorio selezionato, i dati attualmente disponibili provengono da fonti di terze parti e non sono stati integralmente verificati rispetto al prezziario ufficiale regionale o provinciale. Potrebbero pertanto presentare differenze, omissioni o incongruenze rispetto ai valori ufficiali vigenti. MYTICS Solution non garantisce la piena corrispondenza di tali dati con il prezziario istituzionale. L'analisi ha carattere orientativo e non sostituisce la consultazione delle fonti ufficiali.";
@@ -11,10 +12,10 @@ export function sourcePolicy(c,territory,date=localDate()){
  const official=c.source_kind==="official"&&c.approval==="verified";
  const alternative=c.source_kind==="third_party"&&c.approval==="alternative_eligible";
  if(!official&&!alternative||!usable({...c,approval:"verified"},date))return blocked;
- const identity={territory,edition:String(c.edition),source:c.source_page,officialSource:c.official_page,sha256:c.source_sha256,validUntil:c.valid_until,revision:String(c.revision??"")};
+ const identity={territory,edition:String(c.edition),source:c.source_page,officialSource:c.official_page,sha256:c.source_sha256,validUntil:c.valid_until,revision:String(c.revision??""),attribution:attribution(c)};
  return {tier:official?"official":"alternative",allowed:true,requiresNotice:alternative,identity,noticeVersion:alternative?NOTICE_VERSION:null,noticeText:alternative?NOTICE:null,ackText:alternative?ACK:null};
 }
 export function sourceReport(p,accepted=false){
  if(!p?.allowed)return {tier:"blocked",text:"Confronto con prezziario non disponibile: fonte non approvata o non vigente."};
- const i=p.identity;return {tier:p.tier,text:"Territorio: "+i.territory+" · Edizione: "+i.edition+" · Revisione: "+i.revision+" · Fonte: "+i.source+" · Fonte istituzionale: "+i.officialSource+" · SHA-256: "+i.sha256+" · Vigenza fino al "+i.validUntil+(p.requiresNotice?"\n"+p.noticeText+"\nPresa visione locale (facsimile): "+(accepted?"sì":"no"):"\nFonte ufficiale verificata.")};
+ const i=p.identity;return {tier:p.tier,text:"Territorio: "+i.territory+" · Edizione: "+i.edition+" · Revisione: "+i.revision+" · Fonte: "+i.source+" · Fonte istituzionale: "+i.officialSource+" · SHA-256: "+i.sha256+" · Vigenza fino al "+i.validUntil+(i.attribution?"\n"+i.attribution:"")+(p.requiresNotice?"\n"+p.noticeText+"\nPresa visione locale (facsimile): "+(accepted?"sì":"no"):"\nFonte ufficiale verificata.")};
 }

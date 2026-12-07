@@ -24,3 +24,6 @@ Funzione online: collegamento facilmente individuabile e disponibile durante tut
 Fonti verificate: https://www.normattiva.it/eli/id/2026/01/08/26G00002/ORIGINAL ; https://www.normattiva.it/eli/id/2023/03/18/23G00026/ORIGINAL ; https://www.paddle.com/legal/refund-policy (sezioni 2.2, 3.1, 4, 7); https://www.paddle.com/legal/buyer-terms .
 
 Nota P06C: il PDF cifrato può essere recuperato dallo stesso cliente verificato entro 24 ore dalla creazione dell'ordine, salvo revoca e limiti tecnici. Il limite di cinque emissioni token è una proposta da approvare; non limita i rimedi inderogabili. Nessuna vendita attiva.
+
+## P01 — Fonti e licenze (bozza)
+Il corrispettivo remunera l’analisi personalizzata; il prezzario originale resta reperibile presso la fonte. Sono indicati ente, edizione, fonte, licenza o base di riuso verificata e modifiche. Non vengono attribuiti a MYTICS diritti esclusivi sui dati aperti, né implicato patrocinio dell’ente. Le limitazioni sulle fonti alternative non sostituiscono le verifiche di proprietà intellettuale e non limitano i diritti inderogabili del consumatore. Nessun catalogo non autorizzato può essere commercializzato.
