@@ -2,7 +2,11 @@ name: PREVENTIVO OK P02-P04
 on:
   push:
     branches: [dev/preventivo-ok-p02-p04]
-    paths: ['preventivo-ok/laboratorio/**', '.github/workflows/preventivo-p02-p04.yml']
+    paths:
+      - 'preventivo-ok/laboratorio/**'
+      - '!preventivo-ok/laboratorio/tools/acquire_national.py'
+      - '!preventivo-ok/laboratorio/data/acquisition-plan.json'
+      - '.github/workflows/preventivo-p02-p04.yml'
   workflow_dispatch:
 permissions:
   contents: read

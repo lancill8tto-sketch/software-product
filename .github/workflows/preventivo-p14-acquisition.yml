@@ -1,0 +1,29 @@
+name: PREVENTIVO OK P14 — acquisizione candidati
+on:
+  push:
+    branches: [dev/preventivo-ok-p02-p04]
+    paths: ['preventivo-ok/laboratorio/tools/acquire_national.py','preventivo-ok/laboratorio/data/acquisition-plan.json','.github/workflows/preventivo-p14-acquisition.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquisition:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m py_compile preventivo-ok/laboratorio/tools/acquire_national.py
+      - name: Acquire official candidates and verify formats
+        run: python3 preventivo-ok/laboratorio/tools/acquire_national.py --out /tmp/po-p14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p14-acquisition-report
+          path: /tmp/po-p14/report.json
+          retention-days: 30
+      - name: Preserve openly downloadable source candidates temporarily
+        uses: actions/upload-artifact@v4
+        with:
+          name: p14-source-candidates
+          path: /tmp/po-p14/raw/
+          retention-days: 3
+          if-no-files-found: warn
