@@ -62,6 +62,10 @@ const ticketCore=(function ticketDemoCore(){
   if(!form||!category||!region||!dynamic||!result)return;
   function option(select,value,label){const o=document.createElement("option");o.value=value;o.textContent=label;select.append(o);}
   ticketCore.territories.forEach(x=>option(region,x,x));
+  function regionalCard(t,compact=false){const box=document.createElement("article");box.className="feature";const title=document.createElement(compact?"h4":"h3");title.textContent=t.territory;box.append(title);for(const line of [t.act,t.note,"Canale indicativo: "+t.channel,t.routeStatus||"Fonte indicizzata — vigenza da convalidare","Controllo: "+t.checked]){const p=document.createElement("p");p.textContent=line;box.append(p);}for(const [url,label] of [[t.url,"Fonte istituzionale"],[t.extra,"Informazioni aggiuntive"]]){if(!url)continue;const a=document.createElement("a");a.href=url;a.textContent=label;a.target="_blank";a.rel="noopener noreferrer";const p=document.createElement("p");p.append(a);box.append(p);}return box;}
+  const index=$("ticket-territorial-index"),regional=$("ticket-regional-info");
+  if(index)ticketTerritories.forEach(t=>index.append(regionalCard(t)));
+  function refreshRegional(){if(!regional)return;regional.replaceChildren();const t=ticketTerritoryInfo({region:region.value,category:category.value,priority:form.elements.namedItem("priority")?.value||"",booking:form.elements.namedItem("booking")?.value||""});if(t)regional.append(regionalCard(t,true));}
   Object.entries(ticketCore.categories).forEach(([k,v])=>option(category,k,v.label));
   function render(){
     dynamic.replaceChildren();result.textContent="";
@@ -76,17 +80,17 @@ const ticketCore=(function ticketDemoCore(){
       el.autocomplete="off";label.append(el);dynamic.append(label);
     }
   }
-  category.addEventListener("change",()=>{render();renderReport(ticketCore.exampleReport());});region.addEventListener("change",()=>{result.textContent="";renderReport(ticketCore.exampleReport());});
-  form.addEventListener("input",()=>{result.textContent="";renderReport(ticketCore.exampleReport());});
+  category.addEventListener("change",()=>{render();refreshRegional();renderReport(ticketCore.exampleReport());});region.addEventListener("change",()=>{result.textContent="";refreshRegional();renderReport(ticketCore.exampleReport());});
+  form.addEventListener("input",()=>{result.textContent="";refreshRegional();renderReport(ticketCore.exampleReport());});
   form.addEventListener("submit",e=>{
     e.preventDefault();const data=Object.fromEntries(new FormData(form));const a=ticketCore.analyse(data);
     if(!a.complete){result.textContent="Dati mancanti o non validi: "+a.missing.join("; ")+". Nessun pagamento consentito.";renderReport(ticketCore.exampleReport());return;}const rule=ticketRules.assess(data);result.textContent="Campi della simulazione completi. "+(a.days!==null?"Intervallo aritmetico: "+a.days+" giorni. ":"")+rule.status+". "+rule.reason+" "+rule.regionalStatus+". Nessun pagamento consentito.";renderReport(ticketRules.report(data,rule));
   });
-  form.addEventListener("reset",()=>{dynamic.replaceChildren();result.textContent="";renderReport(ticketCore.exampleReport());});
+  form.addEventListener("reset",()=>{dynamic.replaceChildren();result.textContent="";if(regional)regional.replaceChildren();renderReport(ticketCore.exampleReport());});
   $("ticket-example").addEventListener("click",()=>{
     region.value="Sicilia";category.value="first";render();
     for(const [k,v] of Object.entries({priority:"B",booking:"2026-12-07",appointment:"2027-01-25",ssn:"Sì",firstAccess:"Sì",noExceptions:"Sì",authority:"ASP Palermo"}))form.elements.namedItem(k).value=v;
-    form.requestSubmit();
+    refreshRegional();form.requestSubmit();
   });
   let lines=[];
   const report=$("ticket-sample-report");function renderReport(next){lines=next;report.replaceChildren();lines.forEach((s,i)=>{const p=document.createElement(i===0?"h3":"p");p.textContent=s;report.append(p);});}renderReport(ticketCore.exampleReport());
