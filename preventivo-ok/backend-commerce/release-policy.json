@@ -16,5 +16,8 @@
   "acceptance_flow_review_reference": null,
   "webhook_reconciliation_review_reference": null,
   "delivery_recovery_review_reference": null,
-  "legal_bundle_sha256": null
+  "legal_bundle_sha256": null,
+  "contract_confirmation_review_reference": null,
+  "support_operations_review_reference": null,
+  "operations_retention_review_reference": null
 }

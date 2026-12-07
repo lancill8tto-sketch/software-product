@@ -1,0 +1,19 @@
+name: PREVENTIVO OK - P06D operational closure
+on:
+  push:
+    branches: [feat/preventivo-ok-p02-integrated]
+    paths: ['preventivo-ok/backend-commerce/**','preventivo-ok/service-connection.mjs','.github/workflows/preventivo-p06d.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  safeguards:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: for f in preventivo-ok/backend-commerce/*.mjs preventivo-ok/backend-commerce/live-ui/*.js preventivo-ok/service-connection.mjs; do node --check "$f" || exit 1; done
+      - run: node --test preventivo-ok/backend-commerce/tests/operations.test.mjs preventivo-ok/backend-commerce/tests/recovery.test.mjs preventivo-ok/backend-commerce/tests/legal.test.mjs preventivo-ok/backend-commerce/tests/live-lock.test.mjs preventivo-ok/backend-commerce/tests/connection.test.mjs preventivo-ok/backend-commerce/tests/http.test.mjs preventivo-ok/backend-commerce/tests/p06.test.mjs preventivo-ok/backend-commerce/tests/commerce.test.mjs

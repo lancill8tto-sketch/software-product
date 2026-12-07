@@ -2,6 +2,7 @@ import {randomUUID} from "node:crypto";
 import {configCheck,verifySignature,reconcileCompleted,revokedAdjustment,validTransaction} from "./paddle.mjs";
 import {sha} from "./ledger.mjs";
 import {legalOffer,acceptLegal} from "./legal.mjs";
+import {receiptPayload,enqueue,supportCase,supportSummary} from "./operations.mjs";
 import {createInternalReport} from "../demo/reporting/model.mjs";
 import {monitorAllows} from "../demo/catalog-loader.mjs";
 import {sourcePolicy} from "../demo/source-policy.mjs";
@@ -43,12 +44,18 @@ export class Commerce{
   const pdf=Buffer.from(await this.render(model));
   const o={id:randomUUID(),analysisId,ownerId:auth.ownerId,contactHash:auth.contactHash,reportHash:sha(pdf),priceId:this.config.price_id,productId:this.config.product_id,amount:1500,currency:"EUR",expiresAt:now+30*60000,deliveryUntil:now+24*3600000,sourceReceipt:a.sourceReceipt||null,legalReceipt};
   // Durable unique analysis reservation before contacting provider. Ambiguous API failure is held for manual reconciliation; no automatic duplicate charge.
-  this.ledger.reserve(o,pdf);
+  this.ledger.reserve(o,pdf,this.config.mode==="live"?receiptPayload(o,this.legalBundle,auth.email):null);
   try{const tx=await this.provider.create(o);this.ledger.bind(o.id,tx.id);return {orderId:o.id,checkoutUrl:tx.url,amount:1500,currency:"EUR"}}
   catch(e){this.ledger.hold(o.id);throw Error("Checkout requires manual reconciliation",{cause:e})}
  }
  async webhook(raw,header,now=Date.now()){
   const e=verifySignature(raw,header,this.webhookSecret,now);
+  return this.processEvent(e,now);
+ }
+ queueWebhook(raw,header,now){must(this.config.mode==="live"&&this.config.checkout_enabled&&this.config.release_approved,"Sales locked");return enqueue(this.ledger,verifySignature(raw,header,this.webhookSecret,now),now)}
+ requestSupport(id,auth,kind,now){must(this.config.checkout_enabled,"Sales locked");return supportCase(this.ledger,id,auth,kind,now)}
+ supportStatus(id,auth){return supportSummary(this.ledger,id,auth)}
+ async processEvent(e,now){
   if(e.event_type==="transaction.completed"){
    const txId=e.data?.id;must(validTransaction(txId),"Invalid transaction");const o=this.ledger.byTx(txId);if(!o){const other=await this.provider.transaction(txId);must(other?.id===txId&&unrelatedTransaction(other,this.config),"Unknown or orphaned PREVENTIVO OK transaction");return null}
    const tx=await this.provider.transaction(txId);reconcileCompleted(tx,o);

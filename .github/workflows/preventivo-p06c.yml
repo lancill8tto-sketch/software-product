@@ -1,8 +1,5 @@
 name: PREVENTIVO OK - P06C recovery and product isolation
 on:
-  push:
-    branches: [feat/preventivo-ok-p02-integrated]
-    paths: ['preventivo-ok/backend-commerce/ledger.mjs','preventivo-ok/backend-commerce/service.mjs','preventivo-ok/backend-commerce/tests/recovery.test.mjs','.github/workflows/preventivo-p06c.yml']
   workflow_dispatch:
 permissions:
   contents: read

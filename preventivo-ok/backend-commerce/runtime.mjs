@@ -5,11 +5,12 @@ import {createServer} from "node:http";
 import {Ledger} from "./ledger.mjs";
 import {releaseApproved} from "./release-gate.mjs";
 import {loadLegalBundle} from "./legal.mjs";
-import {Identity,brevoLive,checkBrevo} from "./identity.mjs";
+import {Identity,brevoLive,brevoReceipt,checkBrevo} from "./identity.mjs";
 import {Analyses,trustedCatalog} from "./analyses.mjs";
 import {Commerce} from "./service.mjs";
 import {liveAdapter,configCheck} from "./paddle.mjs";
 import {handler} from "./http.mjs";
+import {Operations} from "./operations.mjs";
 import {renderPdf} from "../demo/reporting/render-pdf.mjs";
 const must=(v,m)=>{if(!v)throw Error(m)};
 const root=resolve(fileURLToPath(new URL("../../",import.meta.url)));
@@ -30,12 +31,14 @@ export function settings(e){
  must(typeof e.PO_BREVO_API_KEY==="string"&&e.PO_BREVO_API_KEY.length>16&&e.PO_BREVO_SENDER,"Brevo configuration required");
  return {config,port,origin:u.origin,privateDir:resolve(e.PO_PRIVATE_DIR),identityKey,ledgerKey,clientToken:e.PO_PADDLE_CLIENT_TOKEN,apiKey:e.PO_PADDLE_API_KEY,webhookSecret:e.PO_PADDLE_WEBHOOK_SECRET,brevo:{apiKey:e.PO_BREVO_API_KEY,sender:e.PO_BREVO_SENDER,enabled:open}};
 }
-export async function compose({config,origin,clientToken,dbPath,ledgerKey,identityKey,send,provider,loadCatalog,render,webhookSecret,legalBundle=null,clock=Date.now}){
+export async function compose({config,origin,clientToken,dbPath,ledgerKey,identityKey,send,provider,loadCatalog,render,webhookSecret,legalBundle=null,sendReceipt=null,clock=Date.now}){
  const ledger=new Ledger(dbPath,ledgerKey);
  const identity=new Identity({key:identityKey,send}),analyses=new Analyses({loadCatalog});
  const commerce=new Commerce({config,ledger,provider,render,getAnalysis:(id,a,now)=>analyses.get(id,a,now),webhookSecret,legalBundle});
  const open=config.checkout_enabled===true&&(config.mode!=="live"||config.release_approved===true);
- const api=handler({identity,analyses,commerce,origin,enabled:open,legalBundle,diagnosticSecret:config.mode==="live"&&!open?webhookSecret:null,publicOrigin:origin==="https://preventivo.myticssolution.com"?"https://myticssolution.com":null,clock});
+ const operations=new Operations({ledger,processEvent:(e,n)=>commerce.processEvent(e,n),sendReceipt,clock,enabled:open&&config.mode==="live"});
+ if(open&&config.mode==="live")must(legalBundle&&typeof sendReceipt==="function","Commercial confirmation service required");
+ const api=handler({identity,analyses,commerce,origin,enabled:open,durableWebhook:config.mode==="live",legalBundle,diagnosticSecret:config.mode==="live"&&!open?webhookSecret:null,publicOrigin:origin==="https://preventivo.myticssolution.com"?"https://myticssolution.com":null,clock});
  const assets=new Map(await Promise.all(["index.html","checkout.html","ui.js","checkout.js","style.css"].map(async n=>[n,await readFile(new URL((config.mode==="live"?"./live-ui/":"./sandbox-ui/")+n,import.meta.url))])));
  const web=async(req,res)=>{
   const path=String(req.url||"").split("?")[0];
@@ -53,7 +56,7 @@ export async function compose({config,origin,clientToken,dbPath,ledgerKey,identi
  const server=createServer({requestTimeout:30000,headersTimeout:10000,maxHeaderSize:8192},(req,res)=>{web(req,res).catch(()=>{if(!res.headersSent)res.writeHead(500);res.end()})});
  server.maxConnections=30;server.keepAliveTimeout=5000;
  const cleanup=()=>{const now=clock();identity.sweep(now);analyses.sweep(now);ledger.purgeExpired(now)};
- return {server,ledger,cleanup,close:()=>ledger.close()};
+ return {server,ledger,cleanup,operations,close:()=>ledger.close()};
 }
 export async function start(e=process.env){
  const s=settings(e);must(outside(s.privateDir),"Private directory must be outside repository");
@@ -67,9 +70,10 @@ export async function start(e=process.env){
  // Reuse the installed, automatically updated Microsoft Edge on Windows; no browser download.
  const browser=await chromium.launch({...(process.platform==="win32"?{channel:"msedge",chromiumSandbox:true}:{}),env:browserEnv,headless:true,timeout:30000});
  let runtime;try{
- runtime=await compose({...s,legalBundle,dbPath:resolve(dir,"live-orders.db"),send,provider,loadCatalog:(id,now)=>trustedCatalog(resolve(dir,"catalogs"),id,now),render:m=>renderPdf(browser,m)});
+ runtime=await compose({...s,legalBundle,sendReceipt:brevoReceipt(s.brevo),dbPath:resolve(dir,"live-orders.db"),send,provider,loadCatalog:(id,now)=>trustedCatalog(resolve(dir,"catalogs"),id,now),render:m=>renderPdf(browser,m)});
  runtime.cleanup();const timer=setInterval(()=>{try{runtime.cleanup()}catch{console.error("Commercial cleanup failed")}},60000);timer.unref();
- runtime.server.once("close",()=>{clearInterval(timer);runtime.close();browser.close().catch(()=>{})});
+ const worker=setInterval(()=>runtime.operations.tick().catch(()=>console.warn("Commercial operations unavailable")),5000);worker.unref();
+ runtime.server.once("close",()=>{clearInterval(timer);clearInterval(worker);runtime.close();browser.close().catch(()=>{})});
  await new Promise((ok,no)=>{runtime.server.once("error",no);runtime.server.listen(s.port,"127.0.0.1",ok)});
  console.log("PREVENTIVO OK LIVE configuration; sales "+(s.config.checkout_enabled?"OPEN":"LOCKED")+"; loopback port "+s.port+"; HTTPS reverse proxy required.");
  return runtime;

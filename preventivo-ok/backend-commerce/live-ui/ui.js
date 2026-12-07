@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id);
 let legal=null,legalDocument=null,snapshot=null;
 let challenge=null,analysisId=null,offer=null,verified=false,eligible=false,busy=false;
 const message=s=>{$("message").textContent=s};
-const buttons=()=>{$("request").disabled=busy||verified||!legalDocument;$("verify").disabled=busy||!challenge||verified;$("analyse").disabled=busy||!verified;$("pay").disabled=busy||!verified||!eligible||!analysisId||!legal||!$("legal-accept").checked||!$("legal-ack").checked;$("status").disabled=busy||!verified;$("logout").disabled=busy||!verified};
+const buttons=()=>{$("request").disabled=busy||verified||!legalDocument;$("verify").disabled=busy||!challenge||verified;$("analyse").disabled=busy||!verified;$("pay").disabled=busy||!verified||!eligible||!analysisId||!legal||!$("legal-accept").checked||!$("legal-ack").checked;$("status").disabled=busy||!verified;$("support").disabled=busy||!verified;$("support-status").disabled=busy||!verified;$("logout").disabled=busy||!verified};
 async function api(path,data){const r=await fetch("/api/"+path,{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify(data),cache:"no-store"});if(!r.ok)throw Error("Richiesta non completata. Verifica i dati e lo stato del servizio.");return r}
 async function json(path,data){return (await api(path,data)).json()}
 function action(id,fn){$(id).addEventListener("click",async()=>{if(busy)return;busy=true;buttons();try{await fn()}catch(e){message(e.message)}finally{busy=false;buttons()}})}
@@ -25,3 +25,6 @@ buttons();
 
 for(const id of ["legal-accept","legal-ack"])$(id).addEventListener("change",buttons);
 (async()=>{try{const r=await fetch("/api/legal",{cache:"no-store",redirect:"error",signal:AbortSignal.timeout(8000)});if(!r.ok)throw Error();const v=await r.json();if(v.amountCents!==1500||v.currency!=="EUR"||typeof v.terms!=="string"||typeof v.privacy!=="string"||!v.bundleHash)throw Error();$("legal-terms").textContent=v.terms;$("legal-privacy").textContent=v.privacy;$("legal-state").textContent="Documenti versione "+v.version;legalDocument=v}catch{$("legal-state").textContent="Documenti non disponibili: servizio bloccato."}finally{buttons()}})();
+
+action("support",async()=>{const r=await json("support/request",{orderId:$("order").value,kind:$("support-kind").value});message("Richiesta registrata: "+r.id+" — "+r.state)});
+action("support-status",async()=>{const r=await json("support/status",{orderId:$("order").value});message(r.cases.map(c=>c.id+" · "+c.kind+" · "+c.state).join(" | ")||"Nessuna richiesta registrata.")});
