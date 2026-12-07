@@ -1,8 +1,5 @@
 name: PREVENTIVO OK - P03 targeted
 on:
-  push:
-    branches: [feat/preventivo-ok-p02-integrated]
-    paths: ['preventivo-ok/demo/comparison.mjs','preventivo-ok/demo/catalog-loader.mjs','preventivo-ok/demo/tests/comparison.test.mjs','preventivo-ok/demo/tests/analysis.test.mjs','preventivo-ok/demo-input.mjs','preventivo-ok/catalog-status.js','preventivo-ok/index.html','.github/workflows/preventivo-p03.yml']
   workflow_dispatch:
 permissions:
   contents: read
