@@ -1,0 +1,1599 @@
+{
+  "schema": 1,
+  "checked_at": "2026-12-07T20:02:15.908665+00:00",
+  "notice_version": "PO-ALT-2026-12-07-v1",
+  "territories": [
+    {
+      "id": "abruzzo",
+      "name": "Abruzzo",
+      "official_page": "https://www.regione.abruzzo.it/argomenti/lavori-pubblici/prezzario-regionale/prezzario-regionale-vigente",
+      "acquisition": "alternative_candidate",
+      "structural_review": "pending",
+      "status": "blocked",
+      "reason": "Catalogo non ancora ammesso: verifica di completezza, vigenza e diritti di riutilizzo necessaria.",
+      "checked_at": "2026-12-07T20:02:15.908665+00:00",
+      "last_success": "2026-12-07T20:02:15.908665+00:00",
+      "source_edition": "DGR 434 22/07/2026",
+      "observations": [
+        {
+          "kind": "alternative",
+          "url": "https://www.edilizia.com/wp-content/uploads/2026/10/Prezzario-Abruzzo-2026-06-file-editabili-prezzario-regionale-aggiornamento-2026.zip",
+          "edition": "DGR 434 22/07/2026",
+          "result": "downloaded",
+          "format": "zip",
+          "sha256": "0d101b05e076a1e6e5b42f65188cb709933384187a37cb4b7957f5286d6ca021",
+          "bytes": 1420290,
+          "final_url": "https://www.edilizia.com/wp-content/uploads/2026/10/Prezzario-Abruzzo-2026-06-file-editabili-prezzario-regionale-aggiornamento-2026.zip",
+          "matches_prior_hash": true
+        }
+      ],
+      "discovery": [
+        {
+          "url": "https://www.regione.abruzzo.it/argomenti/lavori-pubblici/prezzario-regionale/prezzario-regionale-vigente",
+          "result": "failed",
+          "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)>"
+        },
+        {
+          "url": "https://folder.regione.abruzzo.it/ceremoco/prezzario-regionale/prezzario-regionale-vigente",
+          "result": "read",
+          "links": 14
+        },
+        {
+          "url": "https://www.regione.abruzzo.it/content/nuovo-prezzario-regionale",
+          "result": "failed",
+          "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)>"
+        }
+      ],
+      "latest_downloads": [
+        {
+          "kind": "alternative",
+          "url": "https://www.edilizia.com/wp-content/uploads/2026/10/Prezzario-Abruzzo-2026-06-file-editabili-prezzario-regionale-aggiornamento-2026.zip",
+          "edition": "DGR 434 22/07/2026",
+          "result": "downloaded",
+          "format": "zip",
+          "sha256": "0d101b05e076a1e6e5b42f65188cb709933384187a37cb4b7957f5286d6ca021",
+          "bytes": 1420290,
+          "final_url": "https://www.edilizia.com/wp-content/uploads/2026/10/Prezzario-Abruzzo-2026-06-file-editabili-prezzario-regionale-aggiornamento-2026.zip",
+          "matches_prior_hash": true
+        }
+      ]
+    },
+    {
+      "id": "basilicata",
+      "name": "Basilicata",
+      "official_page": "https://prezzariooperepubbliche.regione.basilicata.it/prezzarioop/prezzario/prezzari.xhtml",
+      "acquisition": "alternative_candidate",
+      "structural_review": "pending",
+      "status": "blocked",
+      "reason": "Catalogo non ancora ammesso: verifica di completezza, vigenza e diritti di riutilizzo necessaria.",
+      "checked_at": "2026-12-07T20:02:15.908665+00:00",
+      "last_success": "2026-12-07T20:02:15.908665+00:00",
+      "source_edition": "DGR 494 12/08/2026",
+      "observations": [
+        {
+          "kind": "alternative",
+          "url": "https://leeno.org/wp-content/uploads/filebase/LeenO/public/listini/Basilicata/INFRA_Prezzario_Regionale_Basilicata_2026-nuovo.xml_.ods",
+          "edition": "DGR 494 12/08/2026",
+          "result": "downloaded",
+          "format": "ods",
+          "sha256": "558c083f8a6a8dd14414afe40b65956356a1ebdcdd2b460a0303ff30c554349a",
+          "bytes": 1337310,
+          "final_url": "https://leeno.org/wp-content/uploads/filebase/LeenO/public/listini/Basilicata/INFRA_Prezzario_Regionale_Basilicata_2026-nuovo.xml_.ods",
+          "matches_prior_hash": true
+        }
+      ],
+      "discovery": [
+        {
+          "url": "https://prezzariooperepubbliche.regione.basilicata.it/prezzarioop/prezzario/prezzari.xhtml",
+          "result": "read",
+          "links": 12
+        },
+        {
+          "url": "https://www.regione.basilicata.it/?temi-im=ufficio-edilizia-pubblica-sociale-e-opere-pubbliche%2Fprezzario-regionale-2026",
+          "result": "failed",
+          "error": "<urlopen error timed out>"
+        }
+      ],
+      "latest_downloads": [
+        {
+          "kind": "alternative",
+          "url": "https://leeno.org/wp-content/uploads/filebase/LeenO/public/listini/Basilicata/INFRA_Prezzario_Regionale_Basilicata_2026-nuovo.xml_.ods",
+          "edition": "DGR 494 12/08/2026",
+          "result": "downloaded",
+          "format": "ods",
+          "sha256": "558c083f8a6a8dd14414afe40b65956356a1ebdcdd2b460a0303ff30c554349a",
+          "bytes": 1337310,
+          "final_url": "https://leeno.org/wp-content/uploads/filebase/LeenO/public/listini/Basilicata/INFRA_Prezzario_Regionale_Basilicata_2026-nuovo.xml_.ods",
+          "matches_prior_hash": true
+        }
+      ]
+    },
+    {
+      "id": "bolzano",
+      "name": "Provincia autonoma di Bolzano",
+      "official_page": "https://prezzario.provincia.bz.it/",
+      "acquisition": "institutional_candidate",
+      "structural_review": "pending",
+      "status": "blocked",
+      "reason": "Catalogo non ancora ammesso: verifica di completezza, vigenza e diritti di riutilizzo necessaria.",
+      "checked_at": "2026-12-07T20:02:15.908665+00:00",
+      "last_success": "2026-12-07T20:02:15.908665+00:00",
+      "source_edition": "Voci 2026 DGP 511",
+      "observations": [
+        {
+          "kind": "institutional",
+          "url": "https://assets-eu-01.kc-usercontent.com/e9919b4d-1ae9-0168-4763-5ecd5c8178f0/971525b5-3075-4735-875d-e7a288e92ebb/Prezzario-Voci-Richtpreisverzeichnis-Positionen-2026.xlsx",
+          "edition": "Voci 2026 DGP 511",
+          "result": "downloaded",
+          "format": "xlsx",
+          "sha256": "4c57e93e47151c45dd0744ef3bca5a1ea1c188a40ffabef9fad6036252a97659",
+          "bytes": 4832378,
+          "final_url": "https://assets-eu-01.kc-usercontent.com/e9919b4d-1ae9-0168-4763-5ecd5c8178f0/971525b5-3075-4735-875d-e7a288e92ebb/Prezzario-Voci-Richtpreisverzeichnis-Positionen-2026.xlsx"
+        }
+      ],
+      "discovery": [
+        {
+          "url": "https://prezzario.provincia.bz.it/",
+          "result": "read",
+          "links": 0
+        },
+        {
+          "url": "https://oeffentliche-vertraege.provinz.bz.it/it/sistema-informativo-contratti-pubblici/prezzario-provinciale-2026",
+          "result": "read",
+          "links": 0
+        }
+      ],
+      "latest_downloads": [
+        {
+          "kind": "institutional",
+          "url": "https://assets-eu-01.kc-usercontent.com/e9919b4d-1ae9-0168-4763-5ecd5c8178f0/971525b5-3075-4735-875d-e7a288e92ebb/Prezzario-Voci-Richtpreisverzeichnis-Positionen-2026.xlsx",
+          "edition": "Voci 2026 DGP 511",
+          "result": "downloaded",
+          "format": "xlsx",
+          "sha256": "4c57e93e47151c45dd0744ef3bca5a1ea1c188a40ffabef9fad6036252a97659",
+          "bytes": 4832378,
+          "final_url": "https://assets-eu-01.kc-usercontent.com/e9919b4d-1ae9-0168-4763-5ecd5c8178f0/971525b5-3075-4735-875d-e7a288e92ebb/Prezzario-Voci-Richtpreisverzeichnis-Positionen-2026.xlsx"
+        }
+      ]
+    },
+    {
+      "id": "calabria",
+      "name": "Calabria",
+      "official_page": "https://www.regione.calabria.it/infrastrutture-difesa-del-suolo-e-mobilita/prezzario-regionale-oo-pp/",
+      "acquisition": "partial_or_historical",
+      "structural_review": "pending",
+      "status": "blocked",
+      "reason": "Catalogo non ancora ammesso: verifica di completezza, vigenza e diritti di riutilizzo necessaria.",
+      "checked_at": "2026-12-07T20:02:15.908665+00:00",
+      "last_success": "2026-12-07T20:02:15.908665+00:00",
+      "source_edition": "Articoli 2025; vigenza 2026 da verificare",
+      "observations": [
+        {
+          "kind": "institutional",
+          "url": "https://www.regione.calabria.it/wp-content/uploads/2025/06/DGR-219_21-05-2025-Allegato-3-Articoli.pdf",
+          "edition": "Articoli 2025; vigenza 2026 da verificare",
+          "result": "downloaded",
+          "format": "pdf",
+          "sha256": "a0f3a626746192cf44bbc3cb885092729907ddd1cac17ec0edc63fd9c7e65a42",
+          "bytes": 17857779,
+          "final_url": "https://www.regione.calabria.it/wp-content/uploads/2025/06/DGR-219_21-05-2025-Allegato-3-Articoli.pdf"
+        },
+        {
+          "kind": "act",
+          "url": "https://burc.regione.calabria.it/visualizzatore-ws/download?attachedID=574844&documentiID=489820",
+          "edition": "DGR 347 25/06/2026 proroga 2025; ricerca atti successivi ancora necessaria",
+          "result": "downloaded",
+          "format": "pdf",
+          "sha256": "e6dfc6483818bb46bec48949b344b9c267f1c67cfe14aadb07439979e7c7dd8b",
+          "bytes": 174026,
+          "final_url": "https://burc.regione.calabria.it/visualizzatore-ws/download?attachedID=574844&documentiID=489820"
+        },
+        {
+          "kind": "act",
+          "url": "https://www.regione.calabria.it/wp-content/uploads/2025/06/DGR-219_21-05-2025-Allegato-1-NOTA-METODOLOGICA-2025.pdf",
+          "edition": "Nota metodologica 2025; consultazione ed esportazione dal portale istituzionale; non prova autonoma di vigenza",
+          "result": "downloaded",
+          "format": "pdf",
+          "sha256": "9413129154689414c055650f39358a137d872f01977db5187c5b47d501394822",
+          "bytes": 389385,
+          "final_url": "https://www.regione.calabria.it/wp-content/uploads/2025/06/DGR-219_21-05-2025-Allegato-1-NOTA-METODOLOGICA-2025.pdf"
+        }
+      ],
+      "discovery": [
+        {
+          "url": "https://www.regione.calabria.it/infrastrutture-difesa-del-suolo-e-mobilita/prezzario-regionale-oo-pp/",
+          "result": "read",
+          "links": 50
+        },
+        {
+          "url": "https://prezzario.calabriallpp.it/",
+          "result": "read",
+          "links": 0
+        }
+      ],
+      "latest_downloads": [
+        {
+          "kind": "institutional",
+          "url": "https://www.regione.calabria.it/wp-content/uploads/2025/06/DGR-219_21-05-2025-Allegato-3-Articoli.pdf",
+          "edition": "Articoli 2025; vigenza 2026 da verificare",
+          "result": "downloaded",
+          "format": "pdf",
+          "sha256": "a0f3a626746192cf44bbc3cb885092729907ddd1cac17ec0edc63fd9c7e65a42",
+          "bytes": 17857779,
+          "final_url": "https://www.regione.calabria.it/wp-content/uploads/2025/06/DGR-219_21-05-2025-Allegato-3-Articoli.pdf"
+        }
+      ]
+    },
+    {
+      "id": "campania",
+      "name": "Campania",
+      "official_page": "https://prezzario.regione.campania.it/",
+      "acquisition": "alternative_candidate",
+      "structural_review": "pending",
+      "status": "blocked",
+      "reason": "Catalogo non ancora ammesso: verifica di completezza, vigenza e diritti di riutilizzo necessaria.",
+      "checked_at": "2026-12-07T20:02:15.908665+00:00",
+      "last_success": "2026-12-07T20:02:15.908665+00:00",
+      "source_edition": "DGR 14 29/01/2026",
+      "observations": [
+        {
+          "kind": "alternative",
+          "url": "https://leeno.org/wp-content/uploads/filebase/LeenO/public/listini/Campania/Elenco_prezzi_Ambito_Regionale_CAMPANIA_2026.ods",
+          "edition": "DGR 14 29/01/2026",
+          "result": "downloaded",
+          "format": "ods",
+          "sha256": "04e66d4b49fe3cb3835a4f2e42a2a600e673729aa2856804daac948b50c04174",
+          "bytes": 1754924,
+          "final_url": "https://leeno.org/wp-content/uploads/filebase/LeenO/public/listini/Campania/Elenco_prezzi_Ambito_Regionale_CAMPANIA_2026.ods",
+          "matches_prior_hash": true
+        }
+      ],
+      "discovery": [
+        {
+          "url": "https://prezzario.regione.campania.it/",
+          "result": "read",
+          "links": 0
+        },
+        {
+          "url": "https://prezzario.regione.campania.it/2026/prezzario/A04?deviationRangeFromModel=2025",
+          "result": "read",
+          "links": 0
+        }
+      ],
+      "latest_downloads": [
+        {
+          "kind": "alternative",
+          "url": "https://leeno.org/wp-content/uploads/filebase/LeenO/public/listini/Campania/Elenco_prezzi_Ambito_Regionale_CAMPANIA_2026.ods",
+          "edition": "DGR 14 29/01/2026",
+          "result": "downloaded",
+          "format": "ods",
+          "sha256": "04e66d4b49fe3cb3835a4f2e42a2a600e673729aa2856804daac948b50c04174",
+          "bytes": 1754924,
+          "final_url": "https://leeno.org/wp-content/uploads/filebase/LeenO/public/listini/Campania/Elenco_prezzi_Ambito_Regionale_CAMPANIA_2026.ods",
+          "matches_prior_hash": true
+        }
+      ]
+    },
+    {
+      "id": "emilia-romagna",
+      "name": "Emilia-Romagna",
+      "official_page": "https://territorio.regione.emilia-romagna.it/osservatorio/elenco_regionale_prezzi",
+      "acquisition": "institutional_candidate",
+      "structural_review": "pending",
+      "status": "blocked",
+      "reason": "Catalogo non ancora ammesso: verifica di completezza, vigenza e diritti di riutilizzo necessaria.",
+      "checked_at": "2026-12-07T20:02:15.908665+00:00",
+      "last_success": "2026-12-07T20:02:15.908665+00:00",
+      "source_edition": "2026, linked from corrected edition page",
+      "observations": [
+        {
+          "kind": "institutional",
+          "url": "https://territorio.regione.emilia-romagna.it/osservatorio/elenco_regionale_prezzi/prezzario-2026/prezzario_rer_2026_definitivo_17_12_25.xlsx/@@download/file",
+          "edition": "2026, linked from corrected edition page",
+          "result": "downloaded",
+          "format": "xlsx",
+          "sha256": "05b57aa22f205e657e7f94f1c8c5aea812cba6b1b867d36c94c04576d16bbc1c",
+          "bytes": 3030731,
+          "final_url": "https://territorio.regione.emilia-romagna.it/osservatorio/elenco_regionale_prezzi/prezzario-2026/prezzario_rer_2026_definitivo_17_12_25.xlsx/@@download/file"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://territorio.regione.emilia-romagna.it/osservatorio/elenco_regionale_prezzi/prezzario-2026/prezzario_rer_2026_definitivo_17_12_25_ver2.pdf/@@download/file",
+          "edition": "Elenco prezzi anno 2026 in formato pdf ( PDF - 13,5 MB )",
+          "result": "downloaded",
+          "format": "pdf",
+          "sha256": "41b0cd288ae99f2ae3b87180806e3feb38aa87ec339bca179803ae0f14e0b615",
+          "bytes": 14143610,
+          "final_url": "https://territorio.regione.emilia-romagna.it/osservatorio/elenco_regionale_prezzi/prezzario-2026/prezzario_rer_2026_definitivo_17_12_25_ver2.pdf/@@download/file"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://territorio.regione.emilia-romagna.it/osservatorio/elenco_regionale_prezzi/prezzario-2026/export-prezzario-da-alice-oopp_2026.xml/@@download/file",
+          "edition": "Elenco prezzi anni 2026 in formato xml ( XML - 14,5 MB )",
+          "result": "downloaded",
+          "format": "xml",
+          "sha256": "dc3e2b6f20accd8100d2619c8972de1a8e510129426f8678fc7428802f491777",
+          "bytes": 15176568,
+          "final_url": "https://territorio.regione.emilia-romagna.it/osservatorio/elenco_regionale_prezzi/prezzario-2026/export-prezzario-da-alice-oopp_2026.xml/@@download/file"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://territorio.regione.emilia-romagna.it/osservatorio/elenco_regionale_prezzi/prezzario-2026/chiarimento-sugli-articoli-a21-004-030-a-e-a21-004-030-b.pdf/@@download/file",
+          "edition": "Chiarimento sugli articoli A21.004.030.a e A21.004.030.b ( PDF - 333,7 KB )",
+          "result": "downloaded",
+          "format": "pdf",
+          "sha256": "bf1dcb75133bf570e797e724784a323b903291df113cb47c193086571f354dc4",
+          "bytes": 341690,
+          "final_url": "https://territorio.regione.emilia-romagna.it/osservatorio/elenco_regionale_prezzi/prezzario-2026/chiarimento-sugli-articoli-a21-004-030-a-e-a21-004-030-b.pdf/@@download/file"
+        }
+      ],
+      "discovery": [
+        {
+          "url": "https://territorio.regione.emilia-romagna.it/osservatorio/elenco_regionale_prezzi",
+          "result": "read",
+          "links": 42
+        }
+      ],
+      "latest_downloads": [
+        {
+          "kind": "institutional",
+          "url": "https://territorio.regione.emilia-romagna.it/osservatorio/elenco_regionale_prezzi/prezzario-2026/prezzario_rer_2026_definitivo_17_12_25.xlsx/@@download/file",
+          "edition": "2026, linked from corrected edition page",
+          "result": "downloaded",
+          "format": "xlsx",
+          "sha256": "05b57aa22f205e657e7f94f1c8c5aea812cba6b1b867d36c94c04576d16bbc1c",
+          "bytes": 3030731,
+          "final_url": "https://territorio.regione.emilia-romagna.it/osservatorio/elenco_regionale_prezzi/prezzario-2026/prezzario_rer_2026_definitivo_17_12_25.xlsx/@@download/file"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://territorio.regione.emilia-romagna.it/osservatorio/elenco_regionale_prezzi/prezzario-2026/prezzario_rer_2026_definitivo_17_12_25_ver2.pdf/@@download/file",
+          "edition": "Elenco prezzi anno 2026 in formato pdf ( PDF - 13,5 MB )",
+          "result": "downloaded",
+          "format": "pdf",
+          "sha256": "41b0cd288ae99f2ae3b87180806e3feb38aa87ec339bca179803ae0f14e0b615",
+          "bytes": 14143610,
+          "final_url": "https://territorio.regione.emilia-romagna.it/osservatorio/elenco_regionale_prezzi/prezzario-2026/prezzario_rer_2026_definitivo_17_12_25_ver2.pdf/@@download/file"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://territorio.regione.emilia-romagna.it/osservatorio/elenco_regionale_prezzi/prezzario-2026/export-prezzario-da-alice-oopp_2026.xml/@@download/file",
+          "edition": "Elenco prezzi anni 2026 in formato xml ( XML - 14,5 MB )",
+          "result": "downloaded",
+          "format": "xml",
+          "sha256": "dc3e2b6f20accd8100d2619c8972de1a8e510129426f8678fc7428802f491777",
+          "bytes": 15176568,
+          "final_url": "https://territorio.regione.emilia-romagna.it/osservatorio/elenco_regionale_prezzi/prezzario-2026/export-prezzario-da-alice-oopp_2026.xml/@@download/file"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://territorio.regione.emilia-romagna.it/osservatorio/elenco_regionale_prezzi/prezzario-2026/chiarimento-sugli-articoli-a21-004-030-a-e-a21-004-030-b.pdf/@@download/file",
+          "edition": "Chiarimento sugli articoli A21.004.030.a e A21.004.030.b ( PDF - 333,7 KB )",
+          "result": "downloaded",
+          "format": "pdf",
+          "sha256": "bf1dcb75133bf570e797e724784a323b903291df113cb47c193086571f354dc4",
+          "bytes": 341690,
+          "final_url": "https://territorio.regione.emilia-romagna.it/osservatorio/elenco_regionale_prezzi/prezzario-2026/chiarimento-sugli-articoli-a21-004-030-a-e-a21-004-030-b.pdf/@@download/file"
+        }
+      ]
+    },
+    {
+      "id": "friuli-venezia-giulia",
+      "name": "Friuli-Venezia Giulia",
+      "official_page": "https://www.regione.fvg.it/rafvg/cms/RAFVG/infrastrutture-lavori-pubblici/lavori-pubblici/FOGLIA7/",
+      "acquisition": "alternative_candidate",
+      "structural_review": "pending",
+      "status": "blocked",
+      "reason": "Catalogo non ancora ammesso: verifica di completezza, vigenza e diritti di riutilizzo necessaria.",
+      "checked_at": "2026-12-07T20:02:15.908665+00:00",
+      "last_success": "2026-12-07T20:02:15.908665+00:00",
+      "source_edition": "Decreto 35294 30/06/2026",
+      "observations": [
+        {
+          "kind": "institutional",
+          "url": "https://www.regione.fvg.it/rafvg/cms/RAFVG/infrastrutture-lavori-pubblici/lavori-pubblici/FOGLIA7/allegati/20260630_Prezzario_FVG_2026.1_descrizioni_brevi.xlsx",
+          "edition": "2026.1 descrizioni brevi",
+          "result": "failed",
+          "error": "<urlopen error timed out>"
+        },
+        {
+          "kind": "alternative",
+          "url": "https://leeno.org/wp-content/uploads/filebase/LeenO/public/listini/Friuli-Venezia%20Giulia/Prezzario_FVG_2026_1_SA.ods",
+          "edition": "Decreto 35294 30/06/2026",
+          "result": "downloaded",
+          "format": "ods",
+          "sha256": "6865a0aff2dbd5554cbb3adb15456e0591b134d21444c68219543f7241607faf",
+          "bytes": 1003798,
+          "final_url": "https://leeno.org/wp-content/uploads/filebase/LeenO/public/listini/Friuli-Venezia%20Giulia/Prezzario_FVG_2026_1_SA.ods",
+          "matches_prior_hash": true
+        }
+      ],
+      "discovery": [
+        {
+          "url": "https://www.regione.fvg.it/rafvg/cms/RAFVG/infrastrutture-lavori-pubblici/lavori-pubblici/FOGLIA7/",
+          "result": "failed",
+          "error": "<urlopen error timed out>"
+        }
+      ],
+      "latest_downloads": [
+        {
+          "kind": "alternative",
+          "url": "https://leeno.org/wp-content/uploads/filebase/LeenO/public/listini/Friuli-Venezia%20Giulia/Prezzario_FVG_2026_1_SA.ods",
+          "edition": "Decreto 35294 30/06/2026",
+          "result": "downloaded",
+          "format": "ods",
+          "sha256": "6865a0aff2dbd5554cbb3adb15456e0591b134d21444c68219543f7241607faf",
+          "bytes": 1003798,
+          "final_url": "https://leeno.org/wp-content/uploads/filebase/LeenO/public/listini/Friuli-Venezia%20Giulia/Prezzario_FVG_2026_1_SA.ods",
+          "matches_prior_hash": true
+        }
+      ]
+    },
+    {
+      "id": "lazio",
+      "name": "Lazio",
+      "official_page": "https://www.regione.lazio.it/cittadini/lavori-pubblici-infrastrutture/tariffa-prezzi-lavori-pubblici",
+      "acquisition": "partial_or_historical",
+      "structural_review": "pending",
+      "status": "blocked",
+      "reason": "Catalogo non ancora ammesso: verifica di completezza, vigenza e diritti di riutilizzo necessaria.",
+      "checked_at": "2026-12-07T20:02:15.908665+00:00",
+      "last_success": "2026-12-07T20:02:15.908665+00:00",
+      "source_edition": "Tariffa 2023; vigenza 2026 da verificare",
+      "observations": [
+        {
+          "kind": "institutional",
+          "url": "https://www.regione.lazio.it/sites/default/files/2023-05/Tariffa_2023_formato_open_DATA%20%281%29.zip",
+          "edition": "Tariffa 2023; vigenza 2026 da verificare",
+          "result": "downloaded",
+          "format": "zip",
+          "sha256": "7a84f5b2b87caf8b9c50180961f9b772421e307aa26605ec0db0f9d14fc6dd95",
+          "bytes": 581104,
+          "final_url": "https://www.regione.lazio.it/sites/default/files/2023-05/Tariffa_2023_formato_open_DATA%20(1).zip"
+        },
+        {
+          "kind": "act",
+          "url": "https://www.regione.lazio.it/sites/default/files/documentazione/2024/LAP-DGR-503-04-07-2024.pdf",
+          "edition": "Proroga solo al 31/12/2024, NON prova di vigenza 2026",
+          "result": "downloaded",
+          "format": "pdf",
+          "sha256": "624ed74e0e5341a22a92b6cfd054160b90017e4b323ffe749d0b903d3cde2ca2",
+          "bytes": 553033,
+          "final_url": "https://www.regione.lazio.it/sites/default/files/documentazione/2024/LAP-DGR-503-04-07-2024.pdf"
+        }
+      ],
+      "discovery": [
+        {
+          "url": "https://www.regione.lazio.it/cittadini/lavori-pubblici-infrastrutture/tariffa-prezzi-lavori-pubblici",
+          "result": "read",
+          "links": 26
+        },
+        {
+          "url": "https://regione.lazio.it/amministrazione-trasparente/atti-procedure-affidamento/3763",
+          "result": "read",
+          "links": 2
+        }
+      ],
+      "latest_downloads": [
+        {
+          "kind": "institutional",
+          "url": "https://www.regione.lazio.it/sites/default/files/2023-05/Tariffa_2023_formato_open_DATA%20%281%29.zip",
+          "edition": "Tariffa 2023; vigenza 2026 da verificare",
+          "result": "downloaded",
+          "format": "zip",
+          "sha256": "7a84f5b2b87caf8b9c50180961f9b772421e307aa26605ec0db0f9d14fc6dd95",
+          "bytes": 581104,
+          "final_url": "https://www.regione.lazio.it/sites/default/files/2023-05/Tariffa_2023_formato_open_DATA%20(1).zip"
+        }
+      ]
+    },
+    {
+      "id": "liguria",
+      "name": "Liguria",
+      "official_page": "https://appaltiliguria.regione.liguria.it/upload/prezzarioDTS/docs/2026/Prezzario.pdf",
+      "acquisition": "institutional_candidate",
+      "structural_review": "pending",
+      "status": "blocked",
+      "reason": "Catalogo non ancora ammesso: verifica di completezza, vigenza e diritti di riutilizzo necessaria.",
+      "checked_at": "2026-12-07T20:02:15.908665+00:00",
+      "last_success": "2026-12-07T20:02:15.908665+00:00",
+      "source_edition": "2026",
+      "observations": [
+        {
+          "kind": "institutional",
+          "url": "https://appaltiliguria.regione.liguria.it/upload/prezzarioDTS/docs/2026/Prezzario.pdf",
+          "edition": "2026",
+          "result": "downloaded",
+          "format": "pdf",
+          "sha256": "b762c7921bbb88269a973436a76da3d94146a4ed26a53f4c541f105c649c897f",
+          "bytes": 5960350,
+          "final_url": "https://appaltiliguria.regione.liguria.it/upload/prezzarioDTS/docs/2026/Prezzario.pdf"
+        }
+      ],
+      "discovery": [
+        {
+          "url": "https://appaltiliguria.regione.liguria.it/upload/prezzarioDTS/docs/2026/Prezzario.pdf",
+          "result": "read",
+          "links": 0
+        }
+      ],
+      "latest_downloads": [
+        {
+          "kind": "institutional",
+          "url": "https://appaltiliguria.regione.liguria.it/upload/prezzarioDTS/docs/2026/Prezzario.pdf",
+          "edition": "2026",
+          "result": "downloaded",
+          "format": "pdf",
+          "sha256": "b762c7921bbb88269a973436a76da3d94146a4ed26a53f4c541f105c649c897f",
+          "bytes": 5960350,
+          "final_url": "https://appaltiliguria.regione.liguria.it/upload/prezzarioDTS/docs/2026/Prezzario.pdf"
+        }
+      ]
+    },
+    {
+      "id": "lombardia",
+      "name": "Lombardia",
+      "official_page": "https://www.regione.lombardia.it/infrastrutture-trasporti-e-mobilita/opere-pubbliche/prezzario-regionale-dei-lavori-pubblici/ser-prezzario-infr",
+      "acquisition": "institutional_candidate",
+      "structural_review": "pending",
+      "status": "blocked",
+      "reason": "Catalogo non ancora ammesso: verifica di completezza, vigenza e diritti di riutilizzo necessaria.",
+      "checked_at": "2026-12-07T20:02:15.908665+00:00",
+      "last_success": "2026-12-07T20:02:15.908665+00:00",
+      "source_edition": "2026 LOM261",
+      "observations": [
+        {
+          "kind": "institutional",
+          "url": "https://www.regione.lombardia.it/content/dam/rl/canali-tematici-servizi/09-infrastrutture-trasporti-e-mobilità/01-acquisti-e-contratti-pubblici/02-prezzario-regionale-dei-lavori-pubblici/02-prezzario-regionale-dei-lavori-pubblici-infr/allegati/allegato-2026-unico/allegati-27-05/Prezzario_2026_LOM261_XLS.zip",
+          "edition": "2026 LOM261",
+          "result": "downloaded",
+          "format": "zip",
+          "sha256": "b7cf36e5cfd99d82834a12459b3b8b8d275e1e940d66474af793bd7e6e8e0521",
+          "bytes": 22049951,
+          "final_url": "https://www.regione.lombardia.it/content/dam/rl/canali-tematici-servizi/09-infrastrutture-trasporti-e-mobilit%C3%A0/01-acquisti-e-contratti-pubblici/02-prezzario-regionale-dei-lavori-pubblici/02-prezzario-regionale-dei-lavori-pubblici-infr/allegati/allegato-2026-unico/allegati-27-05/Prezzario_2026_LOM261_XLS.zip"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://www.regione.lombardia.it/content/dam/rl/canali-tematici-servizi/09-infrastrutture-trasporti-e-mobilità/01-acquisti-e-contratti-pubblici/02-prezzario-regionale-dei-lavori-pubblici/02-prezzario-regionale-dei-lavori-pubblici-infr/allegati/allegati-2026/DGR%20XII%206071%20del%2027%2004%202026.pdf",
+          "edition": "D.G.R. XII/6071_2026",
+          "result": "downloaded",
+          "format": "pdf",
+          "sha256": "01d0d827c4105704984a3235f9890e9117a75e2f42bf2b1e55f084f7e2272981",
+          "bytes": 200862,
+          "final_url": "https://www.regione.lombardia.it/content/dam/rl/canali-tematici-servizi/09-infrastrutture-trasporti-e-mobilit%C3%A0/01-acquisti-e-contratti-pubblici/02-prezzario-regionale-dei-lavori-pubblici/02-prezzario-regionale-dei-lavori-pubblici-infr/allegati/allegati-2026/DGR%20XII%206071%20del%2027%2004%202026.pdf"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://www.regione.lombardia.it/content/dam/rl/canali-tematici-servizi/09-infrastrutture-trasporti-e-mobilità/01-acquisti-e-contratti-pubblici/02-prezzario-regionale-dei-lavori-pubblici/02-prezzario-regionale-dei-lavori-pubblici-infr/allegati/allegato-2026-unico/allegati-corretti/all-parte-1-elenco-prezzi-civile-urbanizzazione-difesa-suolo-agroforestale.pdf",
+          "edition": "A) Parte 1 - Elenco prezzi - Civile, Urbanizzazione, Difesa Suolo, Agroforestale",
+          "result": "downloaded",
+          "format": "pdf",
+          "sha256": "04e34280fc5f65c5d21a4059dd52fdd211e6373942198922c1e2e48afa726a87",
+          "bytes": 9721543,
+          "final_url": "https://www.regione.lombardia.it/content/dam/rl/canali-tematici-servizi/09-infrastrutture-trasporti-e-mobilit%C3%A0/01-acquisti-e-contratti-pubblici/02-prezzario-regionale-dei-lavori-pubblici/02-prezzario-regionale-dei-lavori-pubblici-infr/allegati/allegato-2026-unico/allegati-corretti/all-parte-1-elenco-prezzi-civile-urbanizzazione-difesa-suolo-agroforestale.pdf"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://www.regione.lombardia.it/content/dam/rl/canali-tematici-servizi/09-infrastrutture-trasporti-e-mobilità/01-acquisti-e-contratti-pubblici/02-prezzario-regionale-dei-lavori-pubblici/02-prezzario-regionale-dei-lavori-pubblici-infr/allegati/allegato-2026-unico/allegati-corretti/all-parte-2-elenco-prezzi-impianti-meccanici-elettrici-elettrotecnici-idraulici-e-antincendi.pdf",
+          "edition": "C) Parte 2 - Elenco prezzi – Impianti Meccanici, Elettrici, Elettrotecnici, Idraulici Antincendio",
+          "result": "downloaded",
+          "format": "pdf",
+          "sha256": "1e7e093fa9e804a1134a904136a48aefeeba99d0ec974ad377941618d5c7a294",
+          "bytes": 13638440,
+          "final_url": "https://www.regione.lombardia.it/content/dam/rl/canali-tematici-servizi/09-infrastrutture-trasporti-e-mobilit%C3%A0/01-acquisti-e-contratti-pubblici/02-prezzario-regionale-dei-lavori-pubblici/02-prezzario-regionale-dei-lavori-pubblici-infr/allegati/allegato-2026-unico/allegati-corretti/all-parte-2-elenco-prezzi-impianti-meccanici-elettrici-elettrotecnici-idraulici-e-antincendi.pdf"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://www.regione.lombardia.it/content/dam/rl/canali-tematici-servizi/09-infrastrutture-trasporti-e-mobilità/01-acquisti-e-contratti-pubblici/02-prezzario-regionale-dei-lavori-pubblici/02-prezzario-regionale-dei-lavori-pubblici-infr/allegati/allegato-2026-unico/allegati-corretti/all-parte-3-elenco-prezzi-risorse-elementari-umane-materiali-strumentali-e-produttive-tecnologiche.pdf",
+          "edition": "E) Parte 3 - Elenco prezzi - Risorse Elementari (umane, materiali, strumentali e produttive-tecnologiche)",
+          "result": "downloaded",
+          "format": "pdf",
+          "sha256": "73a46d2a604f882e73a037628a1a356dc8291f82230bbb1042efb2a0a3b43fb0",
+          "bytes": 13129656,
+          "final_url": "https://www.regione.lombardia.it/content/dam/rl/canali-tematici-servizi/09-infrastrutture-trasporti-e-mobilit%C3%A0/01-acquisti-e-contratti-pubblici/02-prezzario-regionale-dei-lavori-pubblici/02-prezzario-regionale-dei-lavori-pubblici-infr/allegati/allegato-2026-unico/allegati-corretti/all-parte-3-elenco-prezzi-risorse-elementari-umane-materiali-strumentali-e-produttive-tecnologiche.pdf"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://www.regione.lombardia.it/content/dam/rl/canali-tematici-servizi/09-infrastrutture-trasporti-e-mobilità/01-acquisti-e-contratti-pubblici/02-prezzario-regionale-dei-lavori-pubblici/02-prezzario-regionale-dei-lavori-pubblici-infr/allegati/allegato-2026-unico/allegati-27-05/F)%20Parte%204%20-%20Elenco%20prezzi%20-%20Precedente%20struttura.pdf",
+          "edition": "F) Parte 4 - Elenco prezzi - Precedente struttura",
+          "result": "downloaded",
+          "format": "pdf",
+          "sha256": "f37243db35c7801e426b72ef91f3ca476aea5ac58e2de86362e61685b5b5ccd8",
+          "bytes": 2716380,
+          "final_url": "https://www.regione.lombardia.it/content/dam/rl/canali-tematici-servizi/09-infrastrutture-trasporti-e-mobilit%C3%A0/01-acquisti-e-contratti-pubblici/02-prezzario-regionale-dei-lavori-pubblici/02-prezzario-regionale-dei-lavori-pubblici-infr/allegati/allegato-2026-unico/allegati-27-05/F)%20Parte%204%20-%20Elenco%20prezzi%20-%20Precedente%20struttura.pdf"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://www.regione.lombardia.it/content/dam/rl/canali-tematici-servizi/09-infrastrutture-trasporti-e-mobilità/01-acquisti-e-contratti-pubblici/02-prezzario-regionale-dei-lavori-pubblici/02-prezzario-regionale-dei-lavori-pubblici-infr/allegati/allegati-2026/Criteri%20di%20misurazione%20e%20specifiche%20tecniche.pdf",
+          "edition": "Criteri di misurazione e specifiche tecniche",
+          "result": "downloaded",
+          "format": "pdf",
+          "sha256": "e5ad7eda482eb8a15a8714732056697dbea0cbf033049512d6d3905dc84f6506",
+          "bytes": 9260222,
+          "final_url": "https://www.regione.lombardia.it/content/dam/rl/canali-tematici-servizi/09-infrastrutture-trasporti-e-mobilit%C3%A0/01-acquisti-e-contratti-pubblici/02-prezzario-regionale-dei-lavori-pubblici/02-prezzario-regionale-dei-lavori-pubblici-infr/allegati/allegati-2026/Criteri%20di%20misurazione%20e%20specifiche%20tecniche.pdf"
+        }
+      ],
+      "discovery": [
+        {
+          "url": "https://www.regione.lombardia.it/infrastrutture-trasporti-e-mobilita/opere-pubbliche/prezzario-regionale-dei-lavori-pubblici/ser-prezzario-infr",
+          "result": "read",
+          "links": 34
+        }
+      ],
+      "latest_downloads": [
+        {
+          "kind": "institutional",
+          "url": "https://www.regione.lombardia.it/content/dam/rl/canali-tematici-servizi/09-infrastrutture-trasporti-e-mobilità/01-acquisti-e-contratti-pubblici/02-prezzario-regionale-dei-lavori-pubblici/02-prezzario-regionale-dei-lavori-pubblici-infr/allegati/allegato-2026-unico/allegati-27-05/Prezzario_2026_LOM261_XLS.zip",
+          "edition": "2026 LOM261",
+          "result": "downloaded",
+          "format": "zip",
+          "sha256": "b7cf36e5cfd99d82834a12459b3b8b8d275e1e940d66474af793bd7e6e8e0521",
+          "bytes": 22049951,
+          "final_url": "https://www.regione.lombardia.it/content/dam/rl/canali-tematici-servizi/09-infrastrutture-trasporti-e-mobilit%C3%A0/01-acquisti-e-contratti-pubblici/02-prezzario-regionale-dei-lavori-pubblici/02-prezzario-regionale-dei-lavori-pubblici-infr/allegati/allegato-2026-unico/allegati-27-05/Prezzario_2026_LOM261_XLS.zip"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://www.regione.lombardia.it/content/dam/rl/canali-tematici-servizi/09-infrastrutture-trasporti-e-mobilità/01-acquisti-e-contratti-pubblici/02-prezzario-regionale-dei-lavori-pubblici/02-prezzario-regionale-dei-lavori-pubblici-infr/allegati/allegati-2026/DGR%20XII%206071%20del%2027%2004%202026.pdf",
+          "edition": "D.G.R. XII/6071_2026",
+          "result": "downloaded",
+          "format": "pdf",
+          "sha256": "01d0d827c4105704984a3235f9890e9117a75e2f42bf2b1e55f084f7e2272981",
+          "bytes": 200862,
+          "final_url": "https://www.regione.lombardia.it/content/dam/rl/canali-tematici-servizi/09-infrastrutture-trasporti-e-mobilit%C3%A0/01-acquisti-e-contratti-pubblici/02-prezzario-regionale-dei-lavori-pubblici/02-prezzario-regionale-dei-lavori-pubblici-infr/allegati/allegati-2026/DGR%20XII%206071%20del%2027%2004%202026.pdf"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://www.regione.lombardia.it/content/dam/rl/canali-tematici-servizi/09-infrastrutture-trasporti-e-mobilità/01-acquisti-e-contratti-pubblici/02-prezzario-regionale-dei-lavori-pubblici/02-prezzario-regionale-dei-lavori-pubblici-infr/allegati/allegato-2026-unico/allegati-corretti/all-parte-1-elenco-prezzi-civile-urbanizzazione-difesa-suolo-agroforestale.pdf",
+          "edition": "A) Parte 1 - Elenco prezzi - Civile, Urbanizzazione, Difesa Suolo, Agroforestale",
+          "result": "downloaded",
+          "format": "pdf",
+          "sha256": "04e34280fc5f65c5d21a4059dd52fdd211e6373942198922c1e2e48afa726a87",
+          "bytes": 9721543,
+          "final_url": "https://www.regione.lombardia.it/content/dam/rl/canali-tematici-servizi/09-infrastrutture-trasporti-e-mobilit%C3%A0/01-acquisti-e-contratti-pubblici/02-prezzario-regionale-dei-lavori-pubblici/02-prezzario-regionale-dei-lavori-pubblici-infr/allegati/allegato-2026-unico/allegati-corretti/all-parte-1-elenco-prezzi-civile-urbanizzazione-difesa-suolo-agroforestale.pdf"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://www.regione.lombardia.it/content/dam/rl/canali-tematici-servizi/09-infrastrutture-trasporti-e-mobilità/01-acquisti-e-contratti-pubblici/02-prezzario-regionale-dei-lavori-pubblici/02-prezzario-regionale-dei-lavori-pubblici-infr/allegati/allegato-2026-unico/allegati-corretti/all-parte-2-elenco-prezzi-impianti-meccanici-elettrici-elettrotecnici-idraulici-e-antincendi.pdf",
+          "edition": "C) Parte 2 - Elenco prezzi – Impianti Meccanici, Elettrici, Elettrotecnici, Idraulici Antincendio",
+          "result": "downloaded",
+          "format": "pdf",
+          "sha256": "1e7e093fa9e804a1134a904136a48aefeeba99d0ec974ad377941618d5c7a294",
+          "bytes": 13638440,
+          "final_url": "https://www.regione.lombardia.it/content/dam/rl/canali-tematici-servizi/09-infrastrutture-trasporti-e-mobilit%C3%A0/01-acquisti-e-contratti-pubblici/02-prezzario-regionale-dei-lavori-pubblici/02-prezzario-regionale-dei-lavori-pubblici-infr/allegati/allegato-2026-unico/allegati-corretti/all-parte-2-elenco-prezzi-impianti-meccanici-elettrici-elettrotecnici-idraulici-e-antincendi.pdf"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://www.regione.lombardia.it/content/dam/rl/canali-tematici-servizi/09-infrastrutture-trasporti-e-mobilità/01-acquisti-e-contratti-pubblici/02-prezzario-regionale-dei-lavori-pubblici/02-prezzario-regionale-dei-lavori-pubblici-infr/allegati/allegato-2026-unico/allegati-corretti/all-parte-3-elenco-prezzi-risorse-elementari-umane-materiali-strumentali-e-produttive-tecnologiche.pdf",
+          "edition": "E) Parte 3 - Elenco prezzi - Risorse Elementari (umane, materiali, strumentali e produttive-tecnologiche)",
+          "result": "downloaded",
+          "format": "pdf",
+          "sha256": "73a46d2a604f882e73a037628a1a356dc8291f82230bbb1042efb2a0a3b43fb0",
+          "bytes": 13129656,
+          "final_url": "https://www.regione.lombardia.it/content/dam/rl/canali-tematici-servizi/09-infrastrutture-trasporti-e-mobilit%C3%A0/01-acquisti-e-contratti-pubblici/02-prezzario-regionale-dei-lavori-pubblici/02-prezzario-regionale-dei-lavori-pubblici-infr/allegati/allegato-2026-unico/allegati-corretti/all-parte-3-elenco-prezzi-risorse-elementari-umane-materiali-strumentali-e-produttive-tecnologiche.pdf"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://www.regione.lombardia.it/content/dam/rl/canali-tematici-servizi/09-infrastrutture-trasporti-e-mobilità/01-acquisti-e-contratti-pubblici/02-prezzario-regionale-dei-lavori-pubblici/02-prezzario-regionale-dei-lavori-pubblici-infr/allegati/allegato-2026-unico/allegati-27-05/F)%20Parte%204%20-%20Elenco%20prezzi%20-%20Precedente%20struttura.pdf",
+          "edition": "F) Parte 4 - Elenco prezzi - Precedente struttura",
+          "result": "downloaded",
+          "format": "pdf",
+          "sha256": "f37243db35c7801e426b72ef91f3ca476aea5ac58e2de86362e61685b5b5ccd8",
+          "bytes": 2716380,
+          "final_url": "https://www.regione.lombardia.it/content/dam/rl/canali-tematici-servizi/09-infrastrutture-trasporti-e-mobilit%C3%A0/01-acquisti-e-contratti-pubblici/02-prezzario-regionale-dei-lavori-pubblici/02-prezzario-regionale-dei-lavori-pubblici-infr/allegati/allegato-2026-unico/allegati-27-05/F)%20Parte%204%20-%20Elenco%20prezzi%20-%20Precedente%20struttura.pdf"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://www.regione.lombardia.it/content/dam/rl/canali-tematici-servizi/09-infrastrutture-trasporti-e-mobilità/01-acquisti-e-contratti-pubblici/02-prezzario-regionale-dei-lavori-pubblici/02-prezzario-regionale-dei-lavori-pubblici-infr/allegati/allegati-2026/Criteri%20di%20misurazione%20e%20specifiche%20tecniche.pdf",
+          "edition": "Criteri di misurazione e specifiche tecniche",
+          "result": "downloaded",
+          "format": "pdf",
+          "sha256": "e5ad7eda482eb8a15a8714732056697dbea0cbf033049512d6d3905dc84f6506",
+          "bytes": 9260222,
+          "final_url": "https://www.regione.lombardia.it/content/dam/rl/canali-tematici-servizi/09-infrastrutture-trasporti-e-mobilit%C3%A0/01-acquisti-e-contratti-pubblici/02-prezzario-regionale-dei-lavori-pubblici/02-prezzario-regionale-dei-lavori-pubblici-infr/allegati/allegati-2026/Criteri%20di%20misurazione%20e%20specifiche%20tecniche.pdf"
+        }
+      ]
+    },
+    {
+      "id": "marche",
+      "name": "Marche",
+      "official_page": "https://www.regione.marche.it/Regione-Utile/Edilizia-e-Lavori-Pubblici/Prezzario-regionale-lavori-pubblici",
+      "acquisition": "partial_or_historical",
+      "structural_review": "pending",
+      "status": "blocked",
+      "reason": "Catalogo non ancora ammesso: verifica di completezza, vigenza e diritti di riutilizzo necessaria.",
+      "checked_at": "2026-12-07T20:02:15.908665+00:00",
+      "last_success": "2026-12-07T20:02:15.908665+00:00",
+      "source_edition": "2026, DGR 833 del 29/06/2026, validità ordinaria 01/07-31/12/2026",
+      "observations": [
+        {
+          "kind": "institutional",
+          "url": "https://www.regione.marche.it/portals/0/ITE/PREZZARIO/2026/File 4.xlsx",
+          "edition": "2026, DGR 833 del 29/06/2026, validità ordinaria 01/07-31/12/2026",
+          "result": "downloaded",
+          "format": "xlsx",
+          "sha256": "148e55cf620f754047e461986918646bc91975563f8827cc6ebc7c19caabf9a4",
+          "bytes": 1941162,
+          "final_url": "https://www.regione.marche.it/portals/0/ITE/PREZZARIO/2026/File%204.xlsx"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://www.regione.marche.it/portals/0/ITE/PREZZARIO/2026/File%202.pdf",
+          "edition": "2026, elenco prezzi ufficiale PDF per riscontro con Excel",
+          "result": "failed",
+          "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)>"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://www.regione.marche.it/portals/0/ITE/PREZZARIO/2026/File 1.pdf",
+          "edition": "File 1",
+          "result": "failed",
+          "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)>"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://www.regione.marche.it/portals/0/ITE/PREZZARIO/2026/File 2.pdf",
+          "edition": "File 2",
+          "result": "failed",
+          "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)>"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://www.regione.marche.it/portals/0/ITE/PREZZARIO/2026/File 3.PDF",
+          "edition": "File 3",
+          "result": "failed",
+          "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)>"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://www.regione.marche.it/portals/0/ITE/PREZZARIO/2026/File 5.pdf",
+          "edition": "File 5",
+          "result": "failed",
+          "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)>"
+        }
+      ],
+      "discovery": [
+        {
+          "url": "https://www.regione.marche.it/Regione-Utile/Edilizia-e-Lavori-Pubblici/Prezzario-regionale-lavori-pubblici",
+          "result": "read",
+          "links": 29
+        }
+      ],
+      "latest_downloads": [
+        {
+          "kind": "institutional",
+          "url": "https://www.regione.marche.it/portals/0/ITE/PREZZARIO/2026/File 4.xlsx",
+          "edition": "2026, DGR 833 del 29/06/2026, validità ordinaria 01/07-31/12/2026",
+          "result": "downloaded",
+          "format": "xlsx",
+          "sha256": "148e55cf620f754047e461986918646bc91975563f8827cc6ebc7c19caabf9a4",
+          "bytes": 1941162,
+          "final_url": "https://www.regione.marche.it/portals/0/ITE/PREZZARIO/2026/File%204.xlsx"
+        }
+      ]
+    },
+    {
+      "id": "molise",
+      "name": "Molise",
+      "official_page": "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/193",
+      "acquisition": "partial_or_historical",
+      "structural_review": "pending",
+      "status": "blocked",
+      "reason": "Catalogo non ancora ammesso: verifica di completezza, vigenza e diritti di riutilizzo necessaria.",
+      "checked_at": "2026-12-07T20:02:15.908665+00:00",
+      "last_success": "2026-12-07T20:02:15.908665+00:00",
+      "source_edition": "Allegato della DGR 14 del 28/01/2026; contenuto da identificare, integrazione refusi 20/05/2026 da acquisire",
+      "observations": [
+        {
+          "kind": "institutional",
+          "url": "https://cloud.urbi.it/urbi/progs/urp/fecore02.sto?DOCORE_testata=51191814&DOCORE_versione=1&FNSTR=UWXWMEYN_J___DCLNSXBYE_SWLNFTGAEFWG_KVOMFSHU_AFRDLRCEMXNBC_VFPBVLOFVE_RSYYZJAWL_HBSKOE_2026.ZQZ.P7C&DB_NAME=l1200158&ContestoChk=DE&P7M=S",
+          "edition": "Allegato della DGR 14 del 28/01/2026; contenuto da identificare, integrazione refusi 20/05/2026 da acquisire",
+          "result": "downloaded",
+          "format": "pdf",
+          "sha256": "d40531dff2cac2df39566debf32ede15301682885c8ee901a75612d0540c699a",
+          "bytes": 2982369,
+          "final_url": "https://cloud.urbi.it/urbi/progs/urp/fecore02.sto?DOCORE_testata=51191814&DOCORE_versione=1&FNSTR=UWXWMEYN_J___DCLNSXBYE_SWLNFTGAEFWG_KVOMFSHU_AFRDLRCEMXNBC_VFPBVLOFVE_RSYYZJAWL_HBSKOE_2026.ZQZ.P7C&DB_NAME=l1200158&ContestoChk=DE&P7M=S"
+        }
+      ],
+      "discovery": [
+        {
+          "url": "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/193",
+          "result": "failed",
+          "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>"
+        },
+        {
+          "url": "https://cloud.urbi.it/urbi/progs/urp/ur2DE001.sto?DB_NAME=l1200158&IdDelibere=142312&StwEvent=101",
+          "result": "read",
+          "links": 0
+        }
+      ],
+      "latest_downloads": [
+        {
+          "kind": "institutional",
+          "url": "https://cloud.urbi.it/urbi/progs/urp/fecore02.sto?DOCORE_testata=51191814&DOCORE_versione=1&FNSTR=UWXWMEYN_J___DCLNSXBYE_SWLNFTGAEFWG_KVOMFSHU_AFRDLRCEMXNBC_VFPBVLOFVE_RSYYZJAWL_HBSKOE_2026.ZQZ.P7C&DB_NAME=l1200158&ContestoChk=DE&P7M=S",
+          "edition": "Allegato della DGR 14 del 28/01/2026; contenuto da identificare, integrazione refusi 20/05/2026 da acquisire",
+          "result": "downloaded",
+          "format": "pdf",
+          "sha256": "d40531dff2cac2df39566debf32ede15301682885c8ee901a75612d0540c699a",
+          "bytes": 2982369,
+          "final_url": "https://cloud.urbi.it/urbi/progs/urp/fecore02.sto?DOCORE_testata=51191814&DOCORE_versione=1&FNSTR=UWXWMEYN_J___DCLNSXBYE_SWLNFTGAEFWG_KVOMFSHU_AFRDLRCEMXNBC_VFPBVLOFVE_RSYYZJAWL_HBSKOE_2026.ZQZ.P7C&DB_NAME=l1200158&ContestoChk=DE&P7M=S"
+        }
+      ]
+    },
+    {
+      "id": "piemonte",
+      "name": "Piemonte",
+      "official_page": "https://www.regione.piemonte.it/web/temi/protezione-civile-difesa-suolo-opere-pubbliche/opere-pubbliche/prezzario-regione-piemonte-2026",
+      "acquisition": "alternative_candidate",
+      "structural_review": "pending",
+      "status": "blocked",
+      "reason": "Catalogo non ancora ammesso: verifica di completezza, vigenza e diritti di riutilizzo necessaria.",
+      "checked_at": "2026-12-07T20:02:15.908665+00:00",
+      "last_success": "2026-12-07T20:02:15.908665+00:00",
+      "source_edition": "DGR 12-2656 09/06/2026; DD 1433 23/07/2026",
+      "observations": [
+        {
+          "kind": "alternative",
+          "url": "https://leeno.org/wp-content/uploads/filebase/LeenO/public/listini/Piemonte/Elenco_prezzi_Piemonte_2026.ods",
+          "edition": "DGR 12-2656 09/06/2026; DD 1433 23/07/2026",
+          "result": "downloaded",
+          "format": "ods",
+          "sha256": "f1695f9f4e8a997ccef9cf03aae07dc7f6dc295242b64a08018c558b8d717ff8",
+          "bytes": 2493198,
+          "final_url": "https://leeno.org/wp-content/uploads/filebase/LeenO/public/listini/Piemonte/Elenco_prezzi_Piemonte_2026.ods",
+          "matches_prior_hash": true
+        }
+      ],
+      "discovery": [
+        {
+          "url": "https://www.regione.piemonte.it/web/temi/protezione-civile-difesa-suolo-opere-pubbliche/opere-pubbliche/prezzario-regione-piemonte-2026",
+          "result": "failed",
+          "error": "<urlopen error timed out>"
+        },
+        {
+          "url": "https://www.servizi.piemonte.it/srv/prezzario/index.shtml",
+          "result": "failed",
+          "error": "<urlopen error timed out>"
+        },
+        {
+          "url": "https://prezzario.regione.piemonte.it/2026",
+          "result": "read",
+          "links": 0
+        }
+      ],
+      "latest_downloads": [
+        {
+          "kind": "alternative",
+          "url": "https://leeno.org/wp-content/uploads/filebase/LeenO/public/listini/Piemonte/Elenco_prezzi_Piemonte_2026.ods",
+          "edition": "DGR 12-2656 09/06/2026; DD 1433 23/07/2026",
+          "result": "downloaded",
+          "format": "ods",
+          "sha256": "f1695f9f4e8a997ccef9cf03aae07dc7f6dc295242b64a08018c558b8d717ff8",
+          "bytes": 2493198,
+          "final_url": "https://leeno.org/wp-content/uploads/filebase/LeenO/public/listini/Piemonte/Elenco_prezzi_Piemonte_2026.ods",
+          "matches_prior_hash": true
+        }
+      ]
+    },
+    {
+      "id": "puglia",
+      "name": "Puglia",
+      "official_page": "https://areeinterne.regione.puglia.it/web/territorio-mobilita-e-infrastrutture/elenco-prezzi-opere-pubbliche",
+      "acquisition": "institutional_candidate",
+      "structural_review": "pending",
+      "status": "blocked",
+      "reason": "Catalogo non ancora ammesso: verifica di completezza, vigenza e diritti di riutilizzo necessaria.",
+      "checked_at": "2026-12-07T20:02:15.908665+00:00",
+      "last_success": "2026-12-07T20:02:15.908665+00:00",
+      "source_edition": "2026 open-data resource",
+      "observations": [
+        {
+          "kind": "institutional",
+          "url": "https://dati.puglia.it/ckan/dataset/ca4dc50e-4761-4e43-b01c-bc9010a19701/resource/c2be576c-3330-43fe-9275-2c0348e89f63/download/prezzario_regione_puglia_2026.xlsx",
+          "edition": "2026 open-data resource",
+          "result": "downloaded",
+          "format": "xlsx",
+          "sha256": "34db74023de7c60c461f66a6b85ff403e4afb55648a830f25c92faf285c8039a",
+          "bytes": 3519560,
+          "final_url": "https://dati.puglia.it/ckan/dataset/ca4dc50e-4761-4e43-b01c-bc9010a19701/resource/c2be576c-3330-43fe-9275-2c0348e89f63/download/prezzario_regione_puglia_2026.xlsx"
+        }
+      ],
+      "discovery": [
+        {
+          "url": "https://areeinterne.regione.puglia.it/web/territorio-mobilita-e-infrastrutture/elenco-prezzi-opere-pubbliche",
+          "result": "failed",
+          "error": "HTTP Error 421: Misdirected Request"
+        },
+        {
+          "url": "https://europuglia.regione.puglia.it/web/territorio-mobilita-e-infrastrutture/elenco-prezzi-opere-pubbliche",
+          "result": "read",
+          "links": 15
+        }
+      ],
+      "latest_downloads": [
+        {
+          "kind": "institutional",
+          "url": "https://dati.puglia.it/ckan/dataset/ca4dc50e-4761-4e43-b01c-bc9010a19701/resource/c2be576c-3330-43fe-9275-2c0348e89f63/download/prezzario_regione_puglia_2026.xlsx",
+          "edition": "2026 open-data resource",
+          "result": "downloaded",
+          "format": "xlsx",
+          "sha256": "34db74023de7c60c461f66a6b85ff403e4afb55648a830f25c92faf285c8039a",
+          "bytes": 3519560,
+          "final_url": "https://dati.puglia.it/ckan/dataset/ca4dc50e-4761-4e43-b01c-bc9010a19701/resource/c2be576c-3330-43fe-9275-2c0348e89f63/download/prezzario_regione_puglia_2026.xlsx"
+        }
+      ]
+    },
+    {
+      "id": "sardegna",
+      "name": "Sardegna",
+      "official_page": "https://prezzario.regione.sardegna.it/",
+      "acquisition": "institutional_candidate",
+      "structural_review": "pending",
+      "status": "blocked",
+      "reason": "Catalogo non ancora ammesso: verifica di completezza, vigenza e diritti di riutilizzo necessaria.",
+      "checked_at": "2026-12-07T20:02:15.908665+00:00",
+      "last_success": "2026-12-07T20:02:15.908665+00:00",
+      "source_edition": "2026 articles and analyses",
+      "observations": [
+        {
+          "kind": "institutional",
+          "url": "https://cmsras.regione.sardegna.it/api/assets/redazionaleras/93602254-ed80-4d23-b2cb-2a92dfdeacae/2026-ambito-regionale-xls.zip",
+          "edition": "2026 articles and analyses",
+          "result": "downloaded",
+          "format": "zip",
+          "sha256": "174ca9e11f69477e1dbd56174e571f997136875391b681dd657bd7663fea40c2",
+          "bytes": 7680558,
+          "final_url": "https://cmsras.regione.sardegna.it/api/assets/redazionaleras/93602254-ed80-4d23-b2cb-2a92dfdeacae/2026-ambito-regionale-xls.zip"
+        }
+      ],
+      "discovery": [
+        {
+          "url": "https://prezzario.regione.sardegna.it/",
+          "result": "read",
+          "links": 0
+        }
+      ],
+      "latest_downloads": [
+        {
+          "kind": "institutional",
+          "url": "https://cmsras.regione.sardegna.it/api/assets/redazionaleras/93602254-ed80-4d23-b2cb-2a92dfdeacae/2026-ambito-regionale-xls.zip",
+          "edition": "2026 articles and analyses",
+          "result": "downloaded",
+          "format": "zip",
+          "sha256": "174ca9e11f69477e1dbd56174e571f997136875391b681dd657bd7663fea40c2",
+          "bytes": 7680558,
+          "final_url": "https://cmsras.regione.sardegna.it/api/assets/redazionaleras/93602254-ed80-4d23-b2cb-2a92dfdeacae/2026-ambito-regionale-xls.zip"
+        }
+      ]
+    },
+    {
+      "id": "sicilia",
+      "name": "Sicilia",
+      "official_page": "https://www.regione.sicilia.it/istituzioni/regione/strutture-regionali/assessorato-infrastrutture-mobilita/dipartimento-regionale-tecnico/commissione-regionale-prezziario/prezziario-unico-regionale-per-lavori-pubblici/prezziario-vigente",
+      "acquisition": "institutional_candidate",
+      "structural_review": "pending",
+      "status": "blocked",
+      "reason": "Catalogo non ancora ammesso: verifica di completezza, vigenza e diritti di riutilizzo necessaria.",
+      "checked_at": "2026-12-07T20:02:15.908665+00:00",
+      "last_success": "2026-12-07T20:02:15.908665+00:00",
+      "source_edition": "2024, prorogata al 31/12/2026",
+      "observations": [
+        {
+          "kind": "institutional",
+          "url": "https://www.regione.sicilia.it/system/files/2026-09/prezzario_2024.xls",
+          "edition": "2024, prorogata al 31/12/2026",
+          "result": "downloaded",
+          "format": "xls",
+          "sha256": "f9e7595f3148767378b55da6b50ab0b16edf2dea7655e398ccc2507112b05f9c",
+          "bytes": 3885056,
+          "final_url": "https://www.regione.sicilia.it/system/files/2026-09/prezzario_2024.xls"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://www.regione.sicilia.it/system/files/2026-03/da_3_gab_del_06_03_26_proroga_prezzario_per_lanno_2026_0.pdf",
+          "edition": "Decreto Assessoriale n.03/Gab del 06.03.2026",
+          "result": "downloaded",
+          "format": "pdf",
+          "sha256": "ae6b63693df4aa1e7b6676210454f74234c409719beb7c49f680ae6544c372fd",
+          "bytes": 787001,
+          "final_url": "https://www.regione.sicilia.it/system/files/2026-03/da_3_gab_del_06_03_26_proroga_prezzario_per_lanno_2026_0.pdf"
+        }
+      ],
+      "discovery": [
+        {
+          "url": "https://www.regione.sicilia.it/istituzioni/regione/strutture-regionali/assessorato-infrastrutture-mobilita/dipartimento-regionale-tecnico/commissione-regionale-prezziario/prezziario-unico-regionale-per-lavori-pubblici/prezziario-vigente",
+          "result": "read",
+          "links": 23
+        }
+      ],
+      "latest_downloads": [
+        {
+          "kind": "institutional",
+          "url": "https://www.regione.sicilia.it/system/files/2026-09/prezzario_2024.xls",
+          "edition": "2024, prorogata al 31/12/2026",
+          "result": "downloaded",
+          "format": "xls",
+          "sha256": "f9e7595f3148767378b55da6b50ab0b16edf2dea7655e398ccc2507112b05f9c",
+          "bytes": 3885056,
+          "final_url": "https://www.regione.sicilia.it/system/files/2026-09/prezzario_2024.xls"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://www.regione.sicilia.it/system/files/2026-03/da_3_gab_del_06_03_26_proroga_prezzario_per_lanno_2026_0.pdf",
+          "edition": "Decreto Assessoriale n.03/Gab del 06.03.2026",
+          "result": "downloaded",
+          "format": "pdf",
+          "sha256": "ae6b63693df4aa1e7b6676210454f74234c409719beb7c49f680ae6544c372fd",
+          "bytes": 787001,
+          "final_url": "https://www.regione.sicilia.it/system/files/2026-03/da_3_gab_del_06_03_26_proroga_prezzario_per_lanno_2026_0.pdf"
+        }
+      ]
+    },
+    {
+      "id": "toscana",
+      "name": "Toscana",
+      "official_page": "https://prezzariollpp.regione.toscana.it/",
+      "acquisition": "institutional_candidate",
+      "structural_review": "pending",
+      "status": "blocked",
+      "reason": "Catalogo non ancora ammesso: verifica di completezza, vigenza e diritti di riutilizzo necessaria.",
+      "checked_at": "2026-12-07T20:02:15.908665+00:00",
+      "last_success": "2026-12-07T20:02:15.908665+00:00",
+      "source_edition": "2026 Arezzo. (CSV)",
+      "observations": [
+        {
+          "kind": "institutional",
+          "url": "https://dati.toscana.it/dataset/7d0fd279-fbae-44a8-8f71-6986514acf0c/resource/949940df-50d1-4ca1-847a-62dcda879fb5/download/2026-arezzo-csv.zip",
+          "edition": "2026 Arezzo. (CSV)",
+          "result": "downloaded",
+          "format": "zip",
+          "sha256": "1f5e05bc912f1dba4daa94a205d1a0680cf562d4bc000540eb2496908bcd724e",
+          "bytes": 2332397,
+          "final_url": "https://dati.toscana.it/dataset/7d0fd279-fbae-44a8-8f71-6986514acf0c/resource/949940df-50d1-4ca1-847a-62dcda879fb5/download/2026-arezzo-csv.zip"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://dati.toscana.it/dataset/7d0fd279-fbae-44a8-8f71-6986514acf0c/resource/925a8190-ea9d-407e-a05d-9a19c2850e3d/download/2026-firenze-csv.zip",
+          "edition": "2026 Firenze. (CSV)",
+          "result": "downloaded",
+          "format": "zip",
+          "sha256": "56faa24c02d3062d63b43a94f86efae23db7c2e8488c79be49fb982a9a3c812d",
+          "bytes": 2335034,
+          "final_url": "https://dati.toscana.it/dataset/7d0fd279-fbae-44a8-8f71-6986514acf0c/resource/925a8190-ea9d-407e-a05d-9a19c2850e3d/download/2026-firenze-csv.zip"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://dati.toscana.it/dataset/7d0fd279-fbae-44a8-8f71-6986514acf0c/resource/003cb46c-e604-4dbe-8d5b-74178451a0b2/download/2026-grosseto-csv.zip",
+          "edition": "2026 Grosseto. (CSV)",
+          "result": "downloaded",
+          "format": "zip",
+          "sha256": "380a7fcdf527bcd8eedc9809974a529ac24f4bfd945b695d9a5384ed399e3fbf",
+          "bytes": 2333872,
+          "final_url": "https://dati.toscana.it/dataset/7d0fd279-fbae-44a8-8f71-6986514acf0c/resource/003cb46c-e604-4dbe-8d5b-74178451a0b2/download/2026-grosseto-csv.zip"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://dati.toscana.it/dataset/7d0fd279-fbae-44a8-8f71-6986514acf0c/resource/83da1701-2db9-4ad4-adbb-1ba855ce86dd/download/2026-livorno-csv.zip",
+          "edition": "2026 Livorno. (CSV)",
+          "result": "downloaded",
+          "format": "zip",
+          "sha256": "607b9e8f25e8767fa2d78ef70617c3dbd9e1dc0bab45648bb1adb88f8ff5be47",
+          "bytes": 2335044,
+          "final_url": "https://dati.toscana.it/dataset/7d0fd279-fbae-44a8-8f71-6986514acf0c/resource/83da1701-2db9-4ad4-adbb-1ba855ce86dd/download/2026-livorno-csv.zip"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://dati.toscana.it/dataset/7d0fd279-fbae-44a8-8f71-6986514acf0c/resource/01b18386-e108-417e-b5b9-a5b49bc52f42/download/2026-lucca-csv.zip",
+          "edition": "2026 Lucca. (CSV)",
+          "result": "downloaded",
+          "format": "zip",
+          "sha256": "fd5c56354b33922a5736bba82cff50dccf6847daadb4f4177d8c47769a125787",
+          "bytes": 2333098,
+          "final_url": "https://dati.toscana.it/dataset/7d0fd279-fbae-44a8-8f71-6986514acf0c/resource/01b18386-e108-417e-b5b9-a5b49bc52f42/download/2026-lucca-csv.zip"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://dati.toscana.it/dataset/7d0fd279-fbae-44a8-8f71-6986514acf0c/resource/1a390d71-5939-4b94-850f-5f9ceab1e9f7/download/2026-massa-carrara-csv.zip",
+          "edition": "2026 Massa Carrara. (CSV)",
+          "result": "downloaded",
+          "format": "zip",
+          "sha256": "abaae88be6d9504d3a5087d856f246d35258d2224c1d71f461c3e90bcfc25ca3",
+          "bytes": 2333830,
+          "final_url": "https://dati.toscana.it/dataset/7d0fd279-fbae-44a8-8f71-6986514acf0c/resource/1a390d71-5939-4b94-850f-5f9ceab1e9f7/download/2026-massa-carrara-csv.zip"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://dati.toscana.it/dataset/7d0fd279-fbae-44a8-8f71-6986514acf0c/resource/c98af0a1-5c60-48d2-9d01-78dff59a5c8d/download/2026-pisa-csv.zip",
+          "edition": "2026 Pisa. (CSV)",
+          "result": "downloaded",
+          "format": "zip",
+          "sha256": "916b4cc875890633337a2c084012f91855bd370a0f3bb7db227cba8564247276",
+          "bytes": 2333634,
+          "final_url": "https://dati.toscana.it/dataset/7d0fd279-fbae-44a8-8f71-6986514acf0c/resource/c98af0a1-5c60-48d2-9d01-78dff59a5c8d/download/2026-pisa-csv.zip"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://dati.toscana.it/dataset/7d0fd279-fbae-44a8-8f71-6986514acf0c/resource/937cfa06-a751-428d-9101-05e5e5231db2/download/2026-pistoia-csv.zip",
+          "edition": "2026 Pistoia. (CSV)",
+          "result": "downloaded",
+          "format": "zip",
+          "sha256": "3b62536b7f21e202593c060ee60b28ada9215dc5aa3bf1298ae28496034e5e22",
+          "bytes": 2332742,
+          "final_url": "https://dati.toscana.it/dataset/7d0fd279-fbae-44a8-8f71-6986514acf0c/resource/937cfa06-a751-428d-9101-05e5e5231db2/download/2026-pistoia-csv.zip"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://dati.toscana.it/dataset/7d0fd279-fbae-44a8-8f71-6986514acf0c/resource/d81a92f8-e806-4b41-9803-91e7e9e65815/download/2026-prato-csv.zip",
+          "edition": "2026 Prato. (CSV)",
+          "result": "downloaded",
+          "format": "zip",
+          "sha256": "71ae4247c216636c43bbe02f6501a865d5ed0ee166840ea6b74eda9c5f1c7b91",
+          "bytes": 2335063,
+          "final_url": "https://dati.toscana.it/dataset/7d0fd279-fbae-44a8-8f71-6986514acf0c/resource/d81a92f8-e806-4b41-9803-91e7e9e65815/download/2026-prato-csv.zip"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://dati.toscana.it/dataset/7d0fd279-fbae-44a8-8f71-6986514acf0c/resource/6893b585-48f7-44ca-a404-3d9fe7005d15/download/2026-siena-csv.zip",
+          "edition": "2026 Siena. (CSV)",
+          "result": "downloaded",
+          "format": "zip",
+          "sha256": "8019859c21cdd84166540b24098ada5f277b7a70f15974941d454a8bb8298927",
+          "bytes": 2334303,
+          "final_url": "https://dati.toscana.it/dataset/7d0fd279-fbae-44a8-8f71-6986514acf0c/resource/6893b585-48f7-44ca-a404-3d9fe7005d15/download/2026-siena-csv.zip"
+        }
+      ],
+      "discovery": [
+        {
+          "result": "read",
+          "dataset_license": "Creative Commons Attribution",
+          "provincial_files": 10
+        }
+      ],
+      "latest_downloads": [
+        {
+          "kind": "institutional",
+          "url": "https://dati.toscana.it/dataset/7d0fd279-fbae-44a8-8f71-6986514acf0c/resource/949940df-50d1-4ca1-847a-62dcda879fb5/download/2026-arezzo-csv.zip",
+          "edition": "2026 Arezzo. (CSV)",
+          "result": "downloaded",
+          "format": "zip",
+          "sha256": "1f5e05bc912f1dba4daa94a205d1a0680cf562d4bc000540eb2496908bcd724e",
+          "bytes": 2332397,
+          "final_url": "https://dati.toscana.it/dataset/7d0fd279-fbae-44a8-8f71-6986514acf0c/resource/949940df-50d1-4ca1-847a-62dcda879fb5/download/2026-arezzo-csv.zip"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://dati.toscana.it/dataset/7d0fd279-fbae-44a8-8f71-6986514acf0c/resource/925a8190-ea9d-407e-a05d-9a19c2850e3d/download/2026-firenze-csv.zip",
+          "edition": "2026 Firenze. (CSV)",
+          "result": "downloaded",
+          "format": "zip",
+          "sha256": "56faa24c02d3062d63b43a94f86efae23db7c2e8488c79be49fb982a9a3c812d",
+          "bytes": 2335034,
+          "final_url": "https://dati.toscana.it/dataset/7d0fd279-fbae-44a8-8f71-6986514acf0c/resource/925a8190-ea9d-407e-a05d-9a19c2850e3d/download/2026-firenze-csv.zip"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://dati.toscana.it/dataset/7d0fd279-fbae-44a8-8f71-6986514acf0c/resource/003cb46c-e604-4dbe-8d5b-74178451a0b2/download/2026-grosseto-csv.zip",
+          "edition": "2026 Grosseto. (CSV)",
+          "result": "downloaded",
+          "format": "zip",
+          "sha256": "380a7fcdf527bcd8eedc9809974a529ac24f4bfd945b695d9a5384ed399e3fbf",
+          "bytes": 2333872,
+          "final_url": "https://dati.toscana.it/dataset/7d0fd279-fbae-44a8-8f71-6986514acf0c/resource/003cb46c-e604-4dbe-8d5b-74178451a0b2/download/2026-grosseto-csv.zip"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://dati.toscana.it/dataset/7d0fd279-fbae-44a8-8f71-6986514acf0c/resource/83da1701-2db9-4ad4-adbb-1ba855ce86dd/download/2026-livorno-csv.zip",
+          "edition": "2026 Livorno. (CSV)",
+          "result": "downloaded",
+          "format": "zip",
+          "sha256": "607b9e8f25e8767fa2d78ef70617c3dbd9e1dc0bab45648bb1adb88f8ff5be47",
+          "bytes": 2335044,
+          "final_url": "https://dati.toscana.it/dataset/7d0fd279-fbae-44a8-8f71-6986514acf0c/resource/83da1701-2db9-4ad4-adbb-1ba855ce86dd/download/2026-livorno-csv.zip"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://dati.toscana.it/dataset/7d0fd279-fbae-44a8-8f71-6986514acf0c/resource/01b18386-e108-417e-b5b9-a5b49bc52f42/download/2026-lucca-csv.zip",
+          "edition": "2026 Lucca. (CSV)",
+          "result": "downloaded",
+          "format": "zip",
+          "sha256": "fd5c56354b33922a5736bba82cff50dccf6847daadb4f4177d8c47769a125787",
+          "bytes": 2333098,
+          "final_url": "https://dati.toscana.it/dataset/7d0fd279-fbae-44a8-8f71-6986514acf0c/resource/01b18386-e108-417e-b5b9-a5b49bc52f42/download/2026-lucca-csv.zip"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://dati.toscana.it/dataset/7d0fd279-fbae-44a8-8f71-6986514acf0c/resource/1a390d71-5939-4b94-850f-5f9ceab1e9f7/download/2026-massa-carrara-csv.zip",
+          "edition": "2026 Massa Carrara. (CSV)",
+          "result": "downloaded",
+          "format": "zip",
+          "sha256": "abaae88be6d9504d3a5087d856f246d35258d2224c1d71f461c3e90bcfc25ca3",
+          "bytes": 2333830,
+          "final_url": "https://dati.toscana.it/dataset/7d0fd279-fbae-44a8-8f71-6986514acf0c/resource/1a390d71-5939-4b94-850f-5f9ceab1e9f7/download/2026-massa-carrara-csv.zip"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://dati.toscana.it/dataset/7d0fd279-fbae-44a8-8f71-6986514acf0c/resource/c98af0a1-5c60-48d2-9d01-78dff59a5c8d/download/2026-pisa-csv.zip",
+          "edition": "2026 Pisa. (CSV)",
+          "result": "downloaded",
+          "format": "zip",
+          "sha256": "916b4cc875890633337a2c084012f91855bd370a0f3bb7db227cba8564247276",
+          "bytes": 2333634,
+          "final_url": "https://dati.toscana.it/dataset/7d0fd279-fbae-44a8-8f71-6986514acf0c/resource/c98af0a1-5c60-48d2-9d01-78dff59a5c8d/download/2026-pisa-csv.zip"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://dati.toscana.it/dataset/7d0fd279-fbae-44a8-8f71-6986514acf0c/resource/937cfa06-a751-428d-9101-05e5e5231db2/download/2026-pistoia-csv.zip",
+          "edition": "2026 Pistoia. (CSV)",
+          "result": "downloaded",
+          "format": "zip",
+          "sha256": "3b62536b7f21e202593c060ee60b28ada9215dc5aa3bf1298ae28496034e5e22",
+          "bytes": 2332742,
+          "final_url": "https://dati.toscana.it/dataset/7d0fd279-fbae-44a8-8f71-6986514acf0c/resource/937cfa06-a751-428d-9101-05e5e5231db2/download/2026-pistoia-csv.zip"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://dati.toscana.it/dataset/7d0fd279-fbae-44a8-8f71-6986514acf0c/resource/d81a92f8-e806-4b41-9803-91e7e9e65815/download/2026-prato-csv.zip",
+          "edition": "2026 Prato. (CSV)",
+          "result": "downloaded",
+          "format": "zip",
+          "sha256": "71ae4247c216636c43bbe02f6501a865d5ed0ee166840ea6b74eda9c5f1c7b91",
+          "bytes": 2335063,
+          "final_url": "https://dati.toscana.it/dataset/7d0fd279-fbae-44a8-8f71-6986514acf0c/resource/d81a92f8-e806-4b41-9803-91e7e9e65815/download/2026-prato-csv.zip"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://dati.toscana.it/dataset/7d0fd279-fbae-44a8-8f71-6986514acf0c/resource/6893b585-48f7-44ca-a404-3d9fe7005d15/download/2026-siena-csv.zip",
+          "edition": "2026 Siena. (CSV)",
+          "result": "downloaded",
+          "format": "zip",
+          "sha256": "8019859c21cdd84166540b24098ada5f277b7a70f15974941d454a8bb8298927",
+          "bytes": 2334303,
+          "final_url": "https://dati.toscana.it/dataset/7d0fd279-fbae-44a8-8f71-6986514acf0c/resource/6893b585-48f7-44ca-a404-3d9fe7005d15/download/2026-siena-csv.zip"
+        }
+      ]
+    },
+    {
+      "id": "trento",
+      "name": "Provincia autonoma di Trento",
+      "official_page": "https://contrattipubblici.provincia.tn.it/Servizi/Elenco-Prezzi-P.A.T.",
+      "acquisition": "alternative_candidate",
+      "structural_review": "pending",
+      "status": "blocked",
+      "reason": "Catalogo non ancora ammesso: verifica di completezza, vigenza e diritti di riutilizzo necessaria.",
+      "checked_at": "2026-12-07T20:02:15.908665+00:00",
+      "last_success": "2026-12-07T20:02:15.908665+00:00",
+      "source_edition": "DGP 2030 19/12/2025; publication 05/01/2026",
+      "observations": [
+        {
+          "kind": "alternative",
+          "url": "https://www.edilizia.com/wp-content/uploads/2026/11/prezzario-2026-trento-voci-excel-2cddea7da4b9.xlsx",
+          "edition": "DGP 2030 19/12/2025; publication 05/01/2026",
+          "result": "downloaded",
+          "format": "xlsx",
+          "sha256": "2cddea7da4b933fa7e03b8acfc26d51d01c6f8681a6be02802636c8db9366119",
+          "bytes": 5111354,
+          "final_url": "https://www.edilizia.com/wp-content/uploads/2026/11/prezzario-2026-trento-voci-excel-2cddea7da4b9.xlsx",
+          "matches_prior_hash": true
+        }
+      ],
+      "discovery": [
+        {
+          "url": "https://contrattipubblici.provincia.tn.it/Servizi/Elenco-Prezzi-P.A.T.",
+          "result": "read",
+          "links": 11
+        },
+        {
+          "url": "https://www.elencoprezzi2026.provincia.tn.it/",
+          "result": "failed",
+          "error": "<urlopen error timed out>"
+        }
+      ],
+      "latest_downloads": [
+        {
+          "kind": "alternative",
+          "url": "https://www.edilizia.com/wp-content/uploads/2026/11/prezzario-2026-trento-voci-excel-2cddea7da4b9.xlsx",
+          "edition": "DGP 2030 19/12/2025; publication 05/01/2026",
+          "result": "downloaded",
+          "format": "xlsx",
+          "sha256": "2cddea7da4b933fa7e03b8acfc26d51d01c6f8681a6be02802636c8db9366119",
+          "bytes": 5111354,
+          "final_url": "https://www.edilizia.com/wp-content/uploads/2026/11/prezzario-2026-trento-voci-excel-2cddea7da4b9.xlsx",
+          "matches_prior_hash": true
+        }
+      ]
+    },
+    {
+      "id": "umbria",
+      "name": "Umbria",
+      "official_page": "https://www.regione.umbria.it/opere-pubbliche/edizione-in-vigore",
+      "acquisition": "institutional_candidate",
+      "structural_review": "pending",
+      "status": "blocked",
+      "reason": "Catalogo non ancora ammesso: verifica di completezza, vigenza e diritti di riutilizzo necessaria.",
+      "checked_at": "2026-12-07T20:02:15.908665+00:00",
+      "last_success": "2026-12-07T20:02:15.908665+00:00",
+      "source_edition": "Capitoli 1-13 refusi corretti",
+      "observations": [
+        {
+          "kind": "institutional",
+          "url": "https://www.regione.umbria.it/documents/18/2335454/Elenco+regionale+dei+prezzi+2025+-+Capitoli+da+1+a+13+-+Refusi+stampa.xlsx/307f8e29-7387-43c2-87ba-cc60cb1073ce",
+          "edition": "Capitoli 1-13 refusi corretti",
+          "result": "downloaded",
+          "format": "xlsx",
+          "sha256": "88eff2af9a1c5649300f8f1ee2422384f10abd6a3a898ca079eceb31d8c8ee21",
+          "bytes": 916334,
+          "final_url": "https://www.regione.umbria.it/documents/18/2335454/Elenco+regionale+dei+prezzi+2025+-+Capitoli+da+1+a+13+-+Refusi+stampa.xlsx/307f8e29-7387-43c2-87ba-cc60cb1073ce"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://www.regione.umbria.it/documents/18/2335454/Elenco+regionale+dei+prezzi+2025+-+Capitoli+da+14+a+21+-+Refusi+stampa.xlsx/fbfa8982-e216-4aba-aa6c-bd4694765851",
+          "edition": "Capitoli 14-21 refusi corretti",
+          "result": "downloaded",
+          "format": "xlsx",
+          "sha256": "b9cde80689524a55a0344457d8adb237fd60a57151a3dee585620f573cd81c4b",
+          "bytes": 600419,
+          "final_url": "https://www.regione.umbria.it/documents/18/2335454/Elenco+regionale+dei+prezzi+2025+-+Capitoli+da+14+a+21+-+Refusi+stampa.xlsx/fbfa8982-e216-4aba-aa6c-bd4694765851"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://www.regione.umbria.it/documents/18/2335454/Elenco+regionale+dei+prezzi+2025+-+Costi+della+sicurezza.xlsx/204e2971-9b19-4095-9849-67d0ec3319ce",
+          "edition": "Costi sicurezza",
+          "result": "downloaded",
+          "format": "xlsx",
+          "sha256": "93ed700f1675f084f371ebf40539ef5df98ee144cb049b1a232ed0db94b05a11",
+          "bytes": 91945,
+          "final_url": "https://www.regione.umbria.it/documents/18/2335454/Elenco+regionale+dei+prezzi+2025+-+Costi+della+sicurezza.xlsx/204e2971-9b19-4095-9849-67d0ec3319ce"
+        }
+      ],
+      "discovery": [
+        {
+          "url": "https://www.regione.umbria.it/opere-pubbliche/edizione-in-vigore",
+          "result": "read",
+          "links": 14
+        },
+        {
+          "url": "https://www.regione.umbria.it/-/prezzario-2019",
+          "result": "read",
+          "links": 15
+        }
+      ],
+      "latest_downloads": [
+        {
+          "kind": "institutional",
+          "url": "https://www.regione.umbria.it/documents/18/2335454/Elenco+regionale+dei+prezzi+2025+-+Capitoli+da+1+a+13+-+Refusi+stampa.xlsx/307f8e29-7387-43c2-87ba-cc60cb1073ce",
+          "edition": "Capitoli 1-13 refusi corretti",
+          "result": "downloaded",
+          "format": "xlsx",
+          "sha256": "88eff2af9a1c5649300f8f1ee2422384f10abd6a3a898ca079eceb31d8c8ee21",
+          "bytes": 916334,
+          "final_url": "https://www.regione.umbria.it/documents/18/2335454/Elenco+regionale+dei+prezzi+2025+-+Capitoli+da+1+a+13+-+Refusi+stampa.xlsx/307f8e29-7387-43c2-87ba-cc60cb1073ce"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://www.regione.umbria.it/documents/18/2335454/Elenco+regionale+dei+prezzi+2025+-+Capitoli+da+14+a+21+-+Refusi+stampa.xlsx/fbfa8982-e216-4aba-aa6c-bd4694765851",
+          "edition": "Capitoli 14-21 refusi corretti",
+          "result": "downloaded",
+          "format": "xlsx",
+          "sha256": "b9cde80689524a55a0344457d8adb237fd60a57151a3dee585620f573cd81c4b",
+          "bytes": 600419,
+          "final_url": "https://www.regione.umbria.it/documents/18/2335454/Elenco+regionale+dei+prezzi+2025+-+Capitoli+da+14+a+21+-+Refusi+stampa.xlsx/fbfa8982-e216-4aba-aa6c-bd4694765851"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://www.regione.umbria.it/documents/18/2335454/Elenco+regionale+dei+prezzi+2025+-+Costi+della+sicurezza.xlsx/204e2971-9b19-4095-9849-67d0ec3319ce",
+          "edition": "Costi sicurezza",
+          "result": "downloaded",
+          "format": "xlsx",
+          "sha256": "93ed700f1675f084f371ebf40539ef5df98ee144cb049b1a232ed0db94b05a11",
+          "bytes": 91945,
+          "final_url": "https://www.regione.umbria.it/documents/18/2335454/Elenco+regionale+dei+prezzi+2025+-+Costi+della+sicurezza.xlsx/204e2971-9b19-4095-9849-67d0ec3319ce"
+        }
+      ]
+    },
+    {
+      "id": "valle-daosta",
+      "name": "Valle d'Aosta",
+      "official_page": "https://www.regione.vda.it/operepubbliche/prezziario/elenco_prezzi_2026_i.aspx",
+      "acquisition": "institutional_candidate",
+      "structural_review": "pending",
+      "status": "blocked",
+      "reason": "Catalogo non ancora ammesso: verifica di completezza, vigenza e diritti di riutilizzo necessaria.",
+      "checked_at": "2026-12-07T20:02:15.908665+00:00",
+      "last_success": "2026-12-07T20:02:15.908665+00:00",
+      "source_edition": "Allegato prezzi 2026 1",
+      "observations": [
+        {
+          "kind": "institutional",
+          "url": "https://www.regione.vda.it/allegato.aspx?pk=126853",
+          "edition": "Allegato prezzi 2026 1",
+          "result": "downloaded",
+          "format": "pdf",
+          "sha256": "e05936bcbde40fbca2186f71c14575b7dd8c5f522ae1a507b79b1b5dd2049823",
+          "bytes": 2301854,
+          "final_url": "https://www.regione.vda.it/allegato.aspx?pk=126853"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://www.regione.vda.it/allegato.aspx?pk=126854",
+          "edition": "Allegato prezzi 2026 2",
+          "result": "downloaded",
+          "format": "xlsx",
+          "sha256": "6d9549c30571538648cb40c6a04e2e1a2bfe706c0be2c5a1ea9b45b7866d1b7b",
+          "bytes": 820319,
+          "final_url": "https://www.regione.vda.it/allegato.aspx?pk=126854"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://www.regione.vda.it/allegato.aspx?pk=126855",
+          "edition": "Allegato prezzi 2026 3",
+          "result": "downloaded",
+          "format": "pdf",
+          "sha256": "67f39b621a554417385fda7473a38954bf63ae1e4bcf645a7462f8b945e06f39",
+          "bytes": 1200162,
+          "final_url": "https://www.regione.vda.it/allegato.aspx?pk=126855"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://www.regione.vda.it/allegato.aspx?pk=126856",
+          "edition": "Allegato prezzi 2026 4",
+          "result": "downloaded",
+          "format": "xlsx",
+          "sha256": "965c018b7d14deb3b26fe7801dc7700bd0a9224a38d166686070fb1a74f8dfbf",
+          "bytes": 233213,
+          "final_url": "https://www.regione.vda.it/allegato.aspx?pk=126856"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://www.regione.vda.it/allegato.aspx?pk=126857",
+          "edition": "Allegato prezzi 2026 5",
+          "result": "downloaded",
+          "format": "pdf",
+          "sha256": "b3a9e6a37c58edd5383790ec6e560d2a809a62e956533ca5305597216fb0795e",
+          "bytes": 769069,
+          "final_url": "https://www.regione.vda.it/allegato.aspx?pk=126857"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://www.regione.vda.it/allegato.aspx?pk=126858",
+          "edition": "Allegato prezzi 2026 6",
+          "result": "downloaded",
+          "format": "xlsx",
+          "sha256": "cabea731a430577cd36288fcc2148a8a2d2afb4d948af3c3ffea14cfe91c08e3",
+          "bytes": 168151,
+          "final_url": "https://www.regione.vda.it/allegato.aspx?pk=126858"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://www.regione.vda.it/allegato.aspx?pk=133710",
+          "edition": "Errata corrige",
+          "result": "downloaded",
+          "format": "pdf",
+          "sha256": "e994351fac750ea652d51292d3362c599c7ff572e4c6a7c1549127b0b5542db5",
+          "bytes": 37088,
+          "final_url": "https://www.regione.vda.it/allegato.aspx?pk=133710"
+        }
+      ],
+      "discovery": [
+        {
+          "url": "https://www.regione.vda.it/operepubbliche/prezziario/elenco_prezzi_2026_i.aspx",
+          "result": "read",
+          "links": 27
+        }
+      ],
+      "latest_downloads": [
+        {
+          "kind": "institutional",
+          "url": "https://www.regione.vda.it/allegato.aspx?pk=126853",
+          "edition": "Allegato prezzi 2026 1",
+          "result": "downloaded",
+          "format": "pdf",
+          "sha256": "e05936bcbde40fbca2186f71c14575b7dd8c5f522ae1a507b79b1b5dd2049823",
+          "bytes": 2301854,
+          "final_url": "https://www.regione.vda.it/allegato.aspx?pk=126853"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://www.regione.vda.it/allegato.aspx?pk=126854",
+          "edition": "Allegato prezzi 2026 2",
+          "result": "downloaded",
+          "format": "xlsx",
+          "sha256": "6d9549c30571538648cb40c6a04e2e1a2bfe706c0be2c5a1ea9b45b7866d1b7b",
+          "bytes": 820319,
+          "final_url": "https://www.regione.vda.it/allegato.aspx?pk=126854"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://www.regione.vda.it/allegato.aspx?pk=126855",
+          "edition": "Allegato prezzi 2026 3",
+          "result": "downloaded",
+          "format": "pdf",
+          "sha256": "67f39b621a554417385fda7473a38954bf63ae1e4bcf645a7462f8b945e06f39",
+          "bytes": 1200162,
+          "final_url": "https://www.regione.vda.it/allegato.aspx?pk=126855"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://www.regione.vda.it/allegato.aspx?pk=126856",
+          "edition": "Allegato prezzi 2026 4",
+          "result": "downloaded",
+          "format": "xlsx",
+          "sha256": "965c018b7d14deb3b26fe7801dc7700bd0a9224a38d166686070fb1a74f8dfbf",
+          "bytes": 233213,
+          "final_url": "https://www.regione.vda.it/allegato.aspx?pk=126856"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://www.regione.vda.it/allegato.aspx?pk=126857",
+          "edition": "Allegato prezzi 2026 5",
+          "result": "downloaded",
+          "format": "pdf",
+          "sha256": "b3a9e6a37c58edd5383790ec6e560d2a809a62e956533ca5305597216fb0795e",
+          "bytes": 769069,
+          "final_url": "https://www.regione.vda.it/allegato.aspx?pk=126857"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://www.regione.vda.it/allegato.aspx?pk=126858",
+          "edition": "Allegato prezzi 2026 6",
+          "result": "downloaded",
+          "format": "xlsx",
+          "sha256": "cabea731a430577cd36288fcc2148a8a2d2afb4d948af3c3ffea14cfe91c08e3",
+          "bytes": 168151,
+          "final_url": "https://www.regione.vda.it/allegato.aspx?pk=126858"
+        },
+        {
+          "kind": "institutional",
+          "url": "https://www.regione.vda.it/allegato.aspx?pk=133710",
+          "edition": "Errata corrige",
+          "result": "downloaded",
+          "format": "pdf",
+          "sha256": "e994351fac750ea652d51292d3362c599c7ff572e4c6a7c1549127b0b5542db5",
+          "bytes": 37088,
+          "final_url": "https://www.regione.vda.it/allegato.aspx?pk=133710"
+        }
+      ]
+    },
+    {
+      "id": "veneto",
+      "name": "Veneto",
+      "official_page": "https://www.regione.veneto.it/web/lavori-pubblici/prezzario-regionale",
+      "acquisition": "institutional_candidate",
+      "structural_review": "pending",
+      "status": "blocked",
+      "reason": "Catalogo non ancora ammesso: verifica di completezza, vigenza e diritti di riutilizzo necessaria.",
+      "checked_at": "2026-12-07T20:02:15.908665+00:00",
+      "last_success": "2026-12-07T20:02:15.908665+00:00",
+      "source_edition": "ODS elenco prezzi 2026; endpoint download standard da verificare",
+      "observations": [
+        {
+          "kind": "institutional",
+          "url": "https://sharing.regione.veneto.it/index.php/s/GtpzgicsGrM6YtT/download",
+          "edition": "ODS elenco prezzi 2026; endpoint download standard da verificare",
+          "result": "downloaded",
+          "format": "ods",
+          "sha256": "8460e94f125d2499b383162df816aff46272590d0086d00461a9b1ee2629a78e",
+          "bytes": 1498679,
+          "final_url": "https://sharing.regione.veneto.it/public.php/dav/files/GtpzgicsGrM6YtT/"
+        }
+      ],
+      "discovery": [
+        {
+          "url": "https://www.regione.veneto.it/web/lavori-pubblici/prezzario-regionale",
+          "result": "read",
+          "links": 33
+        }
+      ],
+      "latest_downloads": [
+        {
+          "kind": "institutional",
+          "url": "https://sharing.regione.veneto.it/index.php/s/GtpzgicsGrM6YtT/download",
+          "edition": "ODS elenco prezzi 2026; endpoint download standard da verificare",
+          "result": "downloaded",
+          "format": "ods",
+          "sha256": "8460e94f125d2499b383162df816aff46272590d0086d00461a9b1ee2629a78e",
+          "bytes": 1498679,
+          "final_url": "https://sharing.regione.veneto.it/public.php/dav/files/GtpzgicsGrM6YtT/"
+        }
+      ]
+    }
+  ]
+}
