@@ -1,0 +1,229 @@
+{
+  "schema": 1,
+  "review_date": "2026-12-08",
+  "scope": "Documentary license research only; not professional approval. Current edition means exact dataset edition, not validation of 2027 validity.",
+  "legal_basis": [
+    "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-03-07;82~art52",
+    "https://www.agid.gov.it/it/agenzia/stampa-e-comunicazione/notizie/2023/08/03/open-data-agid-adotta-linee-guida",
+    "https://www.normattiva.it/eli/id/2021/11/30/21G00213/ORIGINAL",
+    "https://creativecommons.org/licenses/by/4.0/deed.it"
+  ],
+  "policy": "No automatic approval. Explicit source license is separate from technical review, exact file identity and validity. Art. 52 CAD open by default only when applicable; specific restrictions, third-party rights and statutory exceptions must be assessed. General site terms are not definitive adjudication of official act reuse. Alternative source notice does not cure licensing restrictions. Never set approved based on historical edition. No messages sent.",
+  "territories": [
+    {
+      "id": "puglia",
+      "status": "explicit_current",
+      "license": "CC BY 4.0",
+      "sources": [
+        "https://dati.puglia.it/v2/dataset/prezzario-regione-puglia-2026"
+      ],
+      "notes": "2026; verify exact resource/hash",
+      "commercial_catalog_approved": false
+    },
+    {
+      "id": "toscana",
+      "status": "explicit_current",
+      "license": "CC BY 4.0",
+      "sources": [
+        "https://www.dati.gov.it/node/view-dataset/dataset?id=d22385b3-c5b9-49c4-8fd1-765997eeb25f"
+      ],
+      "notes": "2026; ten provinces separately",
+      "commercial_catalog_approved": false
+    },
+    {
+      "id": "umbria",
+      "status": "explicit_current",
+      "license": "CC BY 4.0",
+      "sources": [
+        "https://www.dati.gov.it/node/view-dataset/dataset?id=fd539832-5c57-41e4-973e-74f69451a818"
+      ],
+      "notes": "2025 edition released 2026; NEW corrected resources only",
+      "commercial_catalog_approved": false
+    },
+    {
+      "id": "sicilia",
+      "status": "historical_or_scope_uncertain",
+      "license": "CC BY 4.0 on older PDF; general noncommercial terms",
+      "sources": [
+        "https://www.dati.gov.it/node/view-dataset/dataset?id=6381e051-6661-44b0-a615-b4d6e09f8f2e",
+        "https://regione.sicilia.it/note-legali"
+      ],
+      "notes": "metadata modified 2018; exact 2024 XLS not proven; contact opendata@regione.sicilia.it",
+      "commercial_catalog_approved": false
+    },
+    {
+      "id": "emilia-romagna",
+      "status": "historical_or_scope_uncertain",
+      "license": "CC Attribution catalog through 2025; general NC-SA 2.5",
+      "sources": [
+        "https://datacatalog.regione.emilia-romagna.it/catalogCTA/dataset/elenco-regionale-prezzi-difesa-del-suolo",
+        "https://territorio.regione.emilia-romagna.it/note-legali"
+      ],
+      "notes": "2026 XML described as open data, specific scope confirmation needed; giuridicoterritorio@regione.emilia-romagna.it",
+      "commercial_catalog_approved": false
+    },
+    {
+      "id": "piemonte",
+      "status": "historical_or_scope_uncertain",
+      "license": "CC BY 4.0 on CSV dataset last data modification 2020",
+      "sources": [
+        "https://www.dati.gov.it/node/view-dataset/dataset?id=de318774-8cb3-4788-884c-80e274762289"
+      ],
+      "notes": "2026 alternative not covered automatically; elencoprezzi@regione.piemonte.it",
+      "commercial_catalog_approved": false
+    },
+    {
+      "id": "trento",
+      "status": "historical_or_scope_uncertain",
+      "license": "CC BY 4.0 on 2018 resources",
+      "sources": [
+        "https://dati.trentino.it/dataset/prezziario-dei-lavori-pubblici-della-provincia-autonoma-di-trento"
+      ],
+      "notes": "2026 alternative not covered automatically; uff.osslavoripubblici@provincia.tn.it",
+      "commercial_catalog_approved": false
+    },
+    {
+      "id": "lombardia",
+      "status": "restrictive_general",
+      "license": "General commercial prohibition absent specific license or authorization",
+      "sources": [
+        "https://www.regione.lombardia.it/attivita-istituzionali/comunicazione-istituzionale/policy/note-legali"
+      ],
+      "notes": "Find LOM261-specific license or written clarification",
+      "commercial_catalog_approved": false
+    },
+    {
+      "id": "veneto",
+      "status": "restrictive_general",
+      "license": "General noncommercial clause, open licenses prevail; other clauses recognize statutory reuse",
+      "sources": [
+        "https://www.regione.veneto.it/note-legali"
+      ],
+      "notes": "Clarify exact ODS and conflict",
+      "commercial_catalog_approved": false
+    },
+    {
+      "id": "sardegna",
+      "status": "restrictive_general",
+      "license": "General download non-profit condition unless otherwise indicated",
+      "sources": [
+        "https://www.regione.sardegna.it/note-legali",
+        "https://www.regione.sardegna.it/atti-bandi-archivi/atti-amministrativi/prezzari-e-tariffari/prezzario-dei-lavori-pubblici"
+      ],
+      "notes": "prezzario@regione.sardegna.it",
+      "commercial_catalog_approved": false
+    },
+    {
+      "id": "liguria",
+      "status": "restrictive_general",
+      "license": "AppaltiLiguria copyright clauses; application to official price data uncertain",
+      "sources": [
+        "https://appaltiliguria.regione.liguria.it/note_legali.html"
+      ],
+      "notes": "Clarify official act/data separately; info@appaltiliguria.it",
+      "commercial_catalog_approved": false
+    },
+    {
+      "id": "abruzzo",
+      "status": "restrictive_general",
+      "license": "General noncommercial terms",
+      "sources": [
+        "https://www.regione.abruzzo.it/argomenti/na/note-legali"
+      ],
+      "notes": "Official editable ZIP download failed; verify source and license",
+      "commercial_catalog_approved": false
+    },
+    {
+      "id": "calabria",
+      "status": "restrictive_general",
+      "license": "General portal noncommercial clause",
+      "sources": [
+        "https://www.regione.calabria.it/note-legali/"
+      ],
+      "notes": "Clarify official 2025 price data and 2026 validity",
+      "commercial_catalog_approved": false
+    },
+    {
+      "id": "campania",
+      "status": "restrictive_general",
+      "license": "General non-profit portal conditions",
+      "sources": [
+        "https://www.regione.campania.it/note-legali"
+      ],
+      "notes": "Alternative LeenO source requires separate rights and official scope",
+      "commercial_catalog_approved": false
+    },
+    {
+      "id": "lazio",
+      "status": "restrictive_general",
+      "license": "General personal/noncommercial unless specified; tariff ZIP described as open data",
+      "sources": [
+        "https://www.regione.lazio.it/note-legali",
+        "https://www.regione.lazio.it/cittadini/lavori-pubblici-infrastrutture/tariffa-prezzi-lavori-pubblici"
+      ],
+      "notes": "Specific license and 2026 validity unconfirmed",
+      "commercial_catalog_approved": false
+    },
+    {
+      "id": "bolzano",
+      "status": "unresolved",
+      "license": "No specific commercial license confirmed",
+      "sources": [
+        "https://oeffentliche-vertraege.provinz.bz.it/it/sistema-informativo-contratti-pubblici/prezzario-provinciale",
+        "https://prezzario.provincia.bz.it/"
+      ],
+      "notes": "Joint provincial/chamber source; prezzario@camcom.bz.it",
+      "commercial_catalog_approved": false
+    },
+    {
+      "id": "marche",
+      "status": "unresolved",
+      "license": "No specific price-list license confirmed",
+      "sources": [
+        "https://www.regione.marche.it/Regione-Utile/Edilizia-e-Lavori-Pubblici/Prezzario-regionale-lavori-pubblici"
+      ],
+      "notes": "General geo-data licenses not applicable automatically",
+      "commercial_catalog_approved": false
+    },
+    {
+      "id": "valle-daosta",
+      "status": "unresolved",
+      "license": "General notes require verification of download-specific rights",
+      "sources": [
+        "https://www.regione.vda.it/informazioni_utili/note_legali_i.asp"
+      ],
+      "notes": "Check exact 2026 sheets and errata",
+      "commercial_catalog_approved": false
+    },
+    {
+      "id": "molise",
+      "status": "unresolved",
+      "license": "No exact source license confirmed",
+      "sources": [
+        "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/193"
+      ],
+      "notes": "Identify annex and corrections, portal unreachable in earlier attempt",
+      "commercial_catalog_approved": false
+    },
+    {
+      "id": "basilicata",
+      "status": "unresolved",
+      "license": "Regional open-data guidance not evidence for alternative file",
+      "sources": [
+        "https://prezzariooperepubbliche.regione.basilicata.it/prezzarioop/prezzario/prezzari.xhtml"
+      ],
+      "notes": "Obtain institutional file and specific license",
+      "commercial_catalog_approved": false
+    },
+    {
+      "id": "friuli-venezia-giulia",
+      "status": "unresolved",
+      "license": "No exact file license confirmed; noncommercial terms in other regional portals not transferable automatically",
+      "sources": [
+        "https://www.regione.fvg.it/rafvg/cms/RAFVG/infrastrutture-lavori-pubblici/lavori-pubblici/FOGLIA7/"
+      ],
+      "notes": "Official XLSX not recovered; alternative not cleared",
+      "commercial_catalog_approved": false
+    }
+  ]
+}
