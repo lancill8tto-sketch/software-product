@@ -5,14 +5,15 @@ let catalog=null,printModel=null;
 function clearReport(){printModel=null;$("printSheet").replaceChildren();$("printSheet").hidden=true;$("printReport").disabled=true;$("reportStatus").textContent="Esegui prima la verifica delle voci."}
 function refreshReport(){if(printModel)renderReport($("printSheet"),printModel)}
 function invalidate(){clearReport();$("quoteConfirm").checked=false;$("analysisResult").textContent="Dati da confermare."}
-function addLine(){
+function addLine(values={}){
  if($("quoteLines").children.length>=200)return;
  const wrap=document.createElement("fieldset");wrap.className="quote-line";
  const title=document.createElement("legend");title.textContent="Voce di preventivo";wrap.append(title);
  for(const [key,label,placeholder] of [["description","Descrizione","Lavorazione"],["code","Codice prezzario (facoltativo)",""],["unit","Unità di misura","m²"],["quantity","Quantità","1"],["unitPrice","Prezzo unitario senza IVA","100,00"],["declaredNet","Importo netto dichiarato (facoltativo)","100,00"],["vatRate","Aliquota IVA indicata (%)","22"]]){
-  const l=document.createElement("label");l.textContent=label;const i=document.createElement("input");i.dataset.field=key;i.placeholder=placeholder;i.autocomplete="off";if(["quantity","unitPrice","declaredNet","vatRate"].includes(key))i.inputMode="decimal";l.append(i);wrap.append(l);
+  const l=document.createElement("label");l.textContent=label;const i=document.createElement("input");i.dataset.field=key;i.placeholder=placeholder;i.autocomplete="off";i.value=values[key]||"";if(["quantity","unitPrice","declaredNet","vatRate"].includes(key))i.inputMode="decimal";l.append(i);wrap.append(l);
  }
  const l=document.createElement("label"),c=document.createElement("input");c.type="checkbox";c.dataset.field="confirmMatch";l.append(c,document.createTextNode(" Ho verificato la corrispondenza completa con la voce ufficiale (descrizione, inclusioni, unità, condizioni)."));wrap.append(l);
+ if(values.source){const p=document.createElement("p");p.textContent="Origine: "+values.source+(values.missing?.length?" · Campi da verificare: "+values.missing.join(", "):" · Conferma richiesta.");wrap.append(p)}
  const b=document.createElement("button");b.type="button";b.textContent="Rimuovi voce";b.onclick=()=>{wrap.remove();invalidate()};wrap.append(b);$("quoteLines").append(wrap);invalidate();
 }
 function reset(){
@@ -20,7 +21,7 @@ function reset(){
 }
 function readLines(){return [...$("quoteLines").children].map(el=>Object.fromEntries([...el.querySelectorAll("[data-field]")].map(x=>[x.dataset.field,x.type==="checkbox"?x.checked:x.value])))}
 export function initAnalysis(){
- $("addQuoteLine").onclick=addLine;
+ $("addQuoteLine").onclick=()=>addLine();
  $("quoteLines").addEventListener("input",invalidate);
  for(const k of ["declaredTotal","territory"])$(k).addEventListener("input",invalidate);
  $("supplierVat").addEventListener("input",()=>{$("vatStatus").textContent="";clearReport()});
@@ -50,4 +51,5 @@ export function initAnalysis(){
  $("output").addEventListener("input",invalidate);
  reset();
  fetch("./data/sicilia.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(c=>{catalog=c}).catch(()=>{catalog=null});
+ return candidate=>{reset();$("quoteLines").replaceChildren();for(const line of candidate.lines)addLine(line);$("supplierVat").value=candidate.metadata?.supplierVat||"";$("declaredTotal").value=candidate.metadata?.declaredTotal||"";invalidate()};
 }

@@ -6,3 +6,6 @@ for(const p of ["cmaps","standard_fonts","wasm"])await cp("node_modules/pdfjs-di
 for(const p of ["tesseract.min.js","worker.min.js"])await cp("node_modules/tesseract.js/dist/"+p,"vendor/ocr/"+p);
 for(const p of await readdir("node_modules/tesseract.js-core"))if(/\.wasm(?:\.js)?$/.test(p))await cp("node_modules/tesseract.js-core/"+p,"vendor/ocr/core/"+p);
 await cp("node_modules/@tesseract.js-data/ita/4.0.0_best_int/ita.traineddata.gz","vendor/ocr/lang/ita.traineddata.gz");
+await mkdir("vendor/office",{recursive:true});
+await cp("node_modules/xlsx/dist/xlsx.full.min.js","vendor/office/xlsx.full.min.js");
+await cp("node_modules/fflate/esm/browser.js","vendor/office/fflate.mjs");
