@@ -1,0 +1,21 @@
+{
+  "name": "preventivo-ok-laboratorio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare": "node assets.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "serve": "node serve.mjs",
+    "smoke": "node tests/smoke.mjs"
+  },
+  "dependencies": {
+    "pdfjs-dist": "5.4.624",
+    "tesseract.js": "6.0.1",
+    "tesseract.js-core": "6.1.2",
+    "@tesseract.js-data/ita": "1.0.0"
+  },
+  "devDependencies": {
+    "playwright": "1.51.1"
+  }
+}

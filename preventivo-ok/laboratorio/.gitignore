@@ -1,0 +1,6 @@
+node_modules/
+vendor/
+*.xls
+*.xlsx
+candidate-*.json
+__pycache__/

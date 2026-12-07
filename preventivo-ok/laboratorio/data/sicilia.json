@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "region": "Sicilia",
+  "edition": 2024,
+  "valid_from": "2024-01-17",
+  "valid_until": "2026-12-31",
+  "source_page": "https://www.regione.sicilia.it/istituzioni/regione/strutture-regionali/assessorato-infrastrutture-mobilita/dipartimento-regionale-tecnico/commissione-regionale-prezziario/prezziario-unico-regionale-per-lavori-pubblici/prezziario-vigente",
+  "source_xls": "https://www.regione.sicilia.it/system/files/2026-09/prezzario_2024.xls",
+  "adoption": "D.A. 2/Gab 17/01/2024",
+  "corrections": [
+    "D.A. 44/Gab 03/07/2024",
+    "Ulteriori rettifiche da verificare"
+  ],
+  "extension": "D.A. 03/Gab 06/03/2026",
+  "source_checked_at": "2026-12-07",
+  "approval": "pending_source_review",
+  "source_sha256": null,
+  "reviewed_at": null,
+  "rows": []
+}
