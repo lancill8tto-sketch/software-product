@@ -1,8 +1,5 @@
 name: PREVENTIVO OK - P05 commercial safeguards
 on:
-  push:
-    branches: [feat/preventivo-ok-p02-integrated]
-    paths: ['preventivo-ok/backend-commerce/**', '.github/workflows/preventivo-p05.yml']
   workflow_dispatch:
 permissions:
   contents: read
