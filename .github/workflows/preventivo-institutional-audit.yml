@@ -1,0 +1,22 @@
+name: PREVENTIVO OK - P01 institutional validation
+on:
+  push:
+    branches: [main]
+    paths: ['.github/preventivo-audit/**','.github/workflows/preventivo-institutional-audit.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install --disable-pip-version-check openpyxl xlrd pypdf defusedxml
+      - run: PYTHONPATH=.github/preventivo-refresh python3 .github/preventivo-audit/validate.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preventivo-institutional-audit
+          path: /tmp/po-institutional-audit.json
+          retention-days: 30

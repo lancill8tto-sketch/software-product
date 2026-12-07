@@ -10,7 +10,13 @@
         "https://folder.regione.abruzzo.it/ceremoco/prezzario-regionale/prezzario-regionale-vigente",
         "https://www.regione.abruzzo.it/content/nuovo-prezzario-regionale"
       ],
-      "primary": [],
+      "primary": [
+        {
+          "url": "https://www.regione.abruzzo.it/sites/default/files/allegati/3524/2026-08-05/prezzario-abruzzo-2026-editabile.zip",
+          "format": "zip",
+          "edition": "DGR 434 22/07/2026 — ZIP editabile istituzionale"
+        }
+      ],
       "secondary": [
         {
           "url": "https://www.edilizia.com/wp-content/uploads/2026/10/Prezzario-Abruzzo-2026-06-file-editabili-prezzario-regionale-aggiornamento-2026.zip",
@@ -21,7 +27,7 @@
       ],
       "strategy": "direct",
       "historical": false,
-      "scope_unverified": false,
+      "scope_unverified": true,
       "evidence": [],
       "approved": null
     },
