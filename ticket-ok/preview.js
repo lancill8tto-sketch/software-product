@@ -15,6 +15,10 @@ const ticketCore=(function ticketDemoCore(){
   };
   const territories=["Abruzzo","Basilicata","Calabria","Campania","Emilia-Romagna","Friuli Venezia Giulia","Lazio","Liguria","Lombardia","Marche","Molise","Piemonte","Puglia","Sardegna","Sicilia","Toscana","Umbria","Valle d’Aosta","Veneto","Provincia autonoma di Bolzano","Provincia autonoma di Trento"];
   const fields={
+    ssn:{label:"Prestazione in regime SSN (fittizio)",options:["Sì","No","Non noto"]},
+    firstAccess:{label:"Primo accesso documentato",options:["Sì","No","Non noto"]},
+    noExceptions:{label:"Nessuna variazione di priorità, rinuncia a offerte o altra eccezione nota",options:["Sì","No","Non noto"]},
+    authority:{label:"Azienda sanitaria (esempio)",options:["ASP Palermo","Altra azienda"]},
     priority:{label:"Classe di priorità già prescritta",options:["U","B","D","P","Non nota"]},
     surgical:{label:"Classe di priorità chirurgica già attribuita",options:["A","B","C","D","Non nota"]},
     booking:{label:"Data richiesta di prenotazione (esempio)",type:"date"},
@@ -27,12 +31,13 @@ const ticketCore=(function ticketDemoCore(){
     exemption:{label:"Esenzione documentata",options:["Sì","No","Non noto"]}
   };
   function parseDate(s){if(typeof s!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(s))return null;const t=Date.parse(s+"T00:00:00Z");return Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===s?t:null;}
+  function requiredFields(c){return [...c.fields,"ssn",...(c.group==="outpatient"?["firstAccess"]:[]),"noExceptions","authority"];}
   function analyse(input){
     const c=Object.hasOwn(categories,input.category)?categories[input.category]:null;
     const missing=[];
     if(!territories.includes(input.region))missing.push("Territorio");
     if(!c)missing.push("Prestazione");
-    if(c)for(const k of c.fields){
+    if(c)for(const k of requiredFields(c)){
       const f=fields[k],v=input[k];
       const ok=f.options?f.options.includes(v):f.type==="date"?parseDate(v)!==null:f.type==="number"?typeof v==="string"&&v.trim()!==""&&Number.isFinite(Number(v))&&Number(v)>=0&&Number(v)<=100000:false;
       if(!ok)missing.push(f.label);
@@ -48,7 +53,7 @@ const ticketCore=(function ticketDemoCore(){
   function exampleReport(){
     return ["TICKET OK — MYTICS Solution","FACSIMILE GRATUITO — DATI INVENTATI — NON UTILIZZARE PER UN RECLAMO","Territorio illustrativo: Sicilia","Prestazione illustrativa: prima visita specialistica, priorità B già attribuita","Richiesta: 07/12/2026; appuntamento: 25/01/2027","Attesa aritmetica: 49 giorni. Riferimento ipotetico: 10 giorni. Differenza illustrativa: 39 giorni.","Esito: esempio di possibile incongruenza, non accertamento giuridico. Nessuna norma territoriale applicata in questo facsimile.","Verifiche previste: decorrenza, primo accesso, priorità, eventuali offerte alternative e percorso di tutela.","Contatti: il dossier effettivo conterrà soltanto recapiti ufficiali verificati per la specifica azienda sanitaria.","Comunicazioni: bozze distinte per competenza, revisionabili dal cittadino.","Nessun dato sanitario reale è stato elaborato. Nessun acquisto effettuato."];
   }
-  return {categories,territories,fields,analyse,exampleReport};
+  return {categories,territories,fields,analyse,exampleReport,requiredFields};
 })();
 
 (function(){
@@ -61,7 +66,7 @@ const ticketCore=(function ticketDemoCore(){
   function render(){
     dynamic.replaceChildren();result.textContent="";
     const c=ticketCore.categories[category.value];if(!c)return;
-    for(const k of c.fields){
+    for(const k of ticketCore.requiredFields(c)){
       const f=ticketCore.fields[k],label=document.createElement("label");
       label.textContent=f.label;
       const el=document.createElement(f.options?"select":"input");
@@ -71,20 +76,20 @@ const ticketCore=(function ticketDemoCore(){
       el.autocomplete="off";label.append(el);dynamic.append(label);
     }
   }
-  category.addEventListener("change",render);region.addEventListener("change",()=>{result.textContent="";});
-  form.addEventListener("input",()=>{result.textContent="";});
+  category.addEventListener("change",()=>{render();renderReport(ticketCore.exampleReport());});region.addEventListener("change",()=>{result.textContent="";renderReport(ticketCore.exampleReport());});
+  form.addEventListener("input",()=>{result.textContent="";renderReport(ticketCore.exampleReport());});
   form.addEventListener("submit",e=>{
     e.preventDefault();const data=Object.fromEntries(new FormData(form));const a=ticketCore.analyse(data);
-    result.textContent=(a.complete?"Campi della simulazione completi. ":"Dati mancanti o non validi: "+a.missing.join("; ")+". ")+(a.days!==null?"Intervallo aritmetico: "+a.days+" giorni. ":"")+a.status+". Nessun pagamento consentito.";
+    if(!a.complete){result.textContent="Dati mancanti o non validi: "+a.missing.join("; ")+". Nessun pagamento consentito.";renderReport(ticketCore.exampleReport());return;}const rule=ticketRules.assess(data);result.textContent="Campi della simulazione completi. "+(a.days!==null?"Intervallo aritmetico: "+a.days+" giorni. ":"")+rule.status+". "+rule.reason+" "+rule.regionalStatus+". Nessun pagamento consentito.";renderReport(ticketRules.report(data,rule));
   });
-  form.addEventListener("reset",()=>{dynamic.replaceChildren();result.textContent="";});
+  form.addEventListener("reset",()=>{dynamic.replaceChildren();result.textContent="";renderReport(ticketCore.exampleReport());});
   $("ticket-example").addEventListener("click",()=>{
     region.value="Sicilia";category.value="first";render();
-    for(const [k,v] of Object.entries({priority:"B",booking:"2026-12-07",appointment:"2027-01-25"}))form.elements.namedItem(k).value=v;
+    for(const [k,v] of Object.entries({priority:"B",booking:"2026-12-07",appointment:"2027-01-25",ssn:"Sì",firstAccess:"Sì",noExceptions:"Sì",authority:"ASP Palermo"}))form.elements.namedItem(k).value=v;
     form.requestSubmit();
   });
-  const lines=ticketCore.exampleReport();
-  const report=$("ticket-sample-report");lines.forEach((s,i)=>{const p=document.createElement(i===0?"h3":"p");p.textContent=s;report.append(p);});
+  let lines=[];
+  const report=$("ticket-sample-report");function renderReport(next){lines=next;report.replaceChildren();lines.forEach((s,i)=>{const p=document.createElement(i===0?"h3":"p");p.textContent=s;report.append(p);});}renderReport(ticketCore.exampleReport());
   $("ticket-print").addEventListener("click",()=>window.print());
   // Minimal standards-based OOXML package, stored ZIP entries, no dependencies.
   const encoder=new TextEncoder();
