@@ -28,7 +28,7 @@ export function handler({identity,analyses,commerce,origin,enabled=false,diagnos
   // Permanent webhook address: while closed, authenticate only, no ledger, provider, email or PDF.
   if(!enabled&&diagnosticSecret&&req.method==="POST"&&req.url==="/api/paddle/webhook"){
    try{const raw=await body(req,1024*1024);const e=verifySignature(raw,req.headers["paddle-signature"],diagnosticSecret,clock());must(["transaction.completed","adjustment.created","adjustment.updated"].includes(e.event_type),"Unsupported event");console.log("PASS - WEBHOOK FIRMA VALIDA - VENDITE BLOCCATE - "+e.event_type);return json(200,{received:true,commercialProcessing:false})}
-   catch{return json(400,{error:"Notifica non valida"})}
+   catch(e){const safe=new Map([["Invalid webhook body","CORPO NON VALIDO"],["Missing webhook authentication","FIRMA ASSENTE O CHIAVE NON CONFIGURATA"],["Invalid signature header","FORMATO FIRMA NON VALIDO"],["Expired webhook signature","ORARIO FUORI TOLLERANZA"],["Invalid signature","FIRMA NON CORRISPONDENTE ALLA CHIAVE"],["Invalid webhook event","FORMATO EVENTO NON VALIDO"],["Unsupported event","EVENTO NON PREVISTO"],["JSON required","CONTENT-TYPE NON VALIDO"],["Body too large","CORPO TROPPO GRANDE"]]);console.warn("FAIL - WEBHOOK - "+(safe.get(e?.message)||"FORMATO RICHIESTA NON VALIDO"));return json(400,{error:"Notifica non valida"})}
   }
   if(!enabled)return json(503,{error:"Servizio non attivo"});
   if(req.method==="OPTIONS"&&allowed&&req.url.startsWith("/api/")&&req.url!=="/api/paddle/webhook"){res.setHeader("Access-Control-Allow-Methods","POST, GET, OPTIONS");res.setHeader("Access-Control-Allow-Headers","Content-Type");res.statusCode=204;return res.end()}
