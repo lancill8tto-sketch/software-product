@@ -15,7 +15,7 @@ export function verifySignature(raw,header,secret,now=Date.now()){
  return event;
 }
 export function configCheck(c){
- must(c?.mode==="sandbox"&&c.checkout_enabled===true&&c.delivery_enabled===true&&c.release_approved===false,"Commercial integration disabled; only sandbox permitted");
+ must(c&&((c.mode==="sandbox"&&c.checkout_enabled===true&&c.delivery_enabled===true&&c.release_approved===false)||(c.mode==="live"&&((c.checkout_enabled===false&&c.delivery_enabled===false&&c.release_approved===false)||(c.checkout_enabled===true&&c.delivery_enabled===true&&c.release_approved===true)))),"Invalid commercial configuration");
  must(c.currency==="EUR"&&c.gross_cents===1500&&c.billing==="one_time"&&id(c.price_id,"pri")&&id(c.product_id,"pro"),"Invalid price configuration");
 }
 export function assertPrice(price,c){
@@ -33,17 +33,24 @@ export function reconcileCompleted(tx,o){
 export function revokedAdjustment(a,transactionId){
  return a?.transaction_id===transactionId&&((a.action==="refund"&&["approved","pending_approval"].includes(a.status))||["chargeback","chargeback_warning"].includes(a.action));
 }
-export function sandboxAdapter(config,{apiKey,checkoutOrigin,fetchImpl=fetch}={}){
- configCheck(config);must(typeof apiKey==="string"&&apiKey.length>16,"Sandbox API key required");
+function adapter(config,{apiKey,checkoutOrigin,fetchImpl=fetch}={},environment){
+ configCheck(config);must(config.mode===environment&&typeof apiKey==="string"&&apiKey.length>16,"Invalid API credentials");
+ if(environment==="live")must(/^pdl_live_apikey_[a-z\d]{26}_[a-zA-Z\d]{22}_[a-zA-Z\d]{3}$/.test(apiKey),"Dedicated modern LIVE API key required");
  const origin=new URL(checkoutOrigin);must(origin.protocol==="https:"&&origin.origin===checkoutOrigin,"Approved HTTPS checkout origin required");
- const base="https://sandbox-api.paddle.com";
+ const base=environment==="live"?"https://api.paddle.com":"https://sandbox-api.paddle.com";
  async function call(path,method="GET",body){
   const res=await fetchImpl(base+path,{method,headers:{Authorization:"Bearer "+apiKey,"Content-Type":"application/json","Paddle-Version":"1"},...(body?{body:JSON.stringify(body)}:{}),redirect:"error",signal:AbortSignal.timeout(15000)});
   must(res.ok,"Paddle API error "+res.status);const json=await res.json();must(json.data,"Invalid Paddle response");return json;
  }
  return {
+  async preflight(){
+   const {data:product}=await call("/products/"+config.product_id);must(product.id===config.product_id&&product.status==="active"&&product.name.trim().toUpperCase()==="PREVENTIVO OK","Wrong product or inactive product");
+   const {data:price}=await call("/prices/"+config.price_id);assertPrice(price,config);return {productId:product.id,priceId:price.id,amount:1500,currency:"EUR"};
+  },
   async create(order){
+   must(config.checkout_enabled===true&&(environment!=="live"||config.release_approved===true),"Sales locked");
    const {data:price}=await call("/prices/"+config.price_id);assertPrice(price,config);
+   if(environment==="live"){const {data:product}=await call("/products/"+config.product_id);must(product.id===config.product_id&&product.status==="active"&&product.name.trim().toUpperCase()==="PREVENTIVO OK","Wrong product");}
    const {data:tx}=await call("/transactions","POST",{items:[{price_id:config.price_id,quantity:1}],currency_code:"EUR",collection_mode:"automatic",checkout:{url:checkoutOrigin+"/checkout"},custom_data:{po_order:order.id}});
    must(validTransaction(tx.id)&&tx.custom_data?.po_order===order.id,"Invalid created transaction");
    const u=new URL(tx.checkout.url);must(u.origin===checkoutOrigin&&u.pathname==="/checkout"&&u.searchParams.get("_ptxn")===tx.id,"Unexpected checkout URL");
@@ -54,3 +61,6 @@ export function sandboxAdapter(config,{apiKey,checkoutOrigin,fetchImpl=fetch}={}
   async adjustments(tx){must(validTransaction(tx),"Invalid transaction ID");const j=await call("/adjustments?transaction_id="+encodeURIComponent(tx)+"&per_page=50");must(Array.isArray(j.data)&&j.meta?.pagination?.has_more===false,"Adjustment list incomplete");return j.data}
  };
 }
+
+export const sandboxAdapter=(config,options)=>adapter(config,options,"sandbox"); // historical automated fixtures only
+export const liveAdapter=(config,options)=>adapter(config,options,"live");

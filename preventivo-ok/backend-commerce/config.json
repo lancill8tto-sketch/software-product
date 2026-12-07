@@ -1,6 +1,6 @@
 {
-  "schema": 1,
-  "mode": "disabled",
+  "schema": 2,
+  "mode": "live",
   "provider": "paddle",
   "currency": "EUR",
   "gross_cents": 1500,

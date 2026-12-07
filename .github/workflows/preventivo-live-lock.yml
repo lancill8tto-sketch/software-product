@@ -1,0 +1,19 @@
+name: PREVENTIVO OK - LIVE configuration lock
+on:
+  push:
+    branches: [feat/preventivo-ok-p02-integrated]
+    paths: ['preventivo-ok/backend-commerce/**','.github/workflows/preventivo-live-lock.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  release-lock:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check preventivo-ok/backend-commerce/runtime.mjs
+      - run: node --test preventivo-ok/backend-commerce/tests/live-lock.test.mjs

@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "product": "PREVENTIVO OK",
+  "environment": "live",
+  "sales_allowed": false,
+  "legal_review_reference": null,
+  "tax_registration_reference": null,
+  "security_review_reference": null,
+  "catalog_review_reference": null,
+  "commercial_approval_reference": null
+}

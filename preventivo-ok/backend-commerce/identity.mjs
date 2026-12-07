@@ -37,3 +37,19 @@ export class Identity{
  auth(session,now=Date.now()){this.sweep(now);must(validToken(session),"Authentication required");const s=this.sessions.get(this.hash("session",session));must(s,"Authentication required");return {...s.auth}}
  logout(session){if(validToken(session))this.sessions.delete(this.hash("session",session))}
 }
+
+export function brevoLive({apiKey,sender,enabled=false,fetchImpl=fetch}){
+ must(typeof apiKey==="string"&&apiKey.length>16,"Brevo API key required");
+ const from=emailValue(sender);
+ return async(email,code)=>{
+  must(enabled===true,"Email dispatch locked");
+  email=emailValue(email);must(/^\d{6}$/.test(code),"Invalid code");
+  const res=await fetchImpl("https://api.brevo.com/v3/smtp/email",{method:"POST",headers:{"api-key":apiKey,"content-type":"application/json",accept:"application/json"},redirect:"error",signal:AbortSignal.timeout(10000),body:JSON.stringify({sender:{email:from,name:"MYTICS Solution"},to:[{email}],subject:"PREVENTIVO OK - codice di verifica",textContent:"Codice di verifica: "+code+"\nScade tra 10 minuti. Non condividere il codice. Nessun pagamento effettuato."})});
+  must(res.ok,"Email delivery unavailable");const data=await res.json();must(typeof data.messageId==="string","Invalid email response");
+ };
+}
+export async function checkBrevo({apiKey,sender,fetchImpl=fetch}){
+ must(typeof apiKey==="string"&&apiKey.length>16,"Brevo API key required");const from=emailValue(sender);
+ const r=await fetchImpl("https://api.brevo.com/v3/senders",{headers:{"api-key":apiKey,accept:"application/json"},redirect:"error",signal:AbortSignal.timeout(10000)});
+ must(r.ok,"Brevo sender lookup failed");const j=await r.json();must(Array.isArray(j.senders)&&j.senders.some(s=>s.active===true&&emailValue(s.email)===from),"Configured sender not active");return true;
+}

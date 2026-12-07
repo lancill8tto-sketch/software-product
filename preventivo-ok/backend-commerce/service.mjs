@@ -28,6 +28,7 @@ export function receiptOk(a,auth,now){
 export class Commerce{
  constructor({config,ledger,provider,render,getAnalysis,webhookSecret}){configCheck(config);Object.assign(this,{config,ledger,provider,render,getAnalysis,webhookSecret})}
  async checkout(analysisId,auth,now=Date.now()){
+  must(this.config.checkout_enabled===true&&(this.config.mode!=="live"||this.config.release_approved===true),"Sales locked");
   must(auth?.verified===true&&typeof auth.ownerId==="string"&&auth.ownerId&&/^[a-f0-9]{64}$/.test(auth.contactHash),"Verified owner required");
   const a=await this.getAnalysis(analysisId,auth,now);must(a?.id===analysisId&&a.ownerId===auth.ownerId&&a.contactHash===auth.contactHash&&a.confirmed===true,"Analysis not confirmed");
   must(receiptOk(a,auth,now),"Source acknowledgement required");
@@ -56,6 +57,7 @@ export class Commerce{
   return null;
  }
  async ensurePaid(id,auth,now){
+  must(this.config.delivery_enabled===true&&(this.config.mode!=="live"||this.config.release_approved===true),"Delivery locked");
   const o=this.ledger.read(id);must(auth?.verified===true&&o?.state==="paid"&&o.ownerId===auth.ownerId&&o.contactHash===auth.contactHash&&now<=o.deliveryUntil,"Delivery forbidden");
   reconcileCompleted(await this.provider.transaction(o.transactionId),o);
   must(!(await this.provider.adjustments(o.transactionId)).some(a=>revokedAdjustment(a,o.transactionId)),"Payment under dispute or refund");
