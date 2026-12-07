@@ -14,7 +14,7 @@ try {
     $stage = 'Dipendenze esistenti'
     if (!(Test-Path -LiteralPath 'node_modules\playwright\package.json')) { npm.cmd install --no-audit --no-fund; if ($LASTEXITCODE -ne 0) { throw 'Installazione dipendenze fallita' } }
     $stage = 'Microsoft Edge'
-    node.exe --input-type=module -e 'import { chromium } from "playwright"; const b=await chromium.launch({channel:"msedge",headless:true,chromiumSandbox:true,timeout:30000}); try {const p=await b.newPage(); await p.setContent("<h1>PREVENTIVO OK</h1>"); const pdf=await p.pdf(); if(pdf.subarray(0,5).toString()!=="%PDF-")throw Error("PDF"); console.log("PASS - EDGE PDF");} finally {await b.close()}'
+    'import { chromium } from "playwright"; const b=await chromium.launch({channel:"msedge",headless:true,chromiumSandbox:true,timeout:30000}); try {const p=await b.newPage(); await p.setContent("<h1>PREVENTIVO OK</h1>"); const pdf=await p.pdf(); if(pdf.subarray(0,5).toString()!=="%PDF-")throw Error("PDF"); console.log("PASS - EDGE PDF");} finally {await b.close()}' | node.exe --input-type=module -
     if ($LASTEXITCODE -ne 0) { throw 'Edge non disponibile o generazione PDF non riuscita' }
     $stage = 'Credenziali DPAPI'
     $c = Get-Content -LiteralPath "$d\PADDLE_CONFIG.json" -Raw | ConvertFrom-Json
