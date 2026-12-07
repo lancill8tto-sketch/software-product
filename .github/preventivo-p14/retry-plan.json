@@ -1,0 +1,188 @@
+{
+  "schema": 1,
+  "previous_run": 47869435152,
+  "previous_report_artifact": 16082796245,
+  "previous_source_artifact": 16082044038,
+  "already_acquired": [
+    "sicilia",
+    "emilia-romagna",
+    "liguria",
+    "lombardia",
+    "marche",
+    "puglia",
+    "sardegna",
+    "toscana"
+  ],
+  "territories": [
+    {
+      "id": "bolzano",
+      "source": "https://oeffentliche-vertraege.provinz.bz.it/it/sistema-informativo-contratti-pubblici/prezzario-provinciale-2026",
+      "files": [
+        [
+          "https://assets-eu-01.kc-usercontent.com/e9919b4d-1ae9-0168-4763-5ecd5c8178f0/971525b5-3075-4735-875d-e7a288e92ebb/Prezzario-Voci-Richtpreisverzeichnis-Positionen-2026.xlsx",
+          "xlsx",
+          "Voci 2026 DGP 511"
+        ]
+      ]
+    },
+    {
+      "id": "calabria",
+      "source": "https://www.regione.calabria.it/infrastrutture-difesa-del-suolo-e-mobilita/prezzario-regionale-oo-pp/",
+      "files": [
+        [
+          "https://www.regione.calabria.it/wp-content/uploads/2025/06/DGR-219_21-05-2025-Allegato-3-Articoli.pdf",
+          "pdf",
+          "Articoli 2025; vigenza 2026 da verificare"
+        ]
+      ],
+      "historical": true
+    },
+    {
+      "id": "lazio",
+      "source": "https://www.regione.lazio.it/cittadini/lavori-pubblici-infrastrutture/tariffa-prezzi-lavori-pubblici",
+      "files": [
+        [
+          "https://www.regione.lazio.it/sites/default/files/2023-05/Tariffa_2023_formato_open_DATA%20%281%29.zip",
+          "zip",
+          "Tariffa 2023; vigenza 2026 da verificare"
+        ]
+      ],
+      "historical": true
+    },
+    {
+      "id": "umbria",
+      "source": "https://www.regione.umbria.it/-/prezzario-2019",
+      "files": [
+        [
+          "https://www.regione.umbria.it/documents/18/2335454/Elenco+regionale+dei+prezzi+2025+-+Capitoli+da+1+a+13+-+Refusi+stampa.xlsx/307f8e29-7387-43c2-87ba-cc60cb1073ce",
+          "xlsx",
+          "Capitoli 1-13 refusi corretti"
+        ],
+        [
+          "https://www.regione.umbria.it/documents/18/2335454/Elenco+regionale+dei+prezzi+2025+-+Capitoli+da+14+a+21+-+Refusi+stampa.xlsx/fbfa8982-e216-4aba-aa6c-bd4694765851",
+          "xlsx",
+          "Capitoli 14-21 refusi corretti"
+        ],
+        [
+          "https://www.regione.umbria.it/documents/18/2335454/Elenco+regionale+dei+prezzi+2025+-+Costi+della+sicurezza.xlsx/204e2971-9b19-4095-9849-67d0ec3319ce",
+          "xlsx",
+          "Costi sicurezza"
+        ]
+      ]
+    },
+    {
+      "id": "valle-daosta",
+      "source": "https://www.regione.vda.it/operepubbliche/prezziario/elenco_prezzi_2026_i.aspx",
+      "files": [
+        [
+          "https://www.regione.vda.it/allegato.aspx?pk=126853",
+          "auto",
+          "Allegato prezzi 2026 1"
+        ],
+        [
+          "https://www.regione.vda.it/allegato.aspx?pk=126854",
+          "auto",
+          "Allegato prezzi 2026 2"
+        ],
+        [
+          "https://www.regione.vda.it/allegato.aspx?pk=126855",
+          "auto",
+          "Allegato prezzi 2026 3"
+        ],
+        [
+          "https://www.regione.vda.it/allegato.aspx?pk=126856",
+          "auto",
+          "Allegato prezzi 2026 4"
+        ],
+        [
+          "https://www.regione.vda.it/allegato.aspx?pk=126857",
+          "auto",
+          "Allegato prezzi 2026 5"
+        ],
+        [
+          "https://www.regione.vda.it/allegato.aspx?pk=126858",
+          "auto",
+          "Allegato prezzi 2026 6"
+        ],
+        [
+          "https://www.regione.vda.it/allegato.aspx?pk=133710",
+          "auto",
+          "Errata corrige"
+        ]
+      ]
+    },
+    {
+      "id": "veneto",
+      "source": "https://www.regione.veneto.it/web/lavori-pubblici/prezzario-regionale",
+      "files": [
+        [
+          "https://sharing.regione.veneto.it/index.php/s/GtpzgicsGrM6YtT/download",
+          "ods",
+          "ODS elenco prezzi 2026; endpoint download standard da verificare"
+        ]
+      ]
+    },
+    {
+      "id": "friuli-venezia-giulia",
+      "source": "https://www.regione.fvg.it/rafvg/cms/RAFVG/infrastrutture-lavori-pubblici/lavori-pubblici/FOGLIA7/",
+      "files": [
+        [
+          "https://www.regione.fvg.it/rafvg/cms/RAFVG/infrastrutture-lavori-pubblici/lavori-pubblici/FOGLIA7/allegati/20260630_Prezzario_FVG_2026.1_descrizioni_brevi.xlsx",
+          "xlsx",
+          "2026.1 descrizioni brevi"
+        ]
+      ],
+      "fallback": [
+        [
+          "https://bur.regione.fvg.it/newbur/downloadPDF?doc=0&name=2026%2F06%2F03%2F26_SO13_1_DGR_728_2_ALL1.pdf",
+          "pdf",
+          "Allegato DGR 728 edizione iniziale, non sostituisce revisione 2026.1"
+        ]
+      ]
+    },
+    {
+      "id": "molise",
+      "source": "https://cloud.urbi.it/urbi/progs/urp/ur2DE001.sto?DB_NAME=l1200158&IdDelibere=142312&StwEvent=101",
+      "files": [
+        [
+          "https://cloud.urbi.it/urbi/progs/urp/fecore02.sto?DOCORE_testata=51191814&DOCORE_versione=1&FNSTR=UWXWMEYN_J___DCLNSXBYE_SWLNFTGAEFWG_KVOMFSHU_AFRDLRCEMXNBC_VFPBVLOFVE_RSYYZJAWL_HBSKOE_2026.ZQZ.P7C&DB_NAME=l1200158&ContestoChk=DE&P7M=S",
+          "auto",
+          "Allegato della delibera; contenuto da identificare"
+        ]
+      ],
+      "unverified_scope": true
+    },
+    {
+      "id": "abruzzo",
+      "source": "https://www.regione.abruzzo.it/argomenti/lavori-pubblici/prezzario-regionale/prezzario-regionale-vigente",
+      "pages": [
+        "https://www.regione.abruzzo.it/content/nuovo-prezzario-regionale",
+        "https://folder.regione.abruzzo.it/ceremoco/prezzario-regionale/prezzario-regionale-vigente"
+      ],
+      "files": []
+    },
+    {
+      "id": "basilicata",
+      "source": "https://www.regione.basilicata.it/?temi-im=ufficio-edilizia-pubblica-sociale-e-opere-pubbliche%2Fprezzario-regionale-2026",
+      "files": []
+    },
+    {
+      "id": "campania",
+      "source": "https://prezzario.regione.campania.it/2026/prezzario/A04?deviationRangeFromModel=2025",
+      "files": []
+    },
+    {
+      "id": "piemonte",
+      "source": "https://prezzario.regione.piemonte.it/2026",
+      "pages": [
+        "https://www.servizi.piemonte.it/srv/prezzario/index.shtml"
+      ],
+      "files": []
+    },
+    {
+      "id": "trento",
+      "source": "https://www.elencoprezzi2026.provincia.tn.it/",
+      "files": []
+    }
+  ]
+}

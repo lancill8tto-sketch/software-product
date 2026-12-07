@@ -1,0 +1,27 @@
+name: PREVENTIVO OK P14 — recupero mirato 13 territori
+on:
+  push:
+    branches: [dev/preventivo-ok-p02-p04]
+    paths: ['.github/preventivo-p14/**','.github/workflows/preventivo-p14-retry.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  retry-missing:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m py_compile .github/preventivo-p14/retry.py
+      - run: python3 .github/preventivo-p14/retry.py /tmp/p14-retry
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p14-retry-report
+          path: /tmp/p14-retry/report.json
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p14-retry-sources
+          path: /tmp/p14-retry/raw/
+          retention-days: 3
+          if-no-files-found: warn
