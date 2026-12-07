@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#06172c">
+<title>Pagamento sicuro – Team Organizer PRO | MYTICS Solution</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="canonical" href="https://myticssolution.com/checkout/">
+<style>
+:root{color-scheme:dark;--text:#f5faff;--muted:#b3c6d9;--cyan:#42dcff;--line:#1b4565}
+*{box-sizing:border-box}body{margin:0;min-width:320px;min-height:100vh;background:radial-gradient(ellipse at 70% 0%,#104c83,transparent 58%),linear-gradient(180deg,#071b35,#040e20);color:var(--text);font:16px/1.6 "Segoe UI",system-ui,sans-serif}
+main{width:min(720px,calc(100% - 32px));margin:6vh auto;padding:clamp(22px,5vw,46px);border:1px solid var(--line);border-radius:24px;background:#102747;box-shadow:0 20px 70px #0005}
+header{display:flex;align-items:center;gap:16px;border-bottom:1px solid var(--line);padding-bottom:18px}header img{width:72px;height:auto;object-fit:contain}header p{margin:0;color:var(--muted);font-size:14px}header strong{font-size:21px}
+h1{font-size:clamp(24px,5vw,34px);line-height:1.2;margin:26px 0 12px}p{margin:12px 0}#status{border:1px solid #33718f;border-radius:12px;padding:18px;background:#0c203e;min-height:80px;color:#e0f6ff}a{color:var(--cyan);text-underline-offset:3px}a:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}footer{margin-top:24px;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 20px}button{background:#0b4e76;color:#fff;border:1px solid var(--cyan);border-radius:10px;padding:10px 18px;font:inherit;cursor:pointer}button[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<header><img src="/mytics-logo.webp" alt="MYTICS Solution"><div><strong>MYTICS Solution</strong><p>Soft...ware for hard job</p></div></header>
+<h1 id="heading">Pagamento sicuro</h1>
+<p>Team Organizer PRO</p>
+<p id="intro">Il pagamento è gestito da Paddle. MYTICS Solution non raccoglie i dati della carta in questa pagina.</p>
+<div id="status" role="status" aria-live="polite">Verifica del collegamento…</div>
+<button id="retry" type="button" hidden>Ricarica pagina</button>
+<noscript>Per aprire il pagamento è necessario abilitare JavaScript.</noscript>
+<footer><a href="/team-organizer-pro/" id="back">Torna a Team Organizer PRO</a><a href="/team-organizer-pro/termini/" id="terms">Termini</a><a href="/team-organizer-pro/privacy/" id="privacy">Privacy</a><a href="/rimborsi/" id="refunds">Rimborsi</a></footer>
+</main>
+<script>
+"use strict";
+(() => {
+  const messages = {
+    it:["Pagamento sicuro","Il pagamento è gestito da Paddle. MYTICS Solution non raccoglie i dati della carta in questa pagina.","Apri il pagamento da Team Organizer PRO dopo la conferma del titolare. Nessun acquisto viene avviato da questa pagina senza un collegamento di transazione.","Apertura del pagamento…","Completa il pagamento nella finestra Paddle.","Paddle ha segnalato il completamento del checkout. Torna al programma: l’attivazione dipende dalla verifica del server.","Checkout chiuso. Puoi riaprire lo stesso collegamento, senza creare un nuovo ordine.","Impossibile aprire il checkout. Riprova con lo stesso collegamento o torna al programma.","Ricarica pagina","Torna a Team Organizer PRO","Termini","Privacy","Rimborsi"],
+    en:["Secure payment","Payment is handled by Paddle. MYTICS Solution does not collect card details on this page.","Open payment from Team Organizer PRO after owner confirmation. No purchase starts on this page without a transaction link.","Opening payment…","Complete payment in the Paddle window.","Paddle reported checkout completion. Return to the app: activation depends on server verification.","Checkout closed. Reopen the same link without creating a new order.","Unable to open checkout. Retry the same link or return to the app.","Reload page","Back to Team Organizer PRO","Terms","Privacy","Refunds"],
+    es:["Pago seguro","Paddle gestiona el pago. MYTICS Solution no recoge datos de tarjetas en esta página.","Abre el pago desde Team Organizer PRO tras la confirmación del titular. Sin enlace de transacción no se inicia ninguna compra.","Abriendo el pago…","Completa el pago en la ventana de Paddle.","Paddle ha indicado que el pago se ha completado. Vuelve al programa: la activación depende de la verificación del servidor.","Pago cerrado. Puedes reabrir el mismo enlace sin crear un pedido nuevo.","No se puede abrir el pago. Reintenta con el mismo enlace o vuelve al programa.","Recargar página","Volver a Team Organizer PRO","Términos","Privacidad","Reembolsos"],
+    fr:["Paiement sécurisé","Le paiement est géré par Paddle. MYTICS Solution ne collecte pas les données de carte sur cette page.","Ouvrez le paiement depuis Team Organizer PRO après confirmation du titulaire. Aucun achat ne démarre sans lien de transaction.","Ouverture du paiement…","Finalisez le paiement dans la fenêtre Paddle.","Paddle a signalé la fin du paiement. Revenez au logiciel : l’activation dépend de la vérification du serveur.","Paiement fermé. Rouvrez le même lien sans créer de nouvelle commande.","Impossible d’ouvrir le paiement. Réessayez le même lien ou revenez au logiciel.","Recharger la page","Retour à Team Organizer PRO","Conditions","Confidentialité","Remboursements"],
+    de:["Sichere Zahlung","Paddle wickelt die Zahlung ab. MYTICS Solution erfasst auf dieser Seite keine Kartendaten.","Öffnen Sie die Zahlung aus Team Organizer PRO nach der Bestätigung des Inhabers. Ohne Transaktionslink startet kein Kauf.","Zahlung wird geöffnet…","Schließen Sie die Zahlung im Paddle-Fenster ab.","Paddle meldet den Abschluss des Checkouts. Kehren Sie zur App zurück: Die Aktivierung hängt von der Serverprüfung ab.","Checkout geschlossen. Öffnen Sie denselben Link erneut, ohne eine neue Bestellung zu erstellen.","Checkout konnte nicht geöffnet werden. Versuchen Sie denselben Link erneut oder kehren Sie zur App zurück.","Seite neu laden","Zurück zu Team Organizer PRO","Bedingungen","Datenschutz","Erstattungen"]
+  };
+  const locale = (navigator.language || "it").slice(0,2).toLowerCase();
+  const lang = Object.hasOwn(messages, locale) ? locale : "en";
+  const t = messages[lang];
+  document.documentElement.lang = lang;
+  document.title = t[0] + " – Team Organizer PRO | MYTICS Solution";
+  const set = (id, value) => document.getElementById(id).textContent = value;
+  set("heading",t[0]);set("intro",t[1]);set("retry",t[8]);set("back",t[9]);set("terms",t[10]);set("privacy",t[11]);set("refunds",t[12]);
+  const button = document.getElementById("retry");
+  button.addEventListener("click", () => location.reload());
+  const query = new URLSearchParams(location.search);
+  const transactions = query.getAll("_ptxn");
+  // Only accept the existing transaction supplied in a Paddle payment link.
+  // Never create a cart or choose a price on this page.
+  if (transactions.length !== 1 || !/^txn_[a-z0-9]{26}$/.test(transactions[0])) {
+    set("status",t[2]);return;
+  }
+  set("status",t[3]);
+  let completed = false;
+  const fail = () => { if (!completed) { set("status",t[7]);button.hidden=false; } };
+  const script = document.createElement("script");
+  script.src = "https://cdn.paddle.com/paddle/v2/paddle.js";
+  script.async = true;
+  script.onerror = fail;
+  script.onload = () => {
+    try {
+      Paddle.Initialize({
+        token: "live_55f059bf7e820826ec31d3e3038",
+        checkout:{settings:{displayMode:"overlay",theme:"light",locale:lang,allowLogout:false}},
+        eventCallback: event => {
+          if (!event || completed) return;
+          switch(event.name) {
+            case "checkout.loaded":set("status",t[4]);button.hidden=true;break;
+            case "checkout.completed":completed=true;set("status",t[5]);button.hidden=true;break;
+            case "checkout.closed":set("status",t[6]);button.hidden=false;break;
+            case "checkout.error":fail();break;
+          }
+        }
+      });
+      // Paddle.js automatically opens the _ptxn transaction from the URL.
+    } catch (_) { fail(); }
+  };
+  document.head.appendChild(script);
+})();
+</script>
+</body>
+</html>
