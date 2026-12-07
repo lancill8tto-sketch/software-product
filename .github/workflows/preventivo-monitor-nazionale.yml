@@ -62,7 +62,8 @@ jobs:
         run: cat /tmp/po-monitor/report.md >> "$GITHUB_STEP_SUMMARY"
       - name: Already complete
         if: steps.cycle.outputs.performed == 'false'
-        run: echo "Ciclo già concluso: nessuna richiesta ai portali." >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          echo "Ciclo già concluso: nessuna richiesta ai portali." >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: steps.cycle.outputs.performed == 'true'
         with:
@@ -72,7 +73,8 @@ jobs:
           if-no-files-found: error
       - name: Retry scheduled
         if: steps.cycle.outputs.retry_pending == 'true'
-        run: echo "::warning::Copertura incompleta; recupero mirato al prossimo intervallo programmato."
+        run: |
+          echo "::warning::Copertura incompleta; recupero mirato al prossimo intervallo programmato."
       - name: Final review gate
         if: steps.cycle.outputs.final_review == 'true'
         run: |
