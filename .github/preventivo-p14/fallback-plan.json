@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "as_of": "2026-12-07",
+  "previous_runs": [
+    47869435152,
+    47872534449
+  ],
+  "territories": [
+    {
+      "id": "abruzzo",
+      "kind": "mirror",
+      "files": [
+        [
+          "https://www.edilizia.com/wp-content/uploads/2026/10/Prezzario-Abruzzo-2026-06-file-editabili-prezzario-regionale-aggiornamento-2026.zip",
+          "zip",
+          "Copia file editabili Abruzzo 2026",
+          "https://www.edilizia.com/prezzari-opere-edili/prezzario-regione-abruzzo/"
+        ]
+      ]
+    },
+    {
+      "id": "basilicata",
+      "kind": "converted",
+      "files": [
+        [
+          "https://leeno.org/wp-content/uploads/filebase/LeenO/public/listini/Basilicata/INFRA_Prezzario_Regionale_Basilicata_2026-nuovo.xml_.ods",
+          "ods",
+          "Conversione del nuovo XML; DGR 494 da riconciliare",
+          "https://leeno.org/prezziari/download-prezziari/"
+        ]
+      ]
+    },
+    {
+      "id": "campania",
+      "kind": "converted",
+      "files": [
+        [
+          "https://leeno.org/wp-content/uploads/filebase/LeenO/public/listini/Campania/Elenco_prezzi_Ambito_Regionale_CAMPANIA_2026.ods",
+          "ods",
+          "Conversione elenco 2026",
+          "https://leeno.org/prezzario-regione-campania-2026/"
+        ]
+      ]
+    },
+    {
+      "id": "friuli-venezia-giulia",
+      "kind": "converted",
+      "files": [
+        [
+          "https://leeno.org/wp-content/uploads/filebase/LeenO/public/listini/Friuli-Venezia%20Giulia/Prezzario_FVG_2026_1_SA.ods",
+          "ods",
+          "Conversione FVG 2026/1",
+          "https://leeno.org/prezzario-regione-autonoma-friuli-venezia-giulia-edizione-2026-1/"
+        ]
+      ]
+    },
+    {
+      "id": "piemonte",
+      "kind": "converted",
+      "files": [
+        [
+          "https://leeno.org/wp-content/uploads/filebase/LeenO/public/listini/Piemonte/Elenco_prezzi_Piemonte_2026.ods",
+          "ods",
+          "Conversione 2026, rettifica da verificare",
+          "https://leeno.org/prezziari/download-prezziari/"
+        ],
+        [
+          "https://www.regione.piemonte.it/governo/bollettino/abbonati/2026/29/attach/dda1800001433_10500.pdf",
+          "pdf",
+          "Atto di rettifica, non catalogo",
+          "https://www.regione.piemonte.it/web/temi/protezione-civile-difesa-suolo-opere-pubbliche/opere-pubbliche/prezzario-regione-piemonte-2026"
+        ]
+      ]
+    },
+    {
+      "id": "trento",
+      "kind": "mirror",
+      "files": [
+        [
+          "https://www.edilizia.com/wp-content/uploads/2026/11/prezzario-2026-trento-voci-excel-2cddea7da4b9.xlsx",
+          "xlsx",
+          "Copia elenco Excel 2026",
+          "https://www.edilizia.com/prezzari-opere-edili/prezzario-trentino-alto-adige/"
+        ]
+      ]
+    },
+    {
+      "id": "calabria",
+      "kind": "evidence_only",
+      "files": [
+        [
+          "https://burc.regione.calabria.it/visualizzatore-ws/download?attachedID=574844&documentiID=489820",
+          "pdf",
+          "DGR 347 25/06/2026 proroga 2025; ricerca atti successivi ancora necessaria",
+          "https://www.regione.calabria.it/infrastrutture-difesa-del-suolo-e-mobilita/prezzario-regionale-oo-pp/"
+        ]
+      ]
+    },
+    {
+      "id": "lazio",
+      "kind": "evidence_only",
+      "files": [
+        [
+          "https://www.regione.lazio.it/sites/default/files/documentazione/2024/LAP-DGR-503-04-07-2024.pdf",
+          "pdf",
+          "Proroga solo al 31/12/2024, NON prova di vigenza 2026",
+          "https://www.regione.lazio.it/cittadini/lavori-pubblici-infrastrutture/tariffa-prezzi-lavori-pubblici"
+        ]
+      ]
+    },
+    {
+      "id": "molise",
+      "kind": "discovery_only",
+      "files": [],
+      "source": "https://www.blumatica.it/download-prezzari/regioni-e-camere-di-commercio/molise/",
+      "note": "Edizione 2026 con refusi 20/05/2026; non scaricare eseguibili o aggirare login. Allegato PDF già acquisito nel run 47872534449 da identificare. Verificare allegato B."
+    }
+  ]
+}

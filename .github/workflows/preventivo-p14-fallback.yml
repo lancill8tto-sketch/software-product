@@ -1,0 +1,23 @@
+name: PREVENTIVO OK P14 — copie alternative e atti
+on:
+  push:
+    branches: [dev/preventivo-ok-p02-p04]
+    paths: ['.github/preventivo-p14/fallback.py','.github/preventivo-p14/fallback-plan.json','.github/workflows/preventivo-p14-fallback.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m py_compile .github/preventivo-p14/fallback.py
+      - run: python3 .github/preventivo-p14/fallback.py /tmp/p14-fallback
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p14-fallback-report
+          path: /tmp/p14-fallback/report.json
+          retention-days: 30
+      # Copies from third-party portals require reuse review: do not republish their bytes
+      # as a public repository artifact. Preserve hashes and metadata only for now.
