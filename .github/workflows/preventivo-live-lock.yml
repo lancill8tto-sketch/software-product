@@ -1,8 +1,5 @@
 name: PREVENTIVO OK - LIVE configuration lock
 on:
-  push:
-    branches: [feat/preventivo-ok-p02-integrated]
-    paths: ['preventivo-ok/backend-commerce/**','.github/workflows/preventivo-live-lock.yml']
   workflow_dispatch:
 permissions:
   contents: read

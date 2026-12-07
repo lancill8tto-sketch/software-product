@@ -59,7 +59,10 @@ export async function start(e=process.env){
  // LIVE credentials are checked by GET only before any listener starts.
  const send=brevoLive(s.brevo),provider=liveAdapter(s.config,{apiKey:s.apiKey,checkoutOrigin:s.origin});
  await provider.preflight();await checkBrevo(s.brevo);
- const {chromium}=await import("playwright");const browser=await chromium.launch();
+ const {chromium}=await import("playwright");
+ const browserEnv=Object.fromEntries(Object.entries(process.env).filter(([k])=>!k.startsWith("PO_")));
+ // Reuse the installed, automatically updated Microsoft Edge on Windows; no browser download.
+ const browser=await chromium.launch({...(process.platform==="win32"?{channel:"msedge",chromiumSandbox:true}:{}),env:browserEnv,headless:true,timeout:30000});
  let runtime;try{
  runtime=await compose({...s,dbPath:resolve(dir,"live-orders.db"),send,provider,loadCatalog:(id,now)=>trustedCatalog(resolve(dir,"catalogs"),id,now),render:m=>renderPdf(browser,m)});
  runtime.cleanup();const timer=setInterval(()=>{try{runtime.cleanup()}catch{console.error("Commercial cleanup failed")}},60000);timer.unref();
