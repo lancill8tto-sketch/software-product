@@ -28,6 +28,7 @@ jobs:
           for i in $(seq 1 30); do if curl -fsS http://127.0.0.1:4173/ >/dev/null; then break; fi; sleep 1; done
           npm run smoke
   acquire-sicilia:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     defaults:
@@ -65,21 +66,11 @@ jobs:
           retention-days: 7
   national-inventory:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 3
     defaults:
       run:
         working-directory: preventivo-ok/laboratorio
     steps:
       - uses: actions/checkout@v4
-      - name: Read last national monitor result, no new regional requests
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          mkdir -p /tmp/po-national
-          gh run download 47853281196 --repo "$GITHUB_REPOSITORY" --name preventivo-monitor-report --dir /tmp/po-national
-          python tools/national_inventory.py /tmp/po-national/report.json /tmp/po-national/inventory.json
-      - uses: actions/upload-artifact@v4
-        with:
-          name: national-price-file-inventory
-          path: /tmp/po-national/inventory.json
-          retention-days: 30
+      - name: Validate recovered national reference snapshot without downloading artifacts
+        run: python tools/validate_snapshot.py
