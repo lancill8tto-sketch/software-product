@@ -1,0 +1,19 @@
+name: PREVENTIVO OK - P06C recovery and product isolation
+on:
+  push:
+    branches: [feat/preventivo-ok-p02-integrated]
+    paths: ['preventivo-ok/backend-commerce/ledger.mjs','preventivo-ok/backend-commerce/service.mjs','preventivo-ok/backend-commerce/tests/recovery.test.mjs','.github/workflows/preventivo-p06c.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check preventivo-ok/backend-commerce/http.mjs && node --check preventivo-ok/backend-commerce/live-ui/ui.js && node --check preventivo-ok/service-connection.mjs
+      - run: node --test preventivo-ok/backend-commerce/tests/recovery.test.mjs

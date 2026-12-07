@@ -1,5 +1,5 @@
 import {randomUUID} from "node:crypto";
-import {configCheck,verifySignature,reconcileCompleted,revokedAdjustment} from "./paddle.mjs";
+import {configCheck,verifySignature,reconcileCompleted,revokedAdjustment,validTransaction} from "./paddle.mjs";
 import {sha} from "./ledger.mjs";
 import {legalOffer,acceptLegal} from "./legal.mjs";
 import {createInternalReport} from "../demo/reporting/model.mjs";
@@ -26,6 +26,11 @@ export function receiptOk(a,auth,now){
 }
 // Dependency boundary: getAnalysis and auth are trusted private server functions, never request JSON.
 // No HTTP endpoint or public checkout is installed by this module.
+// Ignore only positively identified unrelated transactions. Ambiguous or orphaned PREVENTIVO OK orders fail closed.
+export function unrelatedTransaction(tx,config){
+ const items=tx?.items;
+ return validTransaction(tx?.id)&&!tx.custom_data?.po_order&&Array.isArray(items)&&items.length>0&&items.every(i=>typeof i?.price?.id==="string"&&typeof i?.price?.product_id==="string"&&i.price.id!==config.price_id&&i.price.product_id!==config.product_id);
+}
 export class Commerce{
  constructor({config,ledger,provider,render,getAnalysis,webhookSecret,legalBundle=null}){configCheck(config);Object.assign(this,{config,ledger,provider,render,getAnalysis,webhookSecret,legalBundle})}
  async checkout(analysisId,auth,now=Date.now(),legalAcceptance=null){
@@ -45,7 +50,7 @@ export class Commerce{
  async webhook(raw,header,now=Date.now()){
   const e=verifySignature(raw,header,this.webhookSecret,now);
   if(e.event_type==="transaction.completed"){
-   const txId=e.data?.id,o=this.ledger.byTx(txId);must(o,"Unknown transaction");
+   const txId=e.data?.id;must(validTransaction(txId),"Invalid transaction");const o=this.ledger.byTx(txId);if(!o){const other=await this.provider.transaction(txId);must(other?.id===txId&&unrelatedTransaction(other,this.config),"Unknown or orphaned PREVENTIVO OK transaction");return null}
    const tx=await this.provider.transaction(txId);reconcileCompleted(tx,o);
    const adjustments=await this.provider.adjustments(txId);
    if(adjustments.some(a=>revokedAdjustment(a,txId)))return this.ledger.event(o.id,e.event_id,"revoke",now);
@@ -53,17 +58,17 @@ export class Commerce{
   }
   if(["adjustment.created","adjustment.updated"].includes(e.event_type)){
    const a=await this.provider.adjustment(e.data?.id);must(a.id===e.data.id&&a.transaction_id===e.data.transaction_id,"Adjustment mismatch");
-   const o=this.ledger.byTx(a.transaction_id);must(o,"Unknown transaction");
+   must(validTransaction(a.transaction_id),"Invalid transaction");const o=this.ledger.byTx(a.transaction_id);if(!o){const other=await this.provider.transaction(a.transaction_id);must(other?.id===a.transaction_id&&unrelatedTransaction(other,this.config),"Unknown or orphaned PREVENTIVO OK transaction");return null}
    return this.ledger.event(o.id,e.event_id,revokedAdjustment(a,o.transactionId)?"revoke":"ignore",now);
   }
   return null;
  }
  async ensurePaid(id,auth,now){
   must(this.config.delivery_enabled===true&&(this.config.mode!=="live"||this.config.release_approved===true),"Delivery locked");
-  const o=this.ledger.read(id);must(auth?.verified===true&&o?.state==="paid"&&o.ownerId===auth.ownerId&&o.contactHash===auth.contactHash&&now<=o.deliveryUntil,"Delivery forbidden");
+  const o=this.ledger.read(id);must(auth?.verified===true&&["paid","delivered"].includes(o?.state)&&o.ownerId===auth.ownerId&&o.contactHash===auth.contactHash&&now<=o.deliveryUntil,"Delivery forbidden");
   reconcileCompleted(await this.provider.transaction(o.transactionId),o);
   must(!(await this.provider.adjustments(o.transactionId)).some(a=>revokedAdjustment(a,o.transactionId)),"Payment under dispute or refund");
  }
- async issue(id,auth,now=Date.now()){await this.ensurePaid(id,auth,now);return this.ledger.issue(id,auth,now)}
+ async issue(id,auth,now=Date.now(),recover=false){await this.ensurePaid(id,auth,now);return this.ledger.issue(id,auth,now,recover)}
  async redeem(id,auth,t,now=Date.now()){await this.ensurePaid(id,auth,now);return this.ledger.redeem(id,auth,t,now)}
 }

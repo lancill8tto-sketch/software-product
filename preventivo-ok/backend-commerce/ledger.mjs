@@ -9,6 +9,7 @@ export class Ledger{
   must(Buffer.isBuffer(key)&&key.length===32,"32-byte encryption key required");this.key=key;
   this.db=new DatabaseSync(path);this.db.exec("PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000; PRAGMA secure_delete=ON;");
   this.db.exec("CREATE TABLE IF NOT EXISTS orders(id TEXT PRIMARY KEY, tx TEXT UNIQUE, analysis TEXT UNIQUE NOT NULL, owner TEXT NOT NULL, contact TEXT NOT NULL, state TEXT NOT NULL, data TEXT NOT NULL, pdf BLOB, iv BLOB, tag BLOB, token_hash TEXT, token_exp INTEGER, expires INTEGER NOT NULL); CREATE TABLE IF NOT EXISTS events(id TEXT PRIMARY KEY, order_id TEXT NOT NULL REFERENCES orders(id));");
+  if(!this.db.prepare("PRAGMA table_info(orders)").all().some(c=>c.name==="download_issues"))this.db.exec("ALTER TABLE orders ADD COLUMN download_issues INTEGER NOT NULL DEFAULT 0");
  }
  atomic(fn){this.db.exec("BEGIN IMMEDIATE");try{const r=fn();this.db.exec("COMMIT");return r}catch(e){this.db.exec("ROLLBACK");throw e}}
  read(id){const r=this.db.prepare("SELECT * FROM orders WHERE id=?").get(id);return r?{...JSON.parse(r.data),transactionId:r.tx,state:r.state,expiresAt:r.expires,ownerId:r.owner,contactHash:r.contact}:null}
@@ -31,15 +32,15 @@ export class Ledger{
    return this.read(id);
   });
  }
- issue(id,auth,now){
-  return this.atomic(()=>{const o=this.read(id);must(o?.state==="paid"&&o.ownerId===auth.ownerId&&o.contactHash===auth.contactHash&&now<=o.deliveryUntil,"Delivery forbidden");
-   const t=token(),r=this.db.prepare("UPDATE orders SET token_hash=?,token_exp=? WHERE id=? AND (token_hash IS NULL OR token_exp<?)").run(sha(t),now+15*60000,id,now);must(r.changes===1,"Active token already issued");return t});
+ issue(id,auth,now,recover=false){
+  return this.atomic(()=>{const o=this.read(id);must(["paid","delivered"].includes(o?.state)&&o.ownerId===auth.ownerId&&o.contactHash===auth.contactHash&&now<=o.deliveryUntil,"Delivery forbidden");
+   const t=token(),r=this.db.prepare("UPDATE orders SET token_hash=?,token_exp=?,download_issues=download_issues+1 WHERE id=? AND pdf IS NOT NULL AND download_issues<5 AND (token_hash IS NULL OR token_exp<=? OR ?=1)").run(sha(t),Math.min(now+15*60000,o.deliveryUntil),id,now,recover===true?1:0);must(r.changes===1,"Download unavailable or active token already issued");return t});
  }
  redeem(id,auth,t,now){
   return this.atomic(()=>{const o=this.read(id),r=this.db.prepare("SELECT pdf,iv,tag,token_hash,token_exp FROM orders WHERE id=?").get(id);
-   must(o?.state==="paid"&&o.ownerId===auth.ownerId&&o.contactHash===auth.contactHash&&now<=o.deliveryUntil&&typeof t==="string"&&/^[A-Za-z0-9_-]{43}$/.test(t)&&r.token_exp>=now&&eq(r.token_hash,sha(t)),"Download unavailable");
+   must(o?.state==="paid"&&o.ownerId===auth.ownerId&&o.contactHash===auth.contactHash&&now<=o.deliveryUntil&&typeof t==="string"&&/^[A-Za-z0-9_-]{43}$/.test(t)&&r?.pdf&&r.token_exp>now&&eq(r.token_hash,sha(t)),"Download unavailable");
    const d=createDecipheriv("aes-256-gcm",this.key,r.iv);d.setAAD(Buffer.from(id+":"+o.reportHash));d.setAuthTag(r.tag);const pdf=Buffer.concat([d.update(r.pdf),d.final()]);must(sha(pdf)===o.reportHash,"Report integrity mismatch");
-   this.db.prepare("UPDATE orders SET state='delivered',token_hash=NULL,token_exp=NULL,pdf=NULL,iv=NULL,tag=NULL WHERE id=?").run(id);return pdf});
+   this.db.prepare("UPDATE orders SET state='delivered',token_hash=NULL,token_exp=NULL WHERE id=?").run(id);return pdf});
  }
  purgeExpired(now){const n=this.db.prepare("UPDATE orders SET pdf=NULL,iv=NULL,tag=NULL,token_hash=NULL,token_exp=NULL WHERE pdf IS NOT NULL AND json_extract(data,'$.deliveryUntil')<=?").run(now).changes;if(n)this.db.exec('PRAGMA wal_checkpoint(TRUNCATE)');return n}
  close(){this.db.close()}

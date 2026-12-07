@@ -1,8 +1,5 @@
 name: PREVENTIVO OK - P06B legal acceptance
 on:
-  push:
-    branches: [feat/preventivo-ok-p02-integrated]
-    paths: ['preventivo-ok/backend-commerce/legal.mjs','preventivo-ok/backend-commerce/tests/legal.test.mjs','.github/workflows/preventivo-p06b.yml']
   workflow_dispatch:
 permissions:
   contents: read
