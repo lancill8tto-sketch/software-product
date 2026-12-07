@@ -18,3 +18,6 @@
 5. Test end-to-end con dati inventati, revisione sicurezza e legale, approvazione esplicita prima di live. Il modello non è un ledger durevole e non offre protezione lato client.
 
 I test usano un importo arbitrario soltanto come fixture: non costituisce prezzo commerciale.
+
+## P14 pre-payment source notice
+Source policy requires current monitoring, explicit rights/scope/technical review, valid catalog rows and edition. Alternative_eligible requires a server-recorded acknowledgement bound to owner, report hash, catalog identity/hash, notice version and exact text, timestamp. Receipt expires after 30 minutes (laboratory policy). Official source removes notice. Model only: production adapter must derive catalog, report and receipt from durable server state, recheck at checkout creation, never accept browser assertions or direct client-supplied receipt. No real payment enabled.

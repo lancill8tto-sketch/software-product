@@ -8,7 +8,8 @@
   "currency": "EUR",
   "price_id": null,
   "amount_cents": null,
-  "require_complete_verified_analysis": true,
   "retention_policy": null,
-  "contact_verification_required": true
+  "contact_verification_required": true,
+  "require_complete_eligible_analysis": true,
+  "alternative_source_acknowledgement_required": true
 }

@@ -1,4 +1,5 @@
 import {usable,lookup,localDate} from "./core.mjs";
+import {sourcePolicy} from "./source-policy.mjs";
 // Strict Italian decimal input: no grouping separators, no silent OCR corrections.
 // All arithmetic uses integer quantities with fixed decimal scale and BigInt.
 function decimal(value,scale,label){
@@ -35,13 +36,13 @@ export function checkQuote(lines,declaredTotal){
  return {lines:checked,net,vat,total,tax,declared,totalDelta:declared===null?null:declared-total};
 }
 export function compareLine(line,catalog,territory,date=localDate()){
- if(!usable(catalog,date))return {status:"blocked",reason:"Catalogo non approvato o non vigente"};
+ const p=sourcePolicy(catalog,territory,date);if(!p.allowed)return {status:"blocked",reason:"Catalogo non approvato o non vigente"};
  if(catalog.region!==territory)return {status:"blocked",reason:"Territorio non corrispondente"};
  if(!line.confirmMatch)return {status:"review",reason:"Confermare equivalenza di descrizione, inclusioni, unità e condizioni di esecuzione"};
- const ref=lookup(catalog,String(line.code??""),date);if(!ref)return {status:"unmatched",reason:"Codice esatto non trovato"};
+ const ref=lookup({...catalog,approval:"verified"},String(line.code??""),date);if(!ref)return {status:"unmatched",reason:"Codice esatto non trovato"};
  if(String(line.unit??"").trim()!==ref.unit.trim()||ref.unit.includes("%"))return {status:"review",reason:"Unità differente o voce percentuale: confronto manuale"};
  if(ref.price_cents===0)return {status:"review",reason:"Riferimento zero: scostamento non calcolabile"};
  const actual=decimal(line.unitPrice,4,"Prezzo unitario"),reference=BigInt(ref.price_cents)*100n;
  const delta=actual-reference,percent=round(delta*10000n,reference);
- return {status:"compared",reference:BigInt(ref.price_cents),delta:round(delta,100n),percent,source:catalog.source_page,sheet:ref.source_sheet,row:ref.source_row,description:ref.description,code:ref.code};
+ return {status:"compared",reference:BigInt(ref.price_cents),delta:round(delta,100n),percent,source:catalog.source_page,sheet:ref.source_sheet,row:ref.source_row,description:ref.description,code:ref.code,sourceTier:p.tier};
 }

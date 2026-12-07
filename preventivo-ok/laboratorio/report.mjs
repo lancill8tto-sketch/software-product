@@ -1,6 +1,6 @@
 // Report assembled from confirmed structured data; do not copy source document or raw VAT identifier.
 import {fmt} from "./analysis.mjs";
-export function reportModel({lines,checked,comparisons,territory,vatStatus,createdAt}){
+export function reportModel({lines,checked,comparisons,territory,vatStatus,createdAt,sourceInfo}){
  if(!lines.length||lines.length!==checked.lines.length||lines.length!==comparisons.length)throw Error("Rapporto incoerente");
  const rows=lines.map((l,i)=>{
   const c=checked.lines[i],r=comparisons[i];
@@ -12,11 +12,11 @@ export function reportModel({lines,checked,comparisons,territory,vatStatus,creat
   ]};
  });
  const matched=comparisons.filter(r=>r.status==="compared").length;
- return {createdAt,territory:territory||"Non indicato",rows,matched,count:rows.length,vatStatus:vatStatus||"Non verificata",totals:[
+ return {createdAt,sourceInfo:sourceInfo||null,territory:territory||"Non indicato",rows,matched,count:rows.length,vatStatus:vatStatus||"Non verificata",totals:[
  "Imponibile: "+fmt(checked.net),...checked.tax.map(t=>"IVA "+(Number(t.rate)/100).toFixed(2)+"% su "+fmt(t.base)+": "+fmt(t.tax)),
  "IVA complessiva: "+fmt(checked.vat),"Totale calcolato: "+fmt(checked.total),
  checked.totalDelta===null?"Totale dichiarato non inserito":"Differenza totale dichiarato-calcolato: "+fmt(checked.totalDelta)
- ],limits:"Facsimile di laboratorio — non usare per documenti reali. Confronti eseguiti solo su riferimenti approvati e vigenti con corrispondenza confermata. Le differenze non dimostrano frodi o irregolarità. Metodo: arrotondamento per riga, IVA per imponibile aggregato per aliquota indicata. Non valuta la correttezza fiscale delle aliquote, sconti, ritenute, agevolazioni e regimi speciali. Verifica P.IVA esclusivamente formale."};
+ ],limits:"Facsimile di laboratorio — non usare per documenti reali. Confronti eseguiti solo su riferimenti ammessi e vigenti con corrispondenza confermata. Le fonti alternative ammesse restano orientative. Le differenze non dimostrano frodi o irregolarità. Metodo: arrotondamento per riga, IVA per imponibile aggregato per aliquota indicata. Non valuta la correttezza fiscale delle aliquote, sconti, ritenute, agevolazioni e regimi speciali. Verifica P.IVA esclusivamente formale."};
 }
 export function renderReport(node,m){
  const doc=node.ownerDocument;node.replaceChildren();
@@ -24,6 +24,7 @@ export function renderReport(node,m){
  add(node,"h1","PREVENTIVO OK");
  add(node,"p","MYTICS Solution · Rapporto di verifica — FACSIMILE\nData: "+m.createdAt+"\nTerritorio: "+m.territory+"\nVoci confrontate: "+m.matched+"/"+m.count,"report-meta");
  add(node,"p",m.limits,"report-warning");
+ if(m.sourceInfo)add(node,"p",m.sourceInfo.text,"report-warning");
  add(node,"h2","Analisi delle voci");
  for(const r of m.rows){const section=add(node,"section","","report-line");add(section,"h2",r.title);for(const d of r.details)add(section,"p",d)}
  const total=add(node,"section","","report-totals");add(total,"h2","Riepilogo economico");for(const t of m.totals)add(total,"p",t);
