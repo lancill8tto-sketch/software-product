@@ -1,5 +1,5 @@
 import unittest
-from monitor import Extract, compare, digest, run
+from monitor import Extract, compare, digest, run, alternatives
 from unittest.mock import patch
 class MonitorTest(unittest.TestCase):
  def test_changes(self):
@@ -17,5 +17,12 @@ class MonitorTest(unittest.TestCase):
   with patch("monitor.probe",return_value={"url":x["url"],"error":"timeout"}):
    r=run(s,{"test":{"last_successful":[x]}},"2026-12-07")
   self.assertEqual(r["last_successful"],[x])
+  self.assertFalse(r["approved_catalog_updated"])
+ def test_alternatives_do_not_hide_primary_failure(self):
+  s={"id":"test","name":"Test","url":"https://example.test/primary","mode":"page","alternatives":["https://example.test/alt"],"discovery_sources":["https://example.test/info"]}
+  with patch("monitor.probe",side_effect=lambda u: {"url":u,"error":"timeout"} if u.endswith("primary") else {"url":u,"fingerprint":"a","final_url":u}):
+   r=run(s,{},"2026-12-07")
+  self.assertEqual(r["statuses"],["unreachable","baseline"])
+  self.assertEqual(len(r["discovery"]),1)
   self.assertFalse(r["approved_catalog_updated"])
 if __name__=="__main__":unittest.main()

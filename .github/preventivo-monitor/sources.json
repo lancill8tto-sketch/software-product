@@ -8,7 +8,14 @@
       "name": "Abruzzo",
       "url": "https://www.regione.abruzzo.it/argomenti/lavori-pubblici/prezzario-regionale/prezzario-regionale-vigente",
       "mode": "page",
-      "files": []
+      "files": [],
+      "alternatives": [
+        "https://www.regione.abruzzo.it/index.php/argomenti/lavori-pubblici/prezzario-regionale/prezzario-regionale-vigente"
+      ],
+      "discovery_sources": [
+        "https://www.regione.abruzzo.it/contenuti/lavori-pubblici-e-infrastrutture",
+        "https://www.edilizia.com/prezzari-opere-edili/prezzario-regione-abruzzo/"
+      ]
     },
     {
       "id": "basilicata",
@@ -50,7 +57,10 @@
       "name": "Friuli-Venezia Giulia",
       "url": "https://www.regione.fvg.it/rafvg/cms/RAFVG/infrastrutture-lavori-pubblici/lavori-pubblici/FOGLIA7/",
       "mode": "page",
-      "files": []
+      "files": [],
+      "alternatives": [
+        "https://www.regione.fvg.it/rafvg/cms/RAFVG/infrastrutture-lavori-pubblici/lavori-pubblici/prezzario-2026/"
+      ]
     },
     {
       "id": "lazio",
@@ -85,7 +95,14 @@
       "name": "Molise",
       "url": "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/193",
       "mode": "page",
-      "files": []
+      "files": [],
+      "alternatives": [
+        "https://regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/193"
+      ],
+      "discovery_sources": [
+        "https://www.legislazionetecnica.it/13656358/normativa-edilizia-appalti-professioni-tecniche-sicurezza-ambiente/deliberaz-gr-molise-28-01-2026-n-14/prezzario-opere-pubbliche-2026",
+        "https://www.blumatica.it/download-prezzari/regioni-e-camere-di-commercio/molise/"
+      ]
     },
     {
       "id": "piemonte",
@@ -97,9 +114,13 @@
     {
       "id": "puglia",
       "name": "Puglia",
-      "url": "https://www.regione.puglia.it/web/territorio-mobilita-e-infrastrutture/elenco-prezzi-opere-pubbliche",
+      "url": "https://areeinterne.regione.puglia.it/web/territorio-mobilita-e-infrastrutture/elenco-prezzi-opere-pubbliche",
       "mode": "page",
-      "files": []
+      "files": [],
+      "previous_primary": "https://www.regione.puglia.it/web/territorio-mobilita-e-infrastrutture/elenco-prezzi-opere-pubbliche",
+      "alternatives": [
+        "https://europuglia.regione.puglia.it/web/territorio-mobilita-e-infrastrutture/elenco-prezzi-opere-pubbliche"
+      ]
     },
     {
       "id": "sardegna",

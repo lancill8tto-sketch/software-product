@@ -1,5 +1,5 @@
 """Read-only public-source monitor. No updates to production price catalogs."""
-import argparse, concurrent.futures, datetime as dt, hashlib, html.parser, json, pathlib, re, urllib.parse, urllib.request, urllib.error
+import argparse, concurrent.futures, datetime as dt, hashlib, html.parser, json, pathlib, re, urllib.parse, urllib.request, urllib.error, time
 ROOT=pathlib.Path(__file__).resolve().parent
 LIMIT=80*1024*1024
 KEY=re.compile(r"prezzar|prezzi|tariff|rettific|prorog|decret|deliber|edizion|aggiorn|elenco|validit|vigente|\b20[2-9]\d\b",re.I)
@@ -44,8 +44,19 @@ def get(url):
   else:raise ValueError("Formato inatteso: "+typ)
   return out
 def probe(url):
- try:return get(url)
- except Exception as e:return {"url":url,"error":type(e).__name__+": "+str(e)[:350]}
+ for attempt in range(2):
+  try:return get(url)
+  except Exception as e:
+   retry=not isinstance(e,urllib.error.HTTPError) or e.code in (408,429,500,502,503,504)
+   if attempt==0 and retry and not isinstance(e,ValueError):
+    time.sleep(2);continue
+   return {"url":url,"error":type(e).__name__+": "+str(e)[:350]}
+def alternatives(source,primary):
+ if "error" not in primary:return [],[]
+ # A secondary information page is never counted as a replacement for the official price list.
+ candidates=[probe(u) for u in source.get("alternatives",[])]
+ discovery=[probe(u) for u in source.get("discovery_sources",[])]
+ return candidates,discovery
 def compare(now,old):
  if "error" in now:return "unreachable"
  if not old or "fingerprint" not in old:return "baseline"
@@ -54,19 +65,25 @@ def compare(now,old):
 def run(source,previous,today):
  prior=previous.get(source["id"],{})
  checks=[probe(url) for url in [source["url"],*source.get("files",[])]]
+ alt,discovery=alternatives(source,checks[0])
+ checks.extend(alt)
  old={x["url"]:x for x in prior.get("last_successful",[])}
  statuses=[compare(x,old.get(x["url"])) for x in checks]
  last=dict(old)
  for x in checks:
   if "fingerprint" in x:last[x["url"]]=x
  notes=[]
+ if "error" in checks[0] and any("fingerprint" in a for a in alt):notes.append("Fonte primaria non raggiungibile; alternativa istituzionale raggiunta, verificare copertura e rettifiche")
+ if discovery:notes.append("Fonti di orientamento controllate separatamente; non autorizzano prezzi o PASS della fonte primaria")
+ for item in checks:
+  if "error" in item:notes.append(item["url"]+": "+item["error"])
  if source["mode"]=="dynamic":notes.append("Portale dinamico: verificare export e decreti; sola pagina non prova assenza di aggiornamenti")
  if source["mode"]=="edition_specific":notes.append("Link legato a edizione: verificare nuova annualità sul portale ufficiale e nell'indice MIT")
  if any(x.get("needs_manual_discovery") for x in checks):notes.append("Contenuto non estraibile con parser statico")
  if source.get("known_valid_until") and today>=source["known_valid_until"]:notes.append("Scadenza nota raggiunta: verificare nuovo atto prima di qualsiasi confronto")
  for x in checks[1:]:
-  if source.get("known_file_sha256") and x.get("sha256") and x["sha256"]!=source["known_file_sha256"]:notes.append("File sorgente diverso dalla copia acquisita: revisione obbligatoria")
- return dict(id=source["id"],name=source["name"],mode=source["mode"],statuses=statuses,checks=checks,last_successful=list(last.values()),notes=notes,approved_catalog_updated=False)
+  if x["url"] in source.get("files",[]) and source.get("known_file_sha256") and x.get("sha256") and x["sha256"]!=source["known_file_sha256"]:notes.append("File sorgente diverso dalla copia acquisita: revisione obbligatoria")
+ return dict(id=source["id"],name=source["name"],mode=source["mode"],statuses=statuses,checks=checks,discovery=discovery,last_successful=list(last.values()),notes=notes,approved_catalog_updated=False)
 def main():
  p=argparse.ArgumentParser();p.add_argument("--previous",type=pathlib.Path);p.add_argument("--out",type=pathlib.Path,required=True);a=p.parse_args()
  cfg=json.loads((ROOT/"sources.json").read_text());sources=cfg["territories"];assert len(sources)==21 and len({x["id"] for x in sources})==21
@@ -79,7 +96,7 @@ def main():
  report=dict(schema=1,checked_at=dt.datetime.now(dt.timezone.utc).isoformat(),directory=index,directory_status=index_status,directory_last_successful=index_last,territories=rows,requires_review=alert,baseline_available=bool(old),production_changed=False)
  a.out.mkdir(parents=True,exist_ok=True);(a.out/"report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
  lines=["# PREVENTIVO OK — monitoraggio nazionale",f"Controllo {report['checked_at']} UTC",f"Indice MIT: {index_status}","Nessun catalogo produttivo modificato. 'Unchanged' significa solo che la fonte controllata non mostra variazioni rilevate.","| Territorio | Esito fonte | Limiti |","|---|---|---|"]
- for r in rows:lines.append("| "+r["name"]+" | "+", ".join(r["statuses"])+" | "+"; ".join(r["notes"]).replace("|","/")+" |")
+ for r in rows:lines.append("| "+r["name"]+" | "+", ".join(r["statuses"])+" | "+"; ".join(r["notes"]).replace("|","/").replace("\n"," ")+" |")
  lines+=["","Esito: "+("VERIFICA NECESSARIA" if alert else "Nessuna variazione rilevata nei controlli configurati"),"La verifica di vigenza, rettifiche, prezzi e riuso richiede approvazione separata."]
  (a.out/"report.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
  print("\n".join(lines))
