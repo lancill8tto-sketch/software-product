@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://myticssolution.com/</loc></url>
-  <url><loc>https://myticssolution.com/preventivo-ok/</loc></url>
   <url><loc>https://myticssolution.com/team-organizer-pro/</loc></url>
+  <url><loc>https://myticssolution.com/preventivo-ok/</loc></url>
+  <url><loc>https://myticssolution.com/ticket-ok/</loc></url>
+  <url><loc>https://myticssolution.com/informazioni/</loc></url>
+  <url><loc>https://myticssolution.com/preventivo-ok/informazioni/</loc></url>
+  <url><loc>https://myticssolution.com/ticket-ok/informazioni/</loc></url>
   <url><loc>https://myticssolution.com/team-organizer-pro/privacy/</loc></url>
+  <url><loc>https://myticssolution.com/team-organizer-pro/cookie/</loc></url>
+  <url><loc>https://myticssolution.com/team-organizer-pro/termini/</loc></url>
   <url><loc>https://myticssolution.com/rimborsi/team-organizer-pro/</loc></url>
+  <url><loc>https://myticssolution.com/manuals/aggiornamento-20261206.html</loc></url>
 </urlset>
