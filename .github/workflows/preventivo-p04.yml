@@ -1,8 +1,5 @@
 name: PREVENTIVO OK - P04 report
 on:
-  push:
-    branches: [feat/preventivo-ok-p02-integrated]
-    paths: ['preventivo-ok/demo/reporting/**', 'preventivo-ok/report-example.html', '.github/workflows/preventivo-p04.yml']
   workflow_dispatch:
 permissions:
   contents: read
