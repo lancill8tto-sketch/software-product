@@ -44,7 +44,7 @@ export function sandboxAdapter(config,{apiKey,checkoutOrigin,fetchImpl=fetch}={}
  return {
   async create(order){
    const {data:price}=await call("/prices/"+config.price_id);assertPrice(price,config);
-   const {data:tx}=await call("/transactions","POST",{items:[{price_id:config.price_id,quantity:1}],currency_code:"EUR",collection_mode:"automatic",custom_data:{po_order:order.id}});
+   const {data:tx}=await call("/transactions","POST",{items:[{price_id:config.price_id,quantity:1}],currency_code:"EUR",collection_mode:"automatic",checkout:{url:checkoutOrigin+"/checkout"},custom_data:{po_order:order.id}});
    must(validTransaction(tx.id)&&tx.custom_data?.po_order===order.id,"Invalid created transaction");
    const u=new URL(tx.checkout.url);must(u.origin===checkoutOrigin&&u.pathname==="/checkout"&&u.searchParams.get("_ptxn")===tx.id,"Unexpected checkout URL");
    return {id:tx.id,url:u.href};
