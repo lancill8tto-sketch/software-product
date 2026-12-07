@@ -75,7 +75,8 @@
       "name": "Calabria",
       "official_page": "https://www.regione.calabria.it/infrastrutture-difesa-del-suolo-e-mobilita/prezzario-regionale-oo-pp/",
       "discovery_pages": [
-        "https://www.regione.calabria.it/infrastrutture-difesa-del-suolo-e-mobilita/prezzario-regionale-oo-pp/"
+        "https://www.regione.calabria.it/infrastrutture-difesa-del-suolo-e-mobilita/prezzario-regionale-oo-pp/",
+        "https://prezzario.calabriallpp.it/"
       ],
       "primary": [
         {
@@ -93,6 +94,11 @@
           "url": "https://burc.regione.calabria.it/visualizzatore-ws/download?attachedID=574844&documentiID=489820",
           "format": "pdf",
           "edition": "DGR 347 25/06/2026 proroga 2025; ricerca atti successivi ancora necessaria"
+        },
+        {
+          "url": "https://www.regione.calabria.it/wp-content/uploads/2025/06/DGR-219_21-05-2025-Allegato-1-NOTA-METODOLOGICA-2025.pdf",
+          "format": "pdf",
+          "edition": "Nota metodologica 2025; consultazione ed esportazione dal portale istituzionale; non prova autonoma di vigenza"
         }
       ],
       "approved": null
@@ -174,7 +180,8 @@
       "name": "Lazio",
       "official_page": "https://www.regione.lazio.it/cittadini/lavori-pubblici-infrastrutture/tariffa-prezzi-lavori-pubblici",
       "discovery_pages": [
-        "https://www.regione.lazio.it/cittadini/lavori-pubblici-infrastrutture/tariffa-prezzi-lavori-pubblici"
+        "https://www.regione.lazio.it/cittadini/lavori-pubblici-infrastrutture/tariffa-prezzi-lavori-pubblici",
+        "https://regione.lazio.it/amministrazione-trasparente/atti-procedure-affidamento/3763"
       ],
       "primary": [
         {
@@ -249,7 +256,12 @@
         {
           "url": "https://www.regione.marche.it/portals/0/ITE/PREZZARIO/2026/File 4.xlsx",
           "format": "xlsx",
-          "edition": "2026"
+          "edition": "2026, DGR 833 del 29/06/2026, validità ordinaria 01/07-31/12/2026"
+        },
+        {
+          "url": "https://www.regione.marche.it/portals/0/ITE/PREZZARIO/2026/File%202.pdf",
+          "format": "pdf",
+          "edition": "2026, elenco prezzi ufficiale PDF per riscontro con Excel"
         }
       ],
       "secondary": [],
@@ -271,7 +283,7 @@
         {
           "url": "https://cloud.urbi.it/urbi/progs/urp/fecore02.sto?DOCORE_testata=51191814&DOCORE_versione=1&FNSTR=UWXWMEYN_J___DCLNSXBYE_SWLNFTGAEFWG_KVOMFSHU_AFRDLRCEMXNBC_VFPBVLOFVE_RSYYZJAWL_HBSKOE_2026.ZQZ.P7C&DB_NAME=l1200158&ContestoChk=DE&P7M=S",
           "format": "auto",
-          "edition": "Allegato della delibera; contenuto da identificare"
+          "edition": "Allegato della DGR 14 del 28/01/2026; contenuto da identificare, integrazione refusi 20/05/2026 da acquisire"
         }
       ],
       "secondary": [],
