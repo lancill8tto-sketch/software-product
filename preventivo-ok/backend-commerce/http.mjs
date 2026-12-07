@@ -1,4 +1,4 @@
-import {verifySignature} from "./paddle.mjs";
+import {verifyDiagnosticSignature} from "./paddle.mjs";
 import {sourceOffer,acceptSource} from "./service.mjs";
 import {analyseQuote} from "../demo/comparison.mjs";
 import {localDate} from "../demo/core.mjs";
@@ -27,7 +27,7 @@ export function handler({identity,analyses,commerce,origin,enabled=false,diagnos
   if(req.method==="GET"&&req.url==="/api/status")return json(200,{service:"PREVENTIVO OK",salesEnabled:enabled===true,amountCents:1500,currency:"EUR"});
   // Permanent webhook address: while closed, authenticate only, no ledger, provider, email or PDF.
   if(!enabled&&diagnosticSecret&&req.method==="POST"&&req.url==="/api/paddle/webhook"){
-   try{const raw=await body(req,1024*1024);const e=verifySignature(raw,req.headers["paddle-signature"],diagnosticSecret,clock());must(["transaction.completed","adjustment.created","adjustment.updated"].includes(e.event_type),"Unsupported event");console.log("PASS - WEBHOOK FIRMA VALIDA - VENDITE BLOCCATE - "+e.event_type);return json(200,{received:true,commercialProcessing:false})}
+   try{const raw=await body(req,1024*1024);const e=verifyDiagnosticSignature(raw,req.headers["paddle-signature"],diagnosticSecret,clock());must(["transaction.completed","adjustment.created","adjustment.updated"].includes(e.event_type),"Unsupported event");console.log("PASS - WEBHOOK FIRMA VALIDA - VENDITE BLOCCATE - "+e.event_type);return json(200,{received:true,commercialProcessing:false})}
    catch(e){const safe=new Map([["Invalid webhook body","CORPO NON VALIDO"],["Missing webhook authentication","FIRMA ASSENTE O CHIAVE NON CONFIGURATA"],["Invalid signature header","FORMATO FIRMA NON VALIDO"],["Expired webhook signature","ORARIO FUORI TOLLERANZA"],["Invalid signature","FIRMA NON CORRISPONDENTE ALLA CHIAVE"],["Invalid webhook event","FORMATO EVENTO NON VALIDO"],["Unsupported event","EVENTO NON PREVISTO"],["JSON required","CONTENT-TYPE NON VALIDO"],["Body too large","CORPO TROPPO GRANDE"]]);console.warn("FAIL - WEBHOOK - "+(safe.get(e?.message)||"FORMATO RICHIESTA NON VALIDO"));return json(400,{error:"Notifica non valida"})}
   }
   if(!enabled)return json(503,{error:"Servizio non attivo"});

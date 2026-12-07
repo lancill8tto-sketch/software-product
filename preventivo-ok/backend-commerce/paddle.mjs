@@ -3,7 +3,7 @@ const must=(v,m)=>{if(!v)throw Error(m)};
 const id=(s,p)=>typeof s==="string"&&new RegExp("^"+p+"_[a-z0-9]{26}$").test(s);
 export const validTransaction=s=>id(s,"txn");
 export const validEvent=s=>id(s,"evt");
-export function verifySignature(raw,header,secret,now=Date.now()){
+function verifyAuthenticatedEvent(raw,header,secret,now,diagnostic){
  must(Buffer.isBuffer(raw)&&raw.length>0&&raw.length<=1024*1024,"Invalid webhook body");
  must(typeof header==="string"&&header.length<=2048&&typeof secret==="string"&&secret.length>=16,"Missing webhook authentication");
  const parts=header.split(";").map(s=>s.trim().split("=")),timestamps=parts.filter(p=>p[0]==="ts").map(p=>p[1]),sigs=parts.filter(p=>p[0]==="h1").map(p=>p[1]);
@@ -11,9 +11,12 @@ export function verifySignature(raw,header,secret,now=Date.now()){
  const ts=timestamps[0];must(Math.abs(now-Number(ts)*1000)<=5000,"Expired webhook signature");
  const expected=createHmac("sha256",secret).update(ts+":").update(raw).digest();
  must(sigs.some(s=>/^[a-f0-9]{64}$/i.test(s)&&timingSafeEqual(expected,Buffer.from(s,"hex"))),"Invalid signature");
- const event=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(raw));must(validEvent(event.event_id)&&typeof event.event_type==="string","Invalid webhook event");
+ const event=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(raw));must(event&&typeof event==="object"&&!Array.isArray(event)&&(validEvent(event.event_id)||(diagnostic&&id(event.event_id,"ntfsimevt")))&&typeof event.event_type==="string","Invalid webhook event");
  return event;
 }
+export function verifySignature(raw,header,secret,now=Date.now()){return verifyAuthenticatedEvent(raw,header,secret,now,false)}
+// Simulator IDs are accepted solely in the locked, non-commercial diagnostic path.
+export function verifyDiagnosticSignature(raw,header,secret,now=Date.now()){return verifyAuthenticatedEvent(raw,header,secret,now,true)}
 export function configCheck(c){
  must(c&&((c.mode==="sandbox"&&c.checkout_enabled===true&&c.delivery_enabled===true&&c.release_approved===false)||(c.mode==="live"&&((c.checkout_enabled===false&&c.delivery_enabled===false&&c.release_approved===false)||(c.checkout_enabled===true&&c.delivery_enabled===true&&c.release_approved===true)))),"Invalid commercial configuration");
  must(c.currency==="EUR"&&c.gross_cents===1500&&c.billing==="one_time"&&id(c.price_id,"pri")&&id(c.product_id,"pro"),"Invalid price configuration");
