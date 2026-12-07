@@ -1,0 +1,53 @@
+name: PREVENTIVO OK - P07 public frontend release candidate
+on:
+  push:
+    branches: [feat/preventivo-ok-p02-integrated]
+    paths: ['.github/workflows/preventivo-p07.yml','preventivo-ok/index.html','preventivo-ok/demo/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-bundle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+        working-directory: preventivo-ok/demo
+      - run: npx playwright install --with-deps chromium
+        working-directory: preventivo-ok/demo
+      - name: Assemble public-only frontend
+        shell: bash
+        run: |
+          set -eu
+          mkdir -p public-release/preventivo-ok/demo/reporting public-release/preventivo-ok/demo/catalogs public-release/preventivo-ok/informazioni
+          cp preventivo-ok/{index.html,demo-input.css,demo-input.mjs,catalog-status.js,catalog-status.json,service-connection.mjs,report-example.html} public-release/preventivo-ok/
+          cp preventivo-ok/informazioni/index.html public-release/preventivo-ok/informazioni/
+          cp preventivo-ok/demo/{analysis,core,import-core,source-policy,catalog-loader,comparison,office,office-worker,read-document}.mjs public-release/preventivo-ok/demo/
+          cp preventivo-ok/demo/catalogs/manifest.json public-release/preventivo-ok/demo/catalogs/
+          cp preventivo-ok/demo/reporting/{model,template,sample-page}.mjs preventivo-ok/demo/reporting/report.css public-release/preventivo-ok/demo/reporting/
+          cp -a preventivo-ok/demo/vendor public-release/preventivo-ok/demo/
+          cp favicon.svg mytics-logo.webp public-release/
+          mkdir -p public-release/preventivo-ok/demo/vendor/licenses
+          for package in pdfjs-dist tesseract.js tesseract.js-core @tesseract.js-data/ita xlsx fflate; do
+            name=$(echo "$package" | tr '/@' '_')
+            find "preventivo-ok/demo/node_modules/$package" -maxdepth 1 -type f \( -iname 'license*' -o -iname 'notice*' -o -iname 'copying*' \) -exec cp {} "public-release/preventivo-ok/demo/vendor/licenses/$name-$(basename {})" \;
+          done
+          test ! -d public-release/preventivo-ok/backend-commerce
+          test ! -d public-release/preventivo-ok/documentazione-interna
+          node -e 'const fs=require("fs");const m=JSON.parse(fs.readFileSync("public-release/preventivo-ok/demo/catalogs/manifest.json"));if(Object.keys(m.catalogs).length)throw Error("Unexpected catalog")'
+          (cd public-release && find preventivo-ok -type f -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - name: Browser verification against public bundle
+        run: |
+          (cd public-release && python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/po-p07.log 2>&1) &
+          for i in $(seq 1 30); do if curl -fsS http://127.0.0.1:4173/preventivo-ok/ >/dev/null; then break; fi; sleep 1; done
+          cd preventivo-ok/demo
+          node tests/p07-public-smoke.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preventivo-ok-P07-public-only
+          path: public-release/
+          retention-days: 30
