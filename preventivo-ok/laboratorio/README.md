@@ -7,3 +7,5 @@ Avvio Node 22: npm install; npm test; npm run serve. Prima del rilascio congelar
 Import: python -m pip install -r tools/requirements.txt; python tools/import_xls.py prezzario_2024.xls --inspect; poi --sheet, --start, --end, --code, --description, --unit, --price, --output candidate-sicilia.json (indici da 1). Non committare file utente.
 Fonte: https://www.regione.sicilia.it/istituzioni/regione/strutture-regionali/assessorato-infrastrutture-mobilita/dipartimento-regionale-tecnico/commissione-regionale-prezziario/prezziario-unico-regionale-per-lavori-pubblici/prezziario-vigente
 XLS: https://www.regione.sicilia.it/system/files/2026-09/prezzario_2024.xls
+
+Revisione: test browser distingue errore di lettura da timeout e riporta diagnostica console; prova digitale PDF con lunghezza stream corretta. L'analisi XLS riutilizza la copia ufficiale acquisita con hash verificato, senza ripetere download dalla Regione. Le esclusioni vengono campionate nel log; non approvare il catalogo prima della riconciliazione.

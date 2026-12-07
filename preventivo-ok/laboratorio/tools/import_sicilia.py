@@ -49,5 +49,8 @@ def main():
   with (a.output/name).open("x",encoding="utf-8") as f:json.dump(obj,f,ensure_ascii=False,separators=(",",":"))
  print("SOURCE_ROWS",summary["source_rows"],"COUNTS",json.dumps(summary["counts"],sort_keys=True))
  print("AUXILIARY_SHEETS",summary["auxiliary_sheets"])
+ for reason in sorted(summary["counts"]):
+  if reason not in ("priced","heading_or_parent"):
+   print("EXCLUSION_SAMPLE",reason, [x for x in summary["excluded"] if x["reason"]==reason][:20])
  print("Candidate only. Verify official corrections, licensing/reuse and atypical rows before approval.")
 if __name__=="__main__":main()
