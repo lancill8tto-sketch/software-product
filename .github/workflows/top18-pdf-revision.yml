@@ -1,0 +1,27 @@
+name: TOP18 PDF revision
+on:
+  push:
+    branches: [docs/top18-manuali-20261207]
+    paths: ['.github/workflows/top18-pdf-revision.yml', 'tools/revise-top18-pdfs.py']
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'reportlab==4.4.4' 'pypdf==6.2.0' 'PyMuPDF==1.26.5'
+      - run: python tools/revise-top18-pdfs.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: top18-manuali-review
+          path: review/
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manuals/team-organizer-pro-1.8-*.pdf
+          git commit -m "Integrate 7 December commercial revision into five complete TOP18 manuals"
+          git push origin HEAD:docs/top18-manuali-20261207
