@@ -1,0 +1,23 @@
+name: PREVENTIVO OK - publisher license and exact file evidence
+on:
+  push:
+    branches: [feat/preventivo-ok-p02-integrated]
+    paths: ['.github/preventivo-normalize/rights_evidence.py','.github/workflows/preventivo-p01-evidence.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 .github/preventivo-normalize/rights_evidence.py /tmp/po-rights-evidence.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: preventivo-p01-source-evidence
+          path: /tmp/po-rights-evidence.json
+          retention-days: 30
