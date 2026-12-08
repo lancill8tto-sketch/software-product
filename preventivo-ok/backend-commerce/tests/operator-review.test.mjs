@@ -30,7 +30,7 @@ test("live WAL snapshot prioritizes cases and omits private payloads without cha
   assert.equal(s.mode,"READ_ONLY_OPERATOR_TRIAGE");
   assert.deepEqual(s.queues.support.map(x=>x.reference),[w.id,c.id]);
   assert.equal(s.queues.notifications[0].event_id,evt);assert.equal(s.queues.receipts[0].state,"review");
-  assert.deepEqual(s.totals,{support:2,notifications:1,receipts:1,orders:0});
+  assert.deepEqual(s.totals,{confirmations:0,support:2,notifications:1,receipts:1,orders:0});
   assert.doesNotMatch(JSON.stringify(s),/private-owner|private-contact|private-analysis|private@example|private-terms|confidential-document|token_hash|payload/);
   assert.equal(JSON.stringify(l.db.prepare("SELECT * FROM orders").all()),before);
   assert.equal(l.db.prepare("SELECT state FROM po_receipts").get().state,"review");
@@ -39,7 +39,7 @@ test("live WAL snapshot prioritizes cases and omits private payloads without cha
 });
 test("empty ledger is an empty report and missing file is never created",()=>{
  const f=fixture();try{
-  assert.deepEqual(reviewSnapshot(f.path,now).totals,{support:0,notifications:0,receipts:0,orders:0});
+  assert.deepEqual(reviewSnapshot(f.path,now).totals,{confirmations:0,support:0,notifications:0,receipts:0,orders:0});
   const missing=join(f.dir,"missing","live-orders.db");assert.throws(()=>reviewSnapshot(missing,now));assert.equal(existsSync(missing),false);
   assert.throws(()=>reviewSnapshot("live-orders.db",now));
  }finally{f.close()}
@@ -57,5 +57,22 @@ test("bounded lists report full counts without hiding queue size",()=>{
   const l=f.l,o={id:"order",analysisId:"analysis",ownerId:auth.ownerId,contactHash:auth.contactHash,reportHash:sha(pdf),expiresAt:now+1800000,deliveryUntil:now+86400000};l.reserve(o,pdf);
   for(let i=0;i<105;i++){const e="evt_"+String(i).padStart(26,"0");enqueue(l,{event_id:e,event_type:"transaction.completed",data:{id:tx}},now)}
   const r=reviewSnapshot(f.path,now);assert.equal(r.totals.notifications,105);assert.equal(r.queues.notifications.length,100);
+ }finally{f.close()}
+});
+
+test("triage includes active P06E cases and unresolved acknowledgements",()=>{
+ const f=fixture();try{
+  const {l,path}=f;
+  const o={id:"case-order",analysisId:"case-analysis",ownerId:auth.ownerId,contactHash:auth.contactHash,reportHash:sha(pdf),expiresAt:now+1800000,deliveryUntil:now+86400000};
+  l.reserve(o,pdf);
+  const c=supportCase(l,o.id,{...auth,email:"private@example.invalid"},"refund",now,{notify:true});
+  l.db.prepare("UPDATE po_support SET state='in_review' WHERE id=?").run(c.id);
+  l.db.prepare("UPDATE po_support_ack SET state='review' WHERE case_id=?").run(c.id);
+  const r=reviewSnapshot(path,now);
+  assert.equal(r.totals.support,1);assert.equal(r.totals.confirmations,1);
+  assert.equal(r.queues.support[0].state,"in_review");assert.equal(r.queues.support[0].confirmation,"review");
+  assert.equal(r.queues.confirmations[0].case_id,c.id);
+  assert.doesNotMatch(JSON.stringify(r),/private@example|payload|private-contact/);
+  assert.equal(l.db.prepare("SELECT state FROM po_support_ack").get().state,"review");
  }finally{f.close()}
 });
