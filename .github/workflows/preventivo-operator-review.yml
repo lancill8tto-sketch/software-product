@@ -1,0 +1,25 @@
+name: PREVENTIVO OK - private read-only operator triage
+on:
+  push:
+    branches: [feat/preventivo-ok-p02-integrated]
+    paths:
+      - '.github/workflows/preventivo-operator-review.yml'
+      - 'preventivo-ok/backend-commerce/operator-review.mjs'
+      - 'preventivo-ok/backend-commerce/tests/operator-review.test.mjs'
+permissions:
+  contents: read
+jobs:
+  operator-review:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: preventivo-ok/backend-commerce
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/operator-review.test.mjs tests/operations.test.mjs tests/recovery.test.mjs tests/live-lock.test.mjs
