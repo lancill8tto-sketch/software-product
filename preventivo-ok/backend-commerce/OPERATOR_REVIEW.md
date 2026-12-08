@@ -5,7 +5,7 @@ Il controllo in sola lettura non avvia il server e non usa credenziali, rete, Pa
 Sul PC Windows del gestore, dalla cartella backend-commerce della revisione collaudata:
 
 ```powershell
-node.exe .\operator-review.mjs "F:\MYTICS_PRIVATE\PREVENTIVO_OK_LIVE\live-orders.db"
+node.exe .\operator-review.mjs "D:\MYTICS_PRIVATE\PREVENTIVO_OK_LIVE\live-orders.db"
 ```
 
 Non serve arrestare il server. Il database deve esistere e avere lo schema attuale. Se la lettura fallisce, non creare o riparare il database con questo comando. La vista è uno snapshot: le operazioni concorrenti successive non sono rappresentate. Ogni elenco contiene al massimo 100 righe, mentre totals indica la numerosità completa. Il superamento del limite richiede revisione operativa dedicata, non modifica SQL improvvisata.

@@ -1,5 +1,5 @@
 $ErrorActionPreference = 'Stop'
-$d = 'F:\MYTICS_PRIVATE\PREVENTIVO_OK_LIVE'
+$d = 'D:\MYTICS_PRIVATE\PREVENTIVO_OK_LIVE'
 $stage = 'Prerequisiti'
 function Unlock-PO([string]$name) {
     $s = (Get-Content -LiteralPath (Join-Path $d $name) -Raw).Trim() | ConvertTo-SecureString
@@ -10,6 +10,10 @@ try {
     [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
     if ([version]((& node.exe --version).TrimStart('v')) -lt [version]'22.13.0') { throw 'Node.js non compatibile' }
     if (Get-NetTCPConnection -LocalPort 8788 -State Listen -ErrorAction SilentlyContinue) { throw 'Porta 8788 occupata; nessun processo terminato' }
+    $stage = 'Cassaforte digitale'
+    if (!(Test-Path -LiteralPath $d -PathType Container)) { throw 'Cassaforte non disponibile' }
+    $vault = Get-BitLockerVolume -MountPoint 'D:' -ErrorAction Stop
+    if ([string]$vault.ProtectionStatus -ne 'On' -or [string]$vault.VolumeStatus -ne 'FullyEncrypted' -or [string]$vault.LockStatus -ne 'Unlocked') { throw 'Cassaforte non protetta o bloccata' }
     Set-Location -LiteralPath $PSScriptRoot
     $stage = 'Dipendenze esistenti'
     if (!(Test-Path -LiteralPath 'node_modules\playwright\package.json')) { npm.cmd install --no-audit --no-fund; if ($LASTEXITCODE -ne 0) { throw 'Installazione dipendenze fallita' } }

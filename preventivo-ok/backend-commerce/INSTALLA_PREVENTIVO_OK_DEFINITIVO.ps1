@@ -1,7 +1,7 @@
 # Installazione precommerciale: nessuna vendita, nessun servizio TOP modificato.
 # Eseguire come lo stesso utente Windows che ha creato i segreti DPAPI.
 $ErrorActionPreference = 'Stop'
-$d = 'F:\MYTICS_PRIVATE\PREVENTIVO_OK_LIVE'
+$d = 'D:\MYTICS_PRIVATE\PREVENTIVO_OK_LIVE'
 $stage = 'Prerequisiti'
 function Check-PrivateAcl([string]$Path) {
     $allowed = @([Security.Principal.WindowsIdentity]::GetCurrent().User.Value,'S-1-5-18','S-1-5-32-544')
@@ -22,9 +22,9 @@ try {
     $policy=Get-Content -LiteralPath (Join-Path $PSScriptRoot 'release-policy.json') -Raw | ConvertFrom-Json
     if ($policy.sales_allowed -ne $false -or $policy.product -ne 'PREVENTIVO OK') { throw 'Policy non bloccata' }
     $stage='Cifratura volume e ACL'
-    Assert-PlainPath 'F:\MYTICS_PRIVATE'; Assert-PlainPath $d
-    $volume=Get-BitLockerVolume -MountPoint 'F:' -ErrorAction Stop
-    if ([string]$volume.ProtectionStatus -ne 'On' -or [string]$volume.VolumeStatus -ne 'FullyEncrypted') { throw 'Volume F non protetto integralmente; nessuna modifica automatica BitLocker' }
+    Assert-PlainPath 'D:\MYTICS_PRIVATE'; Assert-PlainPath $d
+    $volume=Get-BitLockerVolume -MountPoint 'D:' -ErrorAction Stop
+    if ([string]$volume.ProtectionStatus -ne 'On' -or [string]$volume.VolumeStatus -ne 'FullyEncrypted') { throw 'Volume D non protetto integralmente; nessuna modifica automatica BitLocker' }
     Check-PrivateAcl $d
     # Verifica i contenuti privati, inclusi eventuali ACL espliciti. Non cambia i permessi esistenti.
     $pending=New-Object 'System.Collections.Generic.Stack[string]'
