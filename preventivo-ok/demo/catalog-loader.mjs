@@ -2,6 +2,7 @@ import {licenseAllows} from "./license-policy.mjs";
 import {sourcePolicy} from "./source-policy.mjs";
 import {localDate} from "./core.mjs";
 const hash=/^[a-f0-9]{64}$/;
+export const MAX_CATALOG_BYTES=32*1024*1024;
 export function monitorAllows(record,catalog,now=new Date()){
  const t=Date.parse(record?.checked_at||""),age=now.getTime()-t,date=localDate(now);
  if(!record||!catalog||!["official","alternative"].includes(record.status)||!Number.isFinite(age)||age<0||age>14*86400000||record.name!==catalog.region||record.valid_until!==catalog.valid_until||String(record.source_edition)!==String(catalog.edition)||record.official_page!==catalog.official_page)return false;
@@ -24,9 +25,9 @@ export async function loadApproved(record,{signal,now=new Date()}={}){
  const response=await fetch("./demo/catalogs/"+record.id+".json",{cache:"no-store",credentials:"omit",signal});
  if(!response.ok)return null;
  const length=Number(response.headers.get("content-length")||0);
- if(length>25*1024*1024)return null;
+ if(length>MAX_CATALOG_BYTES)return null;
  const bytes=await response.arrayBuffer();
- if(bytes.byteLength>25*1024*1024)return null;
+ if(bytes.byteLength>MAX_CATALOG_BYTES)return null;
  const digest=[...new Uint8Array(await crypto.subtle.digest("SHA-256",bytes))].map(x=>x.toString(16).padStart(2,"0")).join("");
  if(digest!==entry.sha256)return null;
  const catalog=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes));

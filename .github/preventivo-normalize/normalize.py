@@ -42,7 +42,7 @@ def puglia(raw,idx,stats):
    try:
     code,voce,articolo,unit,value=[r[i] for i in ids]
     yield row(clean(code),combine(voce,articolo),clean(unit),value,idx,sheet,n)
-   except (ValueError,InvalidOperation,IndexError):stats["excluded_invalid"]+=1
+   except (ValueError,InvalidOperation,IndexError) as e:stats["excluded_invalid"]+=1;stats["reason_"+str(e)[:80]]+=1
 def toscana(raw,idx,province,stats):
  with zipfile.ZipFile(io.BytesIO(raw)) as z:
   members=[m for m in z.infolist() if re.search(r"-Articolo-2026\.csv$",m.filename,re.I)]
@@ -64,7 +64,7 @@ def toscana(raw,idx,province,stats):
       code,typ,cap,voce,art,unit,value=[r[i] for i in ids]
       # Distinct provinces; never combine prices from different provinces.
       yield row(clean(code),combine(typ,cap,voce,art),clean(unit),value,idx,m.filename,n)
-     except (ValueError,InvalidOperation,IndexError):stats["excluded_invalid"]+=1
+     except (ValueError,InvalidOperation,IndexError) as e:stats["excluded_invalid"]+=1;stats["reason_"+str(e)[:80]]+=1
 def umbria(raw,idx,stats):
  for sheet,rows in sheets(raw):
   h=[clean(x).casefold() for x in next(rows)]
@@ -86,7 +86,7 @@ def umbria(raw,idx,stats):
    if not unit or unit.lower()=="null" or value in ("","0","0.0"):
     stats["excluded_headings_or_zero"]+=1;continue
    try:yield row(code,combine(*contexts,desc),unit,value,idx,sheet,n)
-   except (ValueError,InvalidOperation):stats["excluded_invalid"]+=1
+   except (ValueError,InvalidOperation) as e:stats["excluded_invalid"]+=1;stats["reason_"+str(e)[:80]]+=1
 def output(t,cid,label,files,rows,stats):
  grouped=collections.defaultdict(list)
  for r in rows:grouped[r["code"]].append(r)

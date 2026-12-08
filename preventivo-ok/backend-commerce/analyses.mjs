@@ -3,7 +3,7 @@ import {readFile,stat} from "node:fs/promises";
 import {join} from "node:path";
 import {scopeById} from "../demo/catalog-scopes.mjs";
 import {licenseAllows} from "../demo/license-policy.mjs";
-import {monitorAllows} from "../demo/catalog-loader.mjs";
+import {monitorAllows,MAX_CATALOG_BYTES} from "../demo/catalog-loader.mjs";
 import {analyseQuote} from "../demo/comparison.mjs";
 import {localDate} from "../demo/core.mjs";
 const must=(v,m)=>{if(!v)throw Error(m)};
@@ -15,7 +15,7 @@ export async function trustedCatalog(directory,id,now=new Date(),requireRights=f
  const [status,manifest]=await Promise.all([bytes("catalog-status.json",2*1024*1024).then(parse),bytes("manifest.json",1024*1024).then(parse)]);
  const record=status.schema===1&&scopeById(status.territories,id),entry=manifest.schema===1&&manifest.catalogs?.[id];
  must(record&&entry?.redistribution_approved===true&&typeof entry.approval_reference==="string"&&entry.approval_reference.trim()&&/^[a-f0-9]{64}$/.test(entry.sha256),"Catalog not approved");
- const raw=await bytes(id+".json",25*1024*1024);must(createHash("sha256").update(raw).digest("hex")===entry.sha256,"Catalog integrity mismatch");
+ const raw=await bytes(id+".json",MAX_CATALOG_BYTES);must(createHash("sha256").update(raw).digest("hex")===entry.sha256,"Catalog integrity mismatch");
  const catalog=parse(raw);must(!requireRights||licenseAllows(catalog,entry),"Catalog rights not approved");must(monitorAllows(record,catalog,now),"Catalog unavailable");return {record,catalog};
 }
 export function normalizeAnalysis(body){
