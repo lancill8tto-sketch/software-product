@@ -1,3 +1,4 @@
+import {scopedRecords} from "./demo/catalog-scopes.mjs";
 (function(){"use strict";
 const select=document.getElementById("po-territory"),status=document.getElementById("po-source-state"),date=document.getElementById("po-source-date"),warning=document.getElementById("po-source-warning"),ack=document.getElementById("po-source-ack"),summary=document.getElementById("po-source-summary");
 if(!select||!status||!date||!warning||!ack||!summary)return;
@@ -13,7 +14,7 @@ function render(){ack.checked=false;ack.disabled=true;warning.hidden=true;
 }
 select.addEventListener("change",render);
 select.addEventListener("change",()=>select.dispatchEvent(new CustomEvent("po-source-selected",{detail:state?.territories.find(x=>x.id===select.value)||null})));
-function show(data){if(data?.schema!==1||!Array.isArray(data.territories)||data.territories.length!==21||new Set(data.territories.map(x=>x.id)).size!==21)throw Error("Invalid status");state=data;select.replaceChildren(new Option("Seleziona territorio",""));for(const r of data.territories)select.append(new Option(r.name,r.id));select.disabled=false;date.textContent="Ultimo controllo registrato: "+new Intl.DateTimeFormat("it-IT",{dateStyle:"medium",timeStyle:"short",timeZone:"Europe/Rome"}).format(new Date(data.checked_at))+" (Italia).";summary.textContent="Cataloghi ammessi: "+data.territories.filter(r=>fresh(r)&&["official","alternative"].includes(r.status)&&r.valid_until&&r.valid_until>=new Date().toISOString().slice(0,10)).length+" / 21. Servizio commerciale non attivo.";render();}
+function show(data){if(data?.schema!==1||!Array.isArray(data.territories)||data.territories.length!==21||new Set(data.territories.map(x=>x.id)).size!==21)throw Error("Invalid status");state={...data,territories:scopedRecords(data.territories)};select.replaceChildren(new Option("Seleziona territorio",""));for(const r of state.territories)select.append(new Option(r.name,r.id));select.disabled=false;date.textContent="Ultimo controllo registrato: "+new Intl.DateTimeFormat("it-IT",{dateStyle:"medium",timeStyle:"short",timeZone:"Europe/Rome"}).format(new Date(data.checked_at))+" (Italia).";summary.textContent="Cataloghi ammessi: "+data.territories.filter(r=>fresh(r)&&["official","alternative"].includes(r.status)&&r.valid_until&&r.valid_until>=new Date().toISOString().slice(0,10)).length+" / 21. Servizio commerciale non attivo.";render();}
 async function load(){try{const r=await fetch("./catalog-status.json",{cache:"no-store",credentials:"omit"});if(!r.ok)throw Error();show(await r.json());}catch{status.textContent="Stato momentaneamente non disponibile. Nessun acquisto attivo.";}}
 load();
 })();

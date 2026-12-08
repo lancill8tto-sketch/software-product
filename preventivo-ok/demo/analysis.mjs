@@ -41,8 +41,8 @@ export function compareLine(line,catalog,territory,date=localDate()){
  if(!line.confirmMatch)return {status:"review",reason:"Confermare equivalenza di descrizione, inclusioni, unità e condizioni di esecuzione"};
  const ref=lookup({...catalog,approval:"verified"},String(line.code??""),date);if(!ref)return {status:"unmatched",reason:"Codice esatto non trovato"};
  if(String(line.unit??"").trim()!==ref.unit.trim()||ref.unit.includes("%"))return {status:"review",reason:"Unità differente o voce percentuale: confronto manuale"};
- if(ref.price_cents===0)return {status:"review",reason:"Riferimento zero: scostamento non calcolabile"};
- const actual=decimal(line.unitPrice,4,"Prezzo unitario"),reference=BigInt(ref.price_cents)*100n;
+ if((ref.price_micros??ref.price_cents*10000)===0)return {status:"review",reason:"Riferimento zero: scostamento non calcolabile"};
+ const actual=decimal(line.unitPrice,4,"Prezzo unitario")*100n,reference=BigInt(ref.price_micros??ref.price_cents*10000);
  const delta=actual-reference,percent=round(delta*10000n,reference);
- return {status:"compared",reference:BigInt(ref.price_cents),delta:round(delta,100n),percent,source:catalog.source_page,sheet:ref.source_sheet,row:ref.source_row,description:ref.description,code:ref.code,sourceTier:p.tier};
+ return {status:"compared",reference:BigInt(ref.price_cents),referenceMicros:reference,delta:round(delta,10000n),percent,source:catalog.sources?.[ref.source_index]?.url||catalog.source_page,sheet:ref.source_sheet,row:ref.source_row,description:ref.description,code:ref.code,sourceTier:p.tier};
 }
