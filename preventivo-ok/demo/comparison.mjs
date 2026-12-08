@@ -26,7 +26,7 @@ export function analyseQuote({lines,declaredTotal,catalog,territory,acknowledged
   if(!sourceAllowed)return {status:"blocked",reason:policy.allowed?"Presa visione necessaria":"Catalogo non approvato o non vigente"};
   const c=compareLine(l,catalog,territory,date);
   if(c.status!=="compared")return c;
-  const qty=quote.lines[i].quantity,referenceNet=(qty*c.reference+5000n)/10000n;
+  const qty=quote.lines[i].quantity,referenceNet=(qty*c.referenceMicros+50000000n)/100000000n;
   return {...c,referenceNet,lineDelta:quote.lines[i].net-referenceNet};
  });
  const matched=comparisons.filter(x=>x.status==="compared").length;

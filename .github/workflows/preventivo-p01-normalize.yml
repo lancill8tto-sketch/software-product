@@ -1,0 +1,26 @@
+name: PREVENTIVO OK - normalize and compare real catalogs
+on:
+  push:
+    branches: [feat/preventivo-ok-p02-integrated]
+    paths: ['.github/preventivo-normalize/normalize.py','preventivo-ok/demo/catalog-scopes.mjs','.github/workflows/preventivo-p01-normalize.yml']
+permissions:
+  contents: read
+jobs:
+  normalize:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python3 -m pip install --disable-pip-version-check openpyxl==3.1.5
+      - run: python3 .github/preventivo-normalize/normalize.py /tmp/po-candidates
+      - run: PO_CANDIDATES=/tmp/po-candidates node --test preventivo-ok/demo/tests/real-catalogs.test.mjs
+      - run: node --test preventivo-ok/demo/tests/analysis.test.mjs preventivo-ok/demo/tests/comparison.test.mjs preventivo-ok/demo/tests/license.test.mjs preventivo-ok/demo/reporting/tests/model.test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: preventivo-normalization-metadata
+          path: /tmp/po-candidates/summary.json
+          retention-days: 30

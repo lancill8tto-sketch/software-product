@@ -26,7 +26,7 @@ jobs:
           mkdir -p public-release/preventivo-ok/demo/reporting public-release/preventivo-ok/demo/catalogs public-release/preventivo-ok/informazioni
           cp preventivo-ok/{index.html,demo-input.css,demo-input.mjs,catalog-status.js,catalog-status.json,service-connection.mjs,report-example.html} public-release/preventivo-ok/
           cp preventivo-ok/informazioni/index.html public-release/preventivo-ok/informazioni/
-          cp preventivo-ok/demo/{analysis,core,import-core,source-policy,license-policy,catalog-loader,comparison,office,office-worker,read-document}.mjs public-release/preventivo-ok/demo/
+          cp preventivo-ok/demo/{analysis,core,import-core,source-policy,license-policy,catalog-scopes,catalog-loader,comparison,office,office-worker,read-document}.mjs public-release/preventivo-ok/demo/
           cp preventivo-ok/demo/catalogs/manifest.json public-release/preventivo-ok/demo/catalogs/
           cp preventivo-ok/demo/reporting/{model,template,sample-page}.mjs preventivo-ok/demo/reporting/report.css public-release/preventivo-ok/demo/reporting/
           cp -a preventivo-ok/demo/vendor public-release/preventivo-ok/demo/

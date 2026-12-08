@@ -12,10 +12,10 @@ export function sourcePolicy(c,territory,date=localDate()){
  const official=c.source_kind==="official"&&c.approval==="verified";
  const alternative=c.source_kind==="third_party"&&c.approval==="alternative_eligible";
  if(!official&&!alternative||!usable({...c,approval:"verified"},date))return blocked;
- const identity={territory,edition:String(c.edition),source:c.source_page,officialSource:c.official_page,sha256:c.source_sha256,validUntil:c.valid_until,revision:String(c.revision??""),attribution:attribution(c)};
+ const identity={territory,edition:String(c.edition),source:c.source_page,officialSource:c.official_page,sha256:c.source_sha256,sources:c.sources||null,validUntil:c.valid_until,revision:String(c.revision??""),attribution:attribution(c)};
  return {tier:official?"official":"alternative",allowed:true,requiresNotice:alternative,identity,noticeVersion:alternative?NOTICE_VERSION:null,noticeText:alternative?NOTICE:null,ackText:alternative?ACK:null};
 }
 export function sourceReport(p,accepted=false){
  if(!p?.allowed)return {tier:"blocked",text:"Confronto con prezziario non disponibile: fonte non approvata o non vigente."};
- const i=p.identity;return {tier:p.tier,text:"Territorio: "+i.territory+" · Edizione: "+i.edition+" · Revisione: "+i.revision+" · Fonte: "+i.source+" · Fonte istituzionale: "+i.officialSource+" · SHA-256: "+i.sha256+" · Vigenza fino al "+i.validUntil+(i.attribution?"\n"+i.attribution:"")+(p.requiresNotice?"\n"+p.noticeText+"\nPresa visione locale (facsimile): "+(accepted?"sì":"no"):"\nFonte ufficiale verificata.")};
+ const i=p.identity;return {tier:p.tier,text:"Territorio: "+i.territory+" · Edizione: "+i.edition+" · Revisione: "+i.revision+" · Fonte: "+i.source+" · Fonte istituzionale: "+i.officialSource+" · SHA-256: "+i.sha256+" · Vigenza fino al "+i.validUntil+(i.sources?"\nFile di origine: "+i.sources.map(s=>s.url+" · SHA-256 "+s.sha256).join("\n"):"")+(i.attribution?"\n"+i.attribution:"")+(p.requiresNotice?"\n"+p.noticeText+"\nPresa visione locale (facsimile): "+(accepted?"sì":"no"):"\nFonte ufficiale verificata.")};
 }
