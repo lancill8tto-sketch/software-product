@@ -1,0 +1,107 @@
+[
+  {
+    "id": "puglia",
+    "name": "Puglia",
+    "official_page": "https://areeinterne.regione.puglia.it/web/territorio-mobilita-e-infrastrutture/elenco-prezzi-opere-pubbliche",
+    "files": [
+      {
+        "url": "https://dati.puglia.it/ckan/dataset/ca4dc50e-4761-4e43-b01c-bc9010a19701/resource/c2be576c-3330-43fe-9275-2c0348e89f63/download/prezzario_regione_puglia_2026.xlsx",
+        "sha256": "34db74023de7c60c461f66a6b85ff403e4afb55648a830f25c92faf285c8039a",
+        "edition": "2026 open-data resource",
+        "format": "xlsx"
+      }
+    ]
+  },
+  {
+    "id": "toscana",
+    "name": "Toscana",
+    "official_page": "https://prezzariollpp.regione.toscana.it/",
+    "files": [
+      {
+        "url": "https://dati.toscana.it/dataset/7d0fd279-fbae-44a8-8f71-6986514acf0c/resource/949940df-50d1-4ca1-847a-62dcda879fb5/download/2026-arezzo-csv.zip",
+        "sha256": "1f5e05bc912f1dba4daa94a205d1a0680cf562d4bc000540eb2496908bcd724e",
+        "edition": "2026 Arezzo. (CSV)",
+        "format": "zip"
+      },
+      {
+        "url": "https://dati.toscana.it/dataset/7d0fd279-fbae-44a8-8f71-6986514acf0c/resource/925a8190-ea9d-407e-a05d-9a19c2850e3d/download/2026-firenze-csv.zip",
+        "sha256": "56faa24c02d3062d63b43a94f86efae23db7c2e8488c79be49fb982a9a3c812d",
+        "edition": "2026 Firenze. (CSV)",
+        "format": "zip"
+      },
+      {
+        "url": "https://dati.toscana.it/dataset/7d0fd279-fbae-44a8-8f71-6986514acf0c/resource/003cb46c-e604-4dbe-8d5b-74178451a0b2/download/2026-grosseto-csv.zip",
+        "sha256": "380a7fcdf527bcd8eedc9809974a529ac24f4bfd945b695d9a5384ed399e3fbf",
+        "edition": "2026 Grosseto. (CSV)",
+        "format": "zip"
+      },
+      {
+        "url": "https://dati.toscana.it/dataset/7d0fd279-fbae-44a8-8f71-6986514acf0c/resource/83da1701-2db9-4ad4-adbb-1ba855ce86dd/download/2026-livorno-csv.zip",
+        "sha256": "607b9e8f25e8767fa2d78ef70617c3dbd9e1dc0bab45648bb1adb88f8ff5be47",
+        "edition": "2026 Livorno. (CSV)",
+        "format": "zip"
+      },
+      {
+        "url": "https://dati.toscana.it/dataset/7d0fd279-fbae-44a8-8f71-6986514acf0c/resource/01b18386-e108-417e-b5b9-a5b49bc52f42/download/2026-lucca-csv.zip",
+        "sha256": "fd5c56354b33922a5736bba82cff50dccf6847daadb4f4177d8c47769a125787",
+        "edition": "2026 Lucca. (CSV)",
+        "format": "zip"
+      },
+      {
+        "url": "https://dati.toscana.it/dataset/7d0fd279-fbae-44a8-8f71-6986514acf0c/resource/1a390d71-5939-4b94-850f-5f9ceab1e9f7/download/2026-massa-carrara-csv.zip",
+        "sha256": "abaae88be6d9504d3a5087d856f246d35258d2224c1d71f461c3e90bcfc25ca3",
+        "edition": "2026 Massa Carrara. (CSV)",
+        "format": "zip"
+      },
+      {
+        "url": "https://dati.toscana.it/dataset/7d0fd279-fbae-44a8-8f71-6986514acf0c/resource/c98af0a1-5c60-48d2-9d01-78dff59a5c8d/download/2026-pisa-csv.zip",
+        "sha256": "916b4cc875890633337a2c084012f91855bd370a0f3bb7db227cba8564247276",
+        "edition": "2026 Pisa. (CSV)",
+        "format": "zip"
+      },
+      {
+        "url": "https://dati.toscana.it/dataset/7d0fd279-fbae-44a8-8f71-6986514acf0c/resource/937cfa06-a751-428d-9101-05e5e5231db2/download/2026-pistoia-csv.zip",
+        "sha256": "3b62536b7f21e202593c060ee60b28ada9215dc5aa3bf1298ae28496034e5e22",
+        "edition": "2026 Pistoia. (CSV)",
+        "format": "zip"
+      },
+      {
+        "url": "https://dati.toscana.it/dataset/7d0fd279-fbae-44a8-8f71-6986514acf0c/resource/d81a92f8-e806-4b41-9803-91e7e9e65815/download/2026-prato-csv.zip",
+        "sha256": "71ae4247c216636c43bbe02f6501a865d5ed0ee166840ea6b74eda9c5f1c7b91",
+        "edition": "2026 Prato. (CSV)",
+        "format": "zip"
+      },
+      {
+        "url": "https://dati.toscana.it/dataset/7d0fd279-fbae-44a8-8f71-6986514acf0c/resource/6893b585-48f7-44ca-a404-3d9fe7005d15/download/2026-siena-csv.zip",
+        "sha256": "8019859c21cdd84166540b24098ada5f277b7a70f15974941d454a8bb8298927",
+        "edition": "2026 Siena. (CSV)",
+        "format": "zip"
+      }
+    ]
+  },
+  {
+    "id": "umbria",
+    "name": "Umbria",
+    "official_page": "https://www.regione.umbria.it/opere-pubbliche/edizione-in-vigore",
+    "files": [
+      {
+        "url": "https://www.regione.umbria.it/documents/18/2335454/Elenco+regionale+dei+prezzi+2025+-+Capitoli+da+1+a+13+-+Refusi+stampa.xlsx/307f8e29-7387-43c2-87ba-cc60cb1073ce",
+        "sha256": "88eff2af9a1c5649300f8f1ee2422384f10abd6a3a898ca079eceb31d8c8ee21",
+        "edition": "Capitoli 1-13 refusi corretti",
+        "format": "xlsx"
+      },
+      {
+        "url": "https://www.regione.umbria.it/documents/18/2335454/Elenco+regionale+dei+prezzi+2025+-+Capitoli+da+14+a+21+-+Refusi+stampa.xlsx/fbfa8982-e216-4aba-aa6c-bd4694765851",
+        "sha256": "b9cde80689524a55a0344457d8adb237fd60a57151a3dee585620f573cd81c4b",
+        "edition": "Capitoli 14-21 refusi corretti",
+        "format": "xlsx"
+      },
+      {
+        "url": "https://www.regione.umbria.it/documents/18/2335454/Elenco+regionale+dei+prezzi+2025+-+Costi+della+sicurezza.xlsx/204e2971-9b19-4095-9849-67d0ec3319ce",
+        "sha256": "93ed700f1675f084f371ebf40539ef5df98ee144cb049b1a232ed0db94b05a11",
+        "edition": "Costi sicurezza",
+        "format": "xlsx"
+      }
+    ]
+  }
+]

@@ -1,0 +1,15 @@
+name: PREVENTIVO OK - real catalog mapping
+on:
+  push:
+    branches: [feat/preventivo-ok-p02-integrated]
+    paths: ['.github/preventivo-normalize/probe.py']
+permissions:
+  contents: read
+jobs:
+  mapping:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install --disable-pip-version-check openpyxl==3.1.5
+      - run: python3 .github/preventivo-normalize/probe.py
