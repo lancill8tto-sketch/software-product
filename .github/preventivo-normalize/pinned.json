@@ -85,20 +85,20 @@
     "official_page": "https://www.regione.umbria.it/opere-pubbliche/edizione-in-vigore",
     "files": [
       {
-        "url": "https://www.regione.umbria.it/documents/18/2335454/Elenco+regionale+dei+prezzi+2025+-+Capitoli+da+1+a+13+-+Refusi+stampa.xlsx/307f8e29-7387-43c2-87ba-cc60cb1073ce",
-        "sha256": "88eff2af9a1c5649300f8f1ee2422384f10abd6a3a898ca079eceb31d8c8ee21",
+        "url": "https://dati.regione.umbria.it/dataset/4be64a57-8e89-4d09-b876-7a1ecd5f20e0/resource/16f0cf31-11c2-41c5-ab37-efee885b6560/download/elenco-regionale-dei-prezzi-2025-capitoli-da-1-a-13-refusi-stampa-corretti.xlsx",
+        "sha256": "d416dc29bb8f13fc1a3b864f04b1162c70a5fc0f3046258022f13e375042be08",
         "edition": "Capitoli 1-13 refusi corretti",
         "format": "xlsx"
       },
       {
-        "url": "https://www.regione.umbria.it/documents/18/2335454/Elenco+regionale+dei+prezzi+2025+-+Capitoli+da+14+a+21+-+Refusi+stampa.xlsx/fbfa8982-e216-4aba-aa6c-bd4694765851",
-        "sha256": "b9cde80689524a55a0344457d8adb237fd60a57151a3dee585620f573cd81c4b",
+        "url": "https://dati.regione.umbria.it/dataset/4be64a57-8e89-4d09-b876-7a1ecd5f20e0/resource/153d89ea-71fc-4784-bf52-417bb1eb1a11/download/elenco-regionale-dei-prezzi-2025-capitoli-da-14-a-21-refusi-stampa-corretti.xlsx",
+        "sha256": "b7ee2afd9d8c8c2476c05e3464bf74e5e214403ae67524492fa9f07a5b5f10fe",
         "edition": "Capitoli 14-21 refusi corretti",
         "format": "xlsx"
       },
       {
-        "url": "https://www.regione.umbria.it/documents/18/2335454/Elenco+regionale+dei+prezzi+2025+-+Costi+della+sicurezza.xlsx/204e2971-9b19-4095-9849-67d0ec3319ce",
-        "sha256": "93ed700f1675f084f371ebf40539ef5df98ee144cb049b1a232ed0db94b05a11",
+        "url": "https://dati.regione.umbria.it/dataset/4be64a57-8e89-4d09-b876-7a1ecd5f20e0/resource/7e03f4ca-dd12-40cd-8e3b-7a2627e268c5/download/elenco-regionale-dei-prezzi-2025-costi-della-sicurezza.xlsx",
+        "sha256": "e384a929f4c351ae93938f9411a7d9a4401b98fe8ba9ddb81e9c8dc46c6d23d2",
         "edition": "Costi sicurezza",
         "format": "xlsx"
       }
