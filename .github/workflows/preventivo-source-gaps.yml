@@ -1,0 +1,23 @@
+name: PREVENTIVO OK - resolve Umbria and Basilicata source gaps
+on:
+  push:
+    branches: [feat/preventivo-ok-p02-integrated]
+    paths: ['.github/preventivo-normalize/resolve_source_gaps.py','.github/workflows/preventivo-source-gaps.yml']
+permissions:
+  contents: read
+jobs:
+  source-gaps:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install --disable-pip-version-check openpyxl==3.1.5 defusedxml==0.7.1
+      - run: python3 .github/preventivo-normalize/resolve_source_gaps.py /tmp/po-gap-review
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: preventivo-source-gap-review
+          path: /tmp/po-gap-review/review.json
+          retention-days: 30
