@@ -53,7 +53,7 @@ export class Commerce{
   return this.processEvent(e,now);
  }
  queueWebhook(raw,header,now){must(this.config.mode==="live"&&this.config.checkout_enabled&&this.config.release_approved,"Sales locked");return enqueue(this.ledger,verifySignature(raw,header,this.webhookSecret,now),now)}
- requestSupport(id,auth,kind,now){must(this.config.checkout_enabled,"Sales locked");return supportCase(this.ledger,id,auth,kind,now)}
+ requestSupport(id,auth,kind,now){must(this.config.checkout_enabled,"Sales locked");return supportCase(this.ledger,id,auth,kind,now,{notify:this.config.mode==='live'})}
  supportStatus(id,auth){return supportSummary(this.ledger,id,auth)}
  async processEvent(e,now){
   if(e.event_type==="transaction.completed"){

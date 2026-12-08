@@ -27,5 +27,5 @@ async function check(){try{const r=await fetch(endpoint+"/api/status",{credentia
 for(const id of ["po-legal-accept","po-legal-ack"])$(id).addEventListener("change",state);
 check();
 
-act("support",async()=>{const r=await json("support/request",{orderId:$("po-service-order").value,kind:$("po-service-support-kind").value});msg("Richiesta registrata: "+r.id+" — "+r.state)});
-act("support-status",async()=>{const r=await json("support/status",{orderId:$("po-service-order").value});msg(r.cases.map(c=>c.id+" · "+c.kind+" · "+c.state).join(" | ")||"Nessuna richiesta registrata.")});
+act("support",async()=>{const r=await json("support/request",{orderId:$("po-service-order").value,kind:$("po-service-support-kind").value});msg("Richiesta registrata: "+r.id+" — "+r.state+" · conferma email: "+({waiting:"in attesa",sending:"in invio",sent:"accettata dal servizio email",review:"da verificare",not_requested:"non richiesta"}[r.confirmation]||"da verificare"))});
+act("support-status",async()=>{const r=await json("support/status",{orderId:$("po-service-order").value});msg(r.cases.map(c=>c.id+" · "+c.kind+" · "+c.state+" · "+new Date(c.created).toLocaleString("it-IT")+" · conferma: "+({waiting:"in attesa",sending:"in invio",sent:"accettata dal servizio email",review:"da verificare",not_requested:"non richiesta"}[c.confirmation]||"da verificare")).join(" | ")||"Nessuna richiesta registrata.")});

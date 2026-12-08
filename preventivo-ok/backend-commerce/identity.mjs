@@ -57,7 +57,7 @@ export async function checkBrevo({apiKey,sender,fetchImpl=fetch}){
 
 export function brevoReceipt({apiKey,sender,enabled=false,fetchImpl=fetch}){
  must(typeof apiKey==="string"&&apiKey.length>16,"Brevo API key required");const from=emailValue(sender);
- return async({email,text})=>{must(enabled===true,"Confirmation dispatch locked");email=emailValue(email);must(typeof text==="string"&&text.length<=210000,"Invalid confirmation");
- const res=await fetchImpl("https://api.brevo.com/v3/smtp/email",{method:"POST",headers:{"api-key":apiKey,"content-type":"application/json",accept:"application/json"},redirect:"error",signal:AbortSignal.timeout(10000),body:JSON.stringify({sender:{email:from,name:"MYTICS Solution"},to:[{email}],subject:"PREVENTIVO OK - conferma contrattuale",textContent:text})});must(res.ok,"Confirmation unavailable");const data=await res.json();must(typeof data.messageId==="string","Invalid confirmation response");
+ return async({email,text,subject="PREVENTIVO OK - conferma contrattuale"})=>{must(["PREVENTIVO OK - conferma contrattuale","PREVENTIVO OK - ricezione richiesta"].includes(subject),"Invalid confirmation subject");must(enabled===true,"Confirmation dispatch locked");email=emailValue(email);must(typeof text==="string"&&text.length<=210000,"Invalid confirmation");
+ const res=await fetchImpl("https://api.brevo.com/v3/smtp/email",{method:"POST",headers:{"api-key":apiKey,"content-type":"application/json",accept:"application/json"},redirect:"error",signal:AbortSignal.timeout(10000),body:JSON.stringify({sender:{email:from,name:"MYTICS Solution"},to:[{email}],subject,textContent:text})});must(res.ok,"Confirmation unavailable");const data=await res.json();must(typeof data.messageId==="string","Invalid confirmation response");
  };
 }
