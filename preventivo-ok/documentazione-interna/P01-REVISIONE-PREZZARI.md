@@ -49,3 +49,32 @@ Puglia e Umbria prioritari: associare i file esatti alle evidenze di licenza, co
 ## Richiesta standard al titolare dei dati (bozza)
 Oggetto: Chiarimento licenza e riutilizzo commerciale del prezzario regionale dei lavori pubblici.
 MYTICS Solution sta predisponendo un servizio di confronto orientativo di preventivi privati che elabora voci, unità e prezzi tratti dall'edizione ufficiale. Il corrispettivo remunera l'analisi personalizzata, non l'accesso esclusivo al prezzario; fonte, edizione, attribuzione, collegamento e modifiche saranno indicati. Si chiede di precisare la licenza applicabile ai file strutturati e agli allegati ufficiali, se ne sia consentita l'estrazione, normalizzazione, memorizzazione e riproduzione delle voci necessarie nel rapporto a pagamento, anche alla luce dell'art. 52 CAD e del D.Lgs. 36/2006, nonché l'eventuale presenza di diritti di terzi. Si richiede inoltre il riferimento all'edizione vigente e alla distribuzione ufficiale aggiornata in formato elaborabile. Se il riuso è limitato, chiediamo il fondamento specifico e la procedura per ottenere autorizzazione. Nessuna implicazione di patrocinio regionale. Richiesta non inviata, nessuna approvazione presunta.
+
+## Riesame nazionale 8 dicembre 2026 — distinzione acquisizione/riuso
+Il registro originario censisce 21 territori: 11 candidati istituzionali, 6 alternativi, 4 parziali/storici. Le tre licenze esplicite non sostituiscono il conteggio delle acquisizioni: nessuna perdita di file. L'Allegato I.14 art. 1 comma 2 D.Lgs. 36/2023 prescrive disponibilità in formato open data (testo consultabile https://em.codiceappalti.it/DLGS_36_2023/Allegato_I_14_Criteri_di_formazione_ed_aggiornamento_dei_prezzari_regionali_/12890 ); art. 52 CAD e disciplina del riuso offrono una base da valutare anche senza CC BY esplicita. Non costituisce parere legale definitivo sui diritti di ogni banca dati. HUB ufficiale dei contratti pubblici: https://www.serviziocontrattipubblici.it/it/consultazione/prezzari-regionali/ .
+
+| Territorio | Evidenza aggiuntiva | Azione |
+|---|---|---|
+| Abruzzo | https://www.regione.abruzzo.it/argomenti/lavori-pubblici/prezzario-regionale/prezzario-regionale-vigente ; https://www.regione.abruzzo.it/argomenti/na/note-legali (restrizione generale commerciale) | Cercare distribuzione ufficiale separatamente licenziata o chiarimento |
+| Basilicata | https://www.regione.basilicata.it/?temi-im=ufficio-edilizia-pubblica-sociale-e-opere-pubbliche%2Fprezzario-regionale-2026 (XML DGR 494) | Acquisire XML ufficiale e verificare diritti |
+| Bolzano | https://contratti-pubblici.provincia.bz.it/it/sistema-informativo-contratti-pubblici/prezzario-provinciale | Verificare licenza delle voci 2026 DGP 511 |
+| Calabria | https://burc.regione.calabria.it/visualizzatore-ws/download?attachedID=574844&documentiID=489820 (proroga e nuovo prezzario) | Accertare atti successivi, esportazione strutturata |
+| Campania | https://www.regione.campania.it/aree-tematiche/lavori-pubblici-governo-territorio/osservatorio-regionale-appalti-e-concessioni/prezzario-regionale-opere-pubbliche (PDF/XLS/XML/CSV) | Preferire distribuzione istituzionale |
+| Emilia-Romagna | https://territorio.regione.emilia-romagna.it/osservatorio/elenco_regionale_prezzi/prezzario-2026 | Chiarire conflitto licenze già documentato |
+| FVG | https://www.regione.fvg.it/rafvg/cms/RAFVG/infrastrutture-lavori-pubblici/lavori-pubblici/FOGLIA7/?az=1 (edizione 2026/1) | Verificare base e aggiornamento completo |
+| Lazio | https://www.regione.lazio.it/cittadini/lavori-pubblici-infrastrutture/tariffa-prezzi-lavori-pubblici | Vigenza 2023 non provata per lancio |
+| Liguria | https://www.regione.liguria.it/homepage-urbanistica-e-territorio/cosa-cerchi/appalti-pubblici/prezzario.html ; https://appaltiliguria.regione.liguria.it/note_legali.html | Restrizione uso commerciale sul portale: chiarire specificamente dataset |
+| Lombardia | https://www.regione.lombardia.it/infrastrutture-trasporti-e-mobilita/opere-pubbliche/prezzario-regionale-dei-lavori-pubblici/ser-prezzario-infr | LOM261, consultazione/download gratuiti; licenza da verificare |
+| Marche | https://www.regione.marche.it/Regione-Utile/Edilizia-e-Lavori-Pubblici/Prezzario-regionale-lavori-pubblici | Acquisire file edizione DGR 833 |
+| Molise | Rettifiche 20/05/2026 segnalate https://www.acca.it/prezzari-regionali/molise-2026 | Fonte primaria e completezza ancora da verificare |
+| Piemonte | https://prezzario.regione.piemonte.it/2026 (DD 1433 errata corrige) | Preferire fonte ufficiale e verificare diritti |
+| Puglia | CC BY 4.0 già registrata | Verifica hash e qualità |
+| Sardegna | https://www.regione.sardegna.it/atti-bandi-archivi/atti-amministrativi/prezzari-e-tariffari/prezzario-dei-lavori-pubblici ; https://www.regione.sardegna.it/note-legali (restrizione generale) | Chiarire licenza specifica con prezzario@regione.sardegna.it |
+| Sicilia | Fonti già registrate | Chiarire restrizione, rettifiche e vigenza |
+| Toscana | CC BY 4.0 già registrata | Verifica revisioni provinciali |
+| Trento | https://contrattipubblici.provincia.tn.it/Servizi/Elenco-Prezzi-P.A.T./Anno-2026 | Licenza 2026 da verificare; elencoprezzi@provincia.tn.it |
+| Umbria | CC BY 4.0 già registrata | Verifica hash delle tre risorse |
+| Valle d'Aosta | https://www.regione.vda.it/operepubbliche/prezziario/elenco_prezzi_2026_i.aspx | DGR 643, verificare licenza e dati |
+| Veneto | https://www.regione.veneto.it/web/lavori-pubblici/prezzario-regionale | DGR 486, chiarire restrizione già registrata |
+
+Il controllo automatico delle evidenze su commit ecfece0, run 48055713823, risulta failure; non interpretare come revoca delle licenze. Esaminare artefatto/log per stabilire esatta causa; nessun esito hash positivo presunto. Nessuna modifica manifest o policy. Nessuna richiesta inviata. La legge di bilancio 2026 art. 1 comma 487 prevede un prezzario nazionale di supporto, non automaticamente sostitutivo delle edizioni territoriali: https://temi.camera.it/temi/19_tl18_contratti_pubblici.html . Non presumere pubblicazione del decreto attuativo.
