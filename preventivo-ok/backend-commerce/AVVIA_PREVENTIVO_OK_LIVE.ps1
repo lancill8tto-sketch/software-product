@@ -16,6 +16,10 @@ try {
     $stage = 'Microsoft Edge'
     'import { chromium } from "playwright"; const b=await chromium.launch({channel:"msedge",headless:true,chromiumSandbox:true,timeout:30000}); try {const p=await b.newPage(); await p.setContent("<h1>PREVENTIVO OK</h1>"); const pdf=await p.pdf(); if(pdf.subarray(0,5).toString()!=="%PDF-")throw Error("PDF"); console.log("PASS - EDGE PDF");} finally {await b.close()}' | node.exe --input-type=module -
     if ($LASTEXITCODE -ne 0) { throw 'Edge non disponibile o generazione PDF non riuscita' }
+    $stage='Collaudo locale blocco commerciale'
+    node.exe --test tests/live-lock.test.mjs tests/connection.test.mjs tests/p06.test.mjs
+    if ($LASTEXITCODE -ne 0) { throw 'Collaudo locale non superato' }
+    Write-Host 'PASS - BLOCCO COMMERCIALE E SICUREZZA LOCALE' -ForegroundColor Green
     $stage = 'Credenziali DPAPI'
     $c = Get-Content -LiteralPath "$d\PADDLE_CONFIG.json" -Raw | ConvertFrom-Json
     $env:PO_MODE='live'; $env:PO_CONFIRM='LIVE_CONFIGURATION_ONLY'; $env:PO_ENABLE_SALES='NO'; $env:PO_ORIGIN='https://preventivo.myticssolution.com'; $env:PO_PORT='8788'; $env:PO_PRIVATE_DIR=$d

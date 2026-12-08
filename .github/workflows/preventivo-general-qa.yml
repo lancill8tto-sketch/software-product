@@ -1,0 +1,22 @@
+name: PREVENTIVO OK - P08 consolidated integration without real payments
+on:
+  push:
+    branches: [feat/preventivo-ok-p02-integrated]
+    paths: ['.github/workflows/preventivo-general-qa.yml','preventivo-ok/backend-commerce/tests/live-integrated.test.mjs']
+permissions:
+  contents: read
+jobs:
+  end-to-end:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: preventivo-ok/backend-commerce
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: node --test tests/live-integrated.test.mjs tests/live-lock.test.mjs tests/runtime.test.mjs

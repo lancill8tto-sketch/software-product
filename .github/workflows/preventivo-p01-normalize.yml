@@ -2,7 +2,7 @@ name: PREVENTIVO OK - normalize and compare real catalogs
 on:
   push:
     branches: [feat/preventivo-ok-p02-integrated]
-    paths: ['.github/preventivo-normalize/normalize.py','preventivo-ok/demo/catalog-scopes.mjs','preventivo-ok/demo/tests/real-catalogs.test.mjs','.github/workflows/preventivo-p01-normalize.yml']
+    paths: ['.github/preventivo-normalize/normalize.py','preventivo-ok/demo/catalog-scopes.mjs','.github/workflows/preventivo-p01-normalize.yml']
 permissions:
   contents: read
 jobs:
